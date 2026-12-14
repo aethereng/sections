@@ -1,0 +1,160 @@
+# aether-sections
+
+Section properties of structural steel sections, computed from their nominal plate dimensions: a
+Rust library, the same library built to WebAssembly for JavaScript, and the catalogue of rolled
+sections it is held to.
+
+Every property is evaluated in exact rational arithmetic from the binary values of the dimensions
+(π taken as a 51-digit decimal) and rounded once to the nearest double. The result does not depend
+on the order of the arithmetic or on the platform, so the native library and the WebAssembly module
+return the same bits.
+
+## What the repository holds
+
+| Path | What it is |
+| --- | --- |
+| `crates/aether-sections/` | The library: the shape vocabulary, the builders and their tests. |
+| `crates/aether-sections-wasm/` | The WebAssembly build: one function, JSON in and JSON out. |
+| `catalogue/` | Rolled sections by family, each with its dimensions and computed properties. |
+| `catalogue/SOURCE.json` | The commit of the reference the catalogue is copied from, and each file's sha256. |
+| `vectors/` | Golden vectors: the reference's value of every property, as IEEE-754 bits. |
+| `scripts/gen_vectors.py` | Writes or checks `catalogue/` and `vectors/` against the reference. |
+| `tests/wasm.test.mjs` | The golden vectors run through the WebAssembly build. |
+
+## Shapes
+
+A shape is its `kind` and its dimensions. In JSON it is written `{"kind": "i", "h": 300, ...}`.
+
+| Kind | Section | Dimensions |
+| --- | --- | --- |
+| `i` | Doubly symmetric I | depth `h`, flange width `b`, web `t_w`, flange `t_f`, root radius `r` (0 for a welded I) |
+| `rect` | Solid rectangle | width `b`, depth `h` |
+| `circle` | Solid round bar | diameter `d` |
+| `chs` | Circular hollow section | outer diameter `d`, wall `t` |
+| `rhs` | Rectangular hollow section | outer width `b`, outer depth `h`, wall `t`, outside corner radius `r` (0 for sharp corners), `box: true` for one built up of plates |
+| `u` | Plain channel | depth `h`, flange width `b`, web `t_w`, flange `t_f` |
+| `c` | Cold-formed lipped channel | depth `h`, flange width `b`, wall `t`, lip `g` |
+
+Dimensions may be given in `mm`, `cm`, `m`, `in` or `ft`. Each is taken to mm by one multiplication
+before the section is built.
+
+Some dimensions are refused, with a message that says why: a box section with a corner radius, a
+tube corner radius below the wall or too large to leave a flat on each wall, a lipped channel whose
+depth is not above its wall, and an unknown unit.
+
+## Properties
+
+The properties are in mm units.
+
+| Name | Unit | Property |
+| --- | --- | --- |
+| `A` | mm² | Area |
+| `I_y`, `I_z` | mm⁴ | Second moments of area about the y (major) and z (minor) axes |
+| `W_el_y`, `W_el_z` | mm³ | Elastic section moduli |
+| `W_pl_y`, `W_pl_z` | mm³ | Plastic section moduli |
+| `I_T` | mm⁴ | St-Venant torsion constant |
+| `I_w` | mm⁶ | Warping constant |
+| `A_vz` | mm² | Web shear area |
+| `A_vy` | mm² | Flange shear area |
+| `A_w` | mm² | Web area by the overall depth |
+| `y_o` | mm | Distance from the centroid to the shear centre |
+
+Each kind writes the properties it has:
+
+| Kind | Properties |
+| --- | --- |
+| `i` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T`, `I_w`, `A_vz`, `A_vy`, `A_w` |
+| `rect`, `circle` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z` |
+| `chs`, `rhs` | the same, and `I_T` |
+| `u` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T`, `A_vz`, `A_vy`, `I_w`, `y_o`, `A_w` |
+| `c` | `A_gross`, `I_y_gross`, `I_z_gross`, `W_el_y_gross`, `I_T`, `I_w`, `y_o` |
+
+The lipped channel's area, second moments and elastic modulus are those of its gross section.
+
+## The catalogue
+
+`catalogue/` holds seven families of rolled sections: HE, IPE, UB, UC and W sections, and round and
+rectangular hollow sections. Each family is a pair of files: `<family>.dims.yaml` gives each
+section's designation and dimensions, and `<family>.json` gives its plate dimensions and computed
+properties.
+
+The files are a byte copy of the reference's catalogue at the commit `catalogue/SOURCE.json` names,
+which also records each file's sha256. A test holds every property the catalogue states to the
+value this library computes from the same dimensions, bit for bit.
+
+## Use
+
+From JavaScript, in a browser, where the module fetches `aether_sections_bg.wasm` from beside itself:
+
+```js
+import init, { section_properties } from '@aethereng/sections'
+
+await init()
+const shape = { kind: 'chs', d: 168.3, t: 8 }
+const { kind, geometry_type, properties } = JSON.parse(section_properties(JSON.stringify(shape), 'mm'))
+```
+
+In Node, instantiate the module from its bytes:
+
+```js
+import { readFileSync } from 'node:fs'
+import { initSync, section_properties } from '@aethereng/sections'
+
+initSync({ module: readFileSync(new URL(import.meta.resolve('@aethereng/sections/aether_sections_bg.wasm'))) })
+```
+
+A refusal is thrown as an `Error` carrying its message.
+
+From Rust:
+
+```rust
+use aether_sections::{Shape, build_in};
+
+let s = build_in("CHS 168.3x8", &Shape::Chs { d: 168.3, t: 8.0 }, "mm")?;
+for (name, value) in s.named() {
+    println!("{name} = {value}");
+}
+```
+
+## Build and test
+
+The build needs Rust through rustup, which installs the compiler `rust-toolchain.toml` names and its
+WebAssembly target; [wasm-pack](https://rustwasm.github.io/wasm-pack/); and Node 20 or later.
+
+```sh
+npm run build:wasm   # the WebAssembly module, written to pkg/
+npm test             # the Rust tests, then the golden vectors through the WebAssembly module
+```
+
+`npm run test:rust` and `npm run test:wasm` run either half on its own.
+
+## How the values are proved
+
+The reference is the Python section builder of etere (`etere/core/properties_parts/`), which
+evaluates every property in 60-digit decimal arithmetic. `scripts/gen_vectors.py` runs it at the
+commit `catalogue/SOURCE.json` names and writes:
+
+* `vectors/catalogue.json`: every catalogue section;
+* `vectors/parametric.json`: a seeded set of each of the seven kinds, its lengths in mm, m or in,
+  with rolled and welded I sections and rounded, sharp-cornered and built-up rectangular tubes.
+
+Each entry is a shape, its unit and every property the reference writes, as the big-endian bits
+of the double. The native tests (`crates/aether-sections/tests/golden.rs`) and the WebAssembly test
+(`tests/wasm.test.mjs`) build every entry and compare every property by its bits. Each also moves
+one property of one entry by one unit in the last place and asserts that the comparison reports
+that property and no other.
+
+`scripts/gen_vectors.py` checks the copies, with the reference checkout's own Python environment:
+
+```sh
+python scripts/gen_vectors.py --etere <checkout> --commit <sha>           # exit 1 names each file that differs
+python scripts/gen_vectors.py --etere <checkout> --commit <sha> --write   # regenerate catalogue/ and vectors/
+```
+
+The checkout must be at the named commit with no change under `etere/` or `registry/catalogue/`.
+`.gitattributes` keeps `catalogue/` and `vectors/` byte for byte through a checkout, so the check
+reads the committed bytes on every platform.
+
+## Licence
+
+Apache-2.0. See `LICENSE`.
