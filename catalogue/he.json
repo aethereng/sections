@@ -1,0 +1,5050 @@
+{
+ "format": "etere.section-catalogue/1",
+ "family": "HE",
+ "generator": "scripts/gen_section_catalogue.py",
+ "input": "registry/catalogue/he.dims.yaml",
+ "note": "Generated; never hand-edit. Each section's dims are transcribed from the document its `source` names; every property is computed by etere from those dims. `digest` is the section's content digest as the engine hashes it.",
+ "sections": [
+  {
+   "id": "HE 100 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 96.0,
+    "b": 100.0,
+    "t_w": 5.0,
+    "t_f": 8.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 2123.61065788307,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 3492251.4061307837,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 1338109.7911703726,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 72755.23762772467,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 26762.195823407452,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 83013.09842072596,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 41140.35453930451,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 52835.14726193765,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2590580555.7058415,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 400.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 480.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "fcfa16e309ae0d14dcf341a797125604164f1bd90a0329f1a8b0a38faeb2b349"
+  },
+  {
+   "id": "HE 100 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 100.0,
+    "b": 100.0,
+    "t_w": 6.0,
+    "t_f": 10.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 2603.61065788307,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 4495451.406130784,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 1672721.0483741479,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 89909.02812261568,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 33454.420967482954,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 104213.09842072596,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 51422.159868246046,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 93309.02711910901,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3387260122.957649,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 480.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 600.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "f9339c44e967da5a18fefa5ba575fbad98e4901c87dc98e0535bf77ba08ead04"
+  },
+  {
+   "id": "HE 100 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 120.0,
+    "b": 106.0,
+    "t_w": 12.0,
+    "t_f": 20.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 5323.6106578830695,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 11426118.072797451,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 3991513.1701712385,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 190435.30121329083,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 75311.56924851393,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 235813.09842072596,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 116312.99184189526,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 672378.9312124809,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9978782925.428097,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 960.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4240.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1440.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a555e814f6df776aaa93dc66d7adc9120bb9183a003666915e2b13c44019f49c"
+  },
+  {
+   "id": "HE 120 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 114.0,
+    "b": 120.0,
+    "t_w": 5.0,
+    "t_f": 8.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 2533.61065788307,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 6061516.307659047,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 2308963.957837039,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 106342.3913624394,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 38482.73263061732,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 119490.59434167358,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 58852.85453930451,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 60411.81392860432,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6485879757.564243,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 490.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1920.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 570.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "4a8629d378d4ab597b11da81d49daa5789df4dcad06580386f2d57452a4c718c"
+  },
+  {
+   "id": "HE 120 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 120.0,
+    "b": 120.0,
+    "t_w": 6.5,
+    "t_f": 11.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 3400.61065788307,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 8643725.307659047,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 3175215.9581410554,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 144062.08846098412,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 52920.265969017586,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 165212.09434167357,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 80968.18753271681,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 139345.65277747388,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9431185199.668468,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 637.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2640.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 780.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "56f0db04438992c2b1f30b8714258f18c53f96ce57110fa0a8d3306d5cfbadb4"
+  },
+  {
+   "id": "HE 120 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 140.0,
+    "b": 126.0,
+    "t_w": 12.5,
+    "t_f": 21.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 6640.6106578830695,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 20175725.307659045,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 7027750.579258304,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 288224.6472522721,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 111551.59649616355,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 350612.0943416736,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 171630.01950636602,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 905155.5583190972,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 24879993988.21921,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1225.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5292.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1750.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "481860838e88029998e46eff2f92171956cdfaedaf6d0427c51fe5f4c686ea56"
+  },
+  {
+   "id": "HE 140 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 133.0,
+    "b": 140.0,
+    "t_w": 5.5,
+    "t_f": 8.5,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 3141.61065788307,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 10331295.135764366,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 3893212.652439476,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 155357.8215904416,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 55617.32360627822,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 173495.0902626212,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 84848.50720377528,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 81016.63584879569,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 15086442353.993746,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 638.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2380.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 731.5,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "3a3cba30f1d8422c2bb545b798318d8275b6cd4191e740ace7f85254ba3dfb53"
+  },
+  {
+   "id": "HE 140 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 140.0,
+    "b": 140.0,
+    "t_w": 7.0,
+    "t_f": 12.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 4295.6106578830695,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 15092308.802431032,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 5496663.1109068645,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 215604.41146330046,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 78523.75872724093,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 245426.0902626212,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 119784.96519718759,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 201567.24240247672,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 22514332102.274517,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 812.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 3360.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 980.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ff2a530576fb9ece7c48314c69f72e667d66702d65a17c35765dfb570a60f58c"
+  },
+  {
+   "id": "HE 140 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 160.0,
+    "b": 146.0,
+    "t_w": 13.0,
+    "t_f": 22.0,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 8055.6106578830695,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 32913642.135764368,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 11443446.731344271,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 411420.52669705456,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 156759.54426499002,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 493826.09026262123,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 240511.7971708368,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1186658.4632075,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 54482249887.93008,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1508.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 6424.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2080.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "42e21baed7afd66995480c4ff540da82a3dc46716b017bcf05f92972bbae7e7d"
+  },
+  {
+   "id": "HE 160 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 152.0,
+    "b": 160.0,
+    "t_w": 6.0,
+    "t_f": 9.0,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 3877.1416529422963,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 16729766.247533973,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 6155729.113531308,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 220128.50325702596,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 76946.61391914135,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 245147.36595299942,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 117632.54975296133,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 120982.65500350128,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 31469626160.65043,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 804.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2880.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 912.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "cbee7964b7e2b710a329af6b21ae6a9cc64fffc0d62a4ab522685ddf11fd6865"
+  },
+  {
+   "id": "HE 160 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 160.0,
+    "b": 160.0,
+    "t_w": 8.0,
+    "t_f": 13.0,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 5425.141652942297,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 24920010.247533973,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 8892347.354690174,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 311500.12809417467,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 111154.34193362716,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 353965.36595299945,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 169963.69140590364,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 312736.3036576329,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 48038683496.874985,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1072.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4160.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1280.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9524744884df76ee47a1a2af6bed944a064efac981c06f8bf3f5c44444be52a0"
+  },
+  {
+   "id": "HE 160 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 180.0,
+    "b": 166.0,
+    "t_w": 14.0,
+    "t_f": 23.0,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 9705.141652942297,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 50982676.91420064,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 17587662.444668744,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 566474.1879355627,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 211899.54752612943,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 674565.3659529994,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 325459.1163647305,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1605914.6329965757,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 108379572899.65996,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1876.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7636.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2520.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "8d073a7432412b193843282ee2ed0ca464e820197837e64541701a08cd64d320"
+  },
+  {
+   "id": "HE 180 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 171.0,
+    "b": 180.0,
+    "t_w": 6.0,
+    "t_f": 9.5,
+    "r": 16.0
+   },
+   "properties": {
+    "A": {
+     "value": 4551.752280681013,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 25236646.689748563,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 9248210.719289431,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 295165.45835963235,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 102757.89688099368,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 326736.80350752745,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 156712.62666627258,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 155267.21034038434,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 60303536008.296684,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 912.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 3420.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1026.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "dc0f665b5521161b47e09125ed993aa257f44745a1ea25bee906c440e7cbb3f6"
+  },
+  {
+   "id": "HE 180 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 180.0,
+    "b": 180.0,
+    "t_w": 8.5,
+    "t_f": 14.0,
+    "r": 16.0
+   },
+   "properties": {
+    "A": {
+     "value": 6551.752280681013,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 38445108.356415235,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 13631208.565560343,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 427167.8706268359,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 151457.87295067048,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 483331.80350752745,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 231264.81701712383,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 432443.5476647888,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 93905395808.1452,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1292.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5040.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1530.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "42eb35c26336209dc05efbb7335abe94dc59ee1aa7914e6f86222d2c5098b902"
+  },
+  {
+   "id": "HE 180 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 200.0,
+    "b": 186.0,
+    "t_w": 14.5,
+    "t_f": 24.0,
+    "r": 16.0
+   },
+   "properties": {
+    "A": {
+     "value": 11351.752280681012,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 74965108.35641523,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 25805763.238189217,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 749651.0835641524,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 277481.32514181954,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 885331.8035075275,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 425520.0738591669,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2037598.2297821513,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 199839830516.5373,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2204.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8928.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2900.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "fd3a951cddb14d18104ae92089eb3aa4dcb0bfd8290b5a3a01b097a1fe75155b"
+  },
+  {
+   "id": "HE 200 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 190.0,
+    "b": 200.0,
+    "t_w": 6.5,
+    "t_f": 10.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 5448.3629385640825,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 37326253.04262299,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 13362502.609833956,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 392907.92676445254,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 133625.02609833956,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 434614.4243399987,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 204445.4799882816,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 230675.3308406606,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 108236271139.65504,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1105.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1235.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "511b956ef6e79fbb09a3a188553ddb2fd54cd71a5d4d1e4bded853fdb514881b"
+  },
+  {
+   "id": "HE 200 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 200.0,
+    "b": 200.0,
+    "t_w": 9.0,
+    "t_f": 15.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 7873.3629385640825,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 57366461.37595633,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 20042767.397729497,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 573664.6137595632,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 200427.673977295,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 647676.9243399987,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 306521.5586614867,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 628421.7005604532,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 171490928546.82303,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1530.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 6000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1800.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "482824afea19ae2ef832d7926a456574647d86fb5c1e492a136a9e0c93ff37c6"
+  },
+  {
+   "id": "HE 200 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 220.0,
+    "b": 206.0,
+    "t_w": 15.0,
+    "t_f": 25.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 13193.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 106823794.70928966,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 36526050.349478826,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 971125.4064480878,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 354621.8480531925,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1140276.9243399987,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 544121.647477179,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2645012.2884318745,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 347225766134.7331,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2550.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10300.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3300.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "167b69c4e6f3ed1bbd3c02579dd65beb461b35364e2c06569b054b1bfec169b5"
+  },
+  {
+   "id": "HE 220 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 210.0,
+    "b": 220.0,
+    "t_w": 7.0,
+    "t_f": 11.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 6499.3629385640825,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 54599330.412099995,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 19553332.143345088,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 519993.6229723809,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 177757.56493950082,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 574174.1907870754,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 271238.6957229226,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 308263.15324692294,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 193582876552.15222,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1316.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4840.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1470.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "b4d1a0f962341dec030e11560795f784f43eafedbffbe0b86cdfbcd244a7efd7"
+  },
+  {
+   "id": "HE 220 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 220.0,
+    "b": 220.0,
+    "t_w": 9.5,
+    "t_f": 16.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 9169.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 81411970.41209999,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 28442099.762243904,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 740108.8219281818,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 258564.5432931264,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 832764.1907870754,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 394606.64939612773,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 804400.9539574668,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 295911605926.38556,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1786.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7040.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2090.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "1f55822de97745349c0cf954a194aa3943c259953f86974287efa482ba57943f"
+  },
+  {
+   "id": "HE 220 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 240.0,
+    "b": 226.0,
+    "t_w": 15.5,
+    "t_f": 26.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 15009.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 146550637.07876664,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 50134850.59173441,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1221255.308989722,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 443671.2441746408,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1425164.1907870756,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 679474.73821182,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3205675.0643381076,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 573993904424.7673,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2914.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11752.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3720.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9833cba4bf18670dbd8b1fec6d717f078c5bbeb23a2bbfffb55cbf7d3990e357"
+  },
+  {
+   "id": "HE 240 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 230.0,
+    "b": 240.0,
+    "t_w": 7.5,
+    "t_f": 12.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 7648.3629385640825,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 77305745.24429104,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 27683256.63889021,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 672223.8716894874,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 230693.8053240851,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 741239.9572341522,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 351318.41145756363,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 407455.4109983936,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 328904772126.6546,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1545.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5760.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1725.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "97ce6e868e0e435d593af19199aa98b9e23df3334cd4c832f014e6c472f7adab"
+  },
+  {
+   "id": "HE 240 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 240.0,
+    "b": 240.0,
+    "t_w": 10.0,
+    "t_f": 17.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 10563.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 112266956.91095771,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 39220771.463792294,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 935557.9742579809,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 326839.76219826913,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1049762.4572341521,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 498000.74013076874,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1017955.4637510431,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 487602436030.73175,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2060.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8160.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2400.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d94e8164282a3eae6dff3e8377c93b0967890c3e17a32bde3f8fd9779fb7d9b1"
+  },
+  {
+   "id": "HE 240 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 270.0,
+    "b": 248.0,
+    "t_w": 18.0,
+    "t_f": 32.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 19923.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 242568956.9109577,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 81516511.19185548,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1796807.0882293163,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 657391.219289157,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2113562.457234152,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1005374.191885025,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6202719.90417528,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1154355314987.8652,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3708.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15872.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4860.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "23613099b6a68e4bc067b77c776c1dde3c9d2ea92fcabbe7be22d2c0bfeeac09"
+  },
+  {
+   "id": "HE 260 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 250.0,
+    "b": 260.0,
+    "t_w": 7.5,
+    "t_f": 12.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 8530.862938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 102876167.728612,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 36652591.27430688,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 823009.3418288961,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 281943.0098023606,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 903891.280150511,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 428485.59895756363,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 475465.8454517214,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 516858806641.5931,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1687.5,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 6500.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1875.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "90edc392ad1509da3d8936a52de4c5e1b3716f825a9b7f0a1c1a6980ef25ee5a"
+  },
+  {
+   "id": "HE 260 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 260.0,
+    "b": 260.0,
+    "t_w": 10.0,
+    "t_f": 17.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 11693.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 147520881.27027866,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 51317688.13045896,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1134776.0097713745,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 394751.4471573766,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1267031.905150511,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 600375.7401307687,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1170082.37769051,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 754450199405.4506,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2250.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9100.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2600.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "5d56282a3377811f67bebabbee78e6070717ebba26905163cd82541ef222d0fb"
+  },
+  {
+   "id": "HE 260 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 290.0,
+    "b": 268.0,
+    "t_w": 18.0,
+    "t_f": 32.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 21813.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 311395214.603612,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 104440961.19185548,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2147553.2041628417,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 779410.1581481751,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2507731.905150511,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1189989.191885025,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6947314.461108256,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1731272120756.8667,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4050.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17420.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5220.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "6b068d8387ca0903fddda222bfdde29340e29ccc26c632b0d37fb4535e3534f8"
+  },
+  {
+   "id": "HE 280 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 270.0,
+    "b": 280.0,
+    "t_w": 8.0,
+    "t_f": 13.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 9857.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 138428259.6216649,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 47652082.124246486,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1025394.5157160364,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 340372.01517318917,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1127123.000775639,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 519781.1476215243,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 704761.1044271514,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 786843093056.089,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1952.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7280.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2160.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "0afb60e65e4b265ea0437db8425088e1ce136c916ff91fb48dc0a5f1d1740c2d"
+  },
+  {
+   "id": "HE 280 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 280.0,
+    "b": 280.0,
+    "t_w": 10.5,
+    "t_f": 18.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 13267.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 194398006.2883316,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 65975213.81458498,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1388557.187773797,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 471251.5272470356,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1549333.000775639,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 719384.6213159405,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1558610.6102937413,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1132200644272.0928,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2562.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10080.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2940.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "4c49f1bb4df6bc778949e76b293a8234b981d9e33f4cdd262bcfc81b09022006"
+  },
+  {
+   "id": "HE 280 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 310.0,
+    "b": 288.0,
+    "t_w": 18.5,
+    "t_f": 33.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 24147.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 397168672.95499825,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 131674201.9150677,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2562378.5351935374,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 914404.1799657479,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2980533.000775639,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1399015.7371380727,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 8308572.777537006,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2525807459685.3076,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4514.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 19008.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5735.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "0b1890c5fa182350a29a5d0e97d45f02f66f8f59b678da49cc23667368d557c3"
+  },
+  {
+   "id": "HE 300 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 290.0,
+    "b": 300.0,
+    "t_w": 8.5,
+    "t_f": 14.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 11252.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 182634978.7310246,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 63095590.871741965,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1259551.577455342,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 420637.2724782798,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1383271.5113754363,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 641165.9673604076,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 877608.7046448713,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1201592432561.454,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2227.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2465.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "adbd6821366c2b6dec52506e9674a4633ce631d08c3f16f14380942322583c02"
+  },
+  {
+   "id": "HE 300 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 300.0,
+    "b": 300.0,
+    "t_w": 11.0,
+    "t_f": 19.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 14907.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 251656797.06435794,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 85628304.40309434,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1677711.9804290528,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 570855.3626872955,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1868674.0113754363,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 870141.3160548238,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1891783.783853362,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1690324135993.183,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2882.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3300.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "92a0b7748f453dc8ce8d3dac5ab72bc82edeae6970c4c8a3a8486ad2ebd9c96f"
+  },
+  {
+   "id": "HE 300 C",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 320.0,
+    "b": 305.0,
+    "t_w": 16.0,
+    "t_f": 29.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 22507.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 409510130.39769125,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 137363017.93517387,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2559438.3149855705,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 900741.1012142549,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2926674.011375436,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1374410.7634436565,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6040946.462141826,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2908009430442.1147,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4192.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17690.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5120.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "35d6b4d0a2777a060d62daf59c0126869a55d2a013d4ed4f45a39a2d977fdaf4"
+  },
+  {
+   "id": "HE 300 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 340.0,
+    "b": 310.0,
+    "t_w": 21.0,
+    "t_f": 39.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 30307.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 592010130.3976912,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 194030745.37086424,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3482412.531751125,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1251811.2604571886,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4077674.011375436,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1913180.210832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 14107759.424066402,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4394844890336.4175,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5502.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24180.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7140.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d6948e0d63ffee2a015957a2a63a1102408c424d7a57fade3d46970787769e1e"
+  },
+  {
+   "id": "HE 320 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 310.0,
+    "b": 300.0,
+    "t_w": 9.0,
+    "t_f": 15.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 12436.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 229285914.37061095,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 69852387.63327356,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1479263.963681361,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 465682.5842218237,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1628089.382497467,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 709739.7870992908,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1118640.4232401114,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1514578760632.681,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2511.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9300.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2790.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "82ebbe18d49679a9ef47cc655abc67b54630b4d2b2b780ba4e9012e999d20453"
+  },
+  {
+   "id": "HE 320 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 320.0,
+    "b": 300.0,
+    "t_w": 11.5,
+    "t_f": 20.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 16134.27895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 308235422.49561095,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 92388251.5993898,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1926471.3905975684,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 615921.6773292654,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2149240.007497467,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 939096.6982937071,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2304528.477424717,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2071812316382.0413,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3208.5,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12300.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3680.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "b3bfc582e9e7b064bf01ebb9dfe67fb73364cf64bfadea4ce0324dc7863c6328"
+  },
+  {
+   "id": "HE 340 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 330.0,
+    "b": 300.0,
+    "t_w": 9.5,
+    "t_f": 16.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 13347.27895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 276931062.72596353,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 74359992.54425792,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1678370.0771270518,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 495733.28362838615,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1850475.5180972645,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 755947.544338174,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1314054.0666212225,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1827066844308.2234,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2821.5,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9900.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3135.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "6bcf7fc1d322fe78f2c17e1331c8358a32f2323b281a4273afa897d0c61cb31c"
+  },
+  {
+   "id": "HE 340 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 340.0,
+    "b": 300.0,
+    "t_w": 12.0,
+    "t_f": 21.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 17089.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 366563994.60096353,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 96899384.49722138,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2156258.7917703735,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 645995.8966481425,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2408106.143097264,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 985720.7055325904,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2628467.523457278,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2457422896753.314,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3564.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12900.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4080.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "719f6d77a88bb7dc916a407dbd8c0d97e96f7da01c1430fecfe96c96fc48d168"
+  },
+  {
+   "id": "HE 340 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 377.0,
+    "b": 309.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 31582.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 763716794.3509635,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 197107116.62086424,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4051547.980641716,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1275774.2176107718,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4717571.393097265,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1952708.960832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15115720.46693708,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5596314531878.732,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6237.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24720.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7917.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9424b93132b90a52e0c5802eeeec2bfd636ad2e89a31ed9d149e5e8e54ce358e"
+  },
+  {
+   "id": "HE 360 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 350.0,
+    "b": 300.0,
+    "t_w": 10.0,
+    "t_f": 17.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 14275.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 330897896.7721125,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 78868434.86511172,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1890845.1244120712,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 525789.5657674115,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2088473.6536970618,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 802277.9265770573,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1533421.0226677784,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2179849600514.0022,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3150.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10500.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3500.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "47dab2c24ad1399a084b32d6f011cc2920a57a058de2465984170b4c189ea594"
+  },
+  {
+   "id": "HE 360 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 360.0,
+    "b": 300.0,
+    "t_w": 12.5,
+    "t_f": 22.5,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 18063.278955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 431934537.3971125,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 101411689.49242239,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2399636.318872847,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 676077.9299494827,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2682989.278697062,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1032489.8377714736,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2983365.1690397607,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2887856314061.5596,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3937.5,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13500.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4500.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d259d4c49dfcaeffaf5874be38dba177307ce816b16a894543a24d701bd194d4"
+  },
+  {
+   "id": "HE 360 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 395.0,
+    "b": 308.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 31880.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 848670323.8554457,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 195217561.45419756,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4297064.9309136495,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1267646.502949335,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4989317.403697061,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1942353.460832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15128619.800270414,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6150573295566.3125,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6615.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24640.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8295.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "c363c31398fea16723c96b158620502c21681e1b9be3c273c01dde93c3e3f353"
+  },
+  {
+   "id": "HE 400 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 390.0,
+    "b": 300.0,
+    "t_w": 11.0,
+    "t_f": 19.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 15897.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 450693960.4731016,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 85638286.90309434,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2311251.079349239,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 570921.9126872956,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2561799.064374423,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 872863.8160548238,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1931713.783853362,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2946834861907.202,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3872.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4290.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "fe16fc73a7a5d279ce48002d28123d7d3b9285b86d899c236633a80d1129d4e8"
+  },
+  {
+   "id": "HE 400 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 400.0,
+    "b": 300.0,
+    "t_w": 13.5,
+    "t_f": 24.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 19777.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 576805253.806435,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 108190432.55618276,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2884026.2690321747,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 721269.5503745517,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3231739.064374423,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1104036.03974924,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3610277.143037518,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3823882648265.723,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4752.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 14400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5400.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "6b6ab148aa70387c3ba3f58689a84091d4b21bbf266398fdf6982afc03865ba8"
+  },
+  {
+   "id": "HE 400 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 432.0,
+    "b": 307.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 32577.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1041190960.4731016,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 193354989.5375309,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4820328.520708804,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1259641.6256516671,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5570619.064374423,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1934132.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15200172.133603746,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7427925278073.787,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7392.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24560.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9072.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "316ae8a93eb3a6e65b798cf6a497b7acd52c683aa63e4e6c7e3f373833f606fd"
+  },
+  {
+   "id": "HE 450 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 440.0,
+    "b": 300.0,
+    "t_w": 11.5,
+    "t_f": 21.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 17802.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 637216333.5018021,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 94653333.60980646,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2896437.879553646,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 631022.2240653764,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3215867.480351683,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 965531.1357937071,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2501090.9923990793,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4154358475467.8086,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4577.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5060.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "2045ff1293dd473342e62e381071f2253abc28d769fc361d829c0d70d26b74c1"
+  },
+  {
+   "id": "HE 450 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 450.0,
+    "b": 300.0,
+    "t_w": 14.0,
+    "t_f": 26.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 21797.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 798875665.1684687,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 117213309.02057542,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3550558.5118598607,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 781422.0601371696,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3982369.980351683,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1197656.4844881233,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4479743.1969161285,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5268034960620.742,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5572.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6300.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d5877a52d7951a14edc1ca7fb487258996c296b6d622636ee2a3f67c98dc638c"
+  },
+  {
+   "id": "HE 450 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 478.0,
+    "b": 307.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 33543.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1314843420.501802,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 193390490.0375309,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5501436.905865281,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1259872.8992673024,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 6331016.980351683,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1939204.210832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15342174.133603746,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9275201292690.02,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 8358.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24560.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 10038.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "bc3bb58e541859c21b8f4eaaaf5c3eb89aa49561d13d10690e3b71957dbe00a9"
+  },
+  {
+   "id": "HE 500 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 490.0,
+    "b": 300.0,
+    "t_w": 12.0,
+    "t_f": 23.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 19753.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 869747803.9987898,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 103670552.49722138,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3549991.036729754,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 691137.0166481425,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3948856.896328943,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1058512.7055325904,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3178153.505886898,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5652351780891.628,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5328.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13800.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5880.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "01aa4ea0d55ac5c932642e8419dfa1a6100c35c183e93cb86547421b64facbda"
+  },
+  {
+   "id": "HE 500 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 500.0,
+    "b": 300.0,
+    "t_w": 14.5,
+    "t_f": 28.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 23863.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1071757883.9987898,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 126239215.16567087,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4287031.535995159,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 841594.7677711392,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4814566.896328943,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1291648.6792270066,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5481373.201198219,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7031019327867.205,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6438.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 16800.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7250.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9f1f3581ad4337107df3907990305b8f34a2b97b3e0956dc97286299ac3f8ee9"
+  },
+  {
+   "id": "HE 500 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 524.0,
+    "b": 306.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 34429.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1619289411.9987898,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 191547143.87086424,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6180493.938926678,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1251942.1168030342,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7094272.896328943,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1932015.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15441509.46693708,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 11217766933653.293,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9324.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24480.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 11004.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "f832ab83d454088c8c5184721ef4d6060e8563088dcac6089d332a0770e176b1"
+  },
+  {
+   "id": "HE 550 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 540.0,
+    "b": 300.0,
+    "t_w": 12.5,
+    "t_f": 24.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 21175.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1119322215.7009661,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 108190498.08617239,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4145637.835929504,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 721269.9872411493,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4621817.591261736,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1106903.9002714737,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3603555.8642453067,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7201592314607.9795,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6150.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 14400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6750.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "0014bfdab24519646e32fdeeb96d2fffa450fda73a2a9d5a272622ce45c1e2dc"
+  },
+  {
+   "id": "HE 550 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 550.0,
+    "b": 300.0,
+    "t_w": 15.0,
+    "t_f": 29.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 25405.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1366908775.7009661,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 130768985.6164691,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4970577.366185331,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 871793.2374431273,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5590607.591261736,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1341142.37396589,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6101732.249414813,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 8874016056179.998,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7380.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8250.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ed37f71fd5df2d1b77b830872ab57f19073556d4578ad649f91f774431dd61e5"
+  },
+  {
+   "id": "HE 550 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 572.0,
+    "b": 306.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 35437.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1979839599.7009661,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 191584187.87086424,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6922516.08287051,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1252184.234450093,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7932683.591261736,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1937307.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15589685.46693708,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 13555730796990.87,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 10332.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24480.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 12012.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "237c3aa4f0c1d4ed2ed38b869456213b8bdb8279413f1fc76cd98663dc0edb25"
+  },
+  {
+   "id": "HE 600 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 590.0,
+    "b": 300.0,
+    "t_w": 13.0,
+    "t_f": 25.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 22645.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1412081108.7599163,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 112713166.64749286,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4786715.622914971,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 751421.1109832857,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5350386.286194528,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1155656.595010357,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4068805.7454621163,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 8995215155761.477,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7020.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7670.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "5ab5e60b6b29770fce32c1b1875c36850653786e8c17aeeafb306683cd6052fa"
+  },
+  {
+   "id": "HE 600 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 600.0,
+    "b": 300.0,
+    "t_w": 15.5,
+    "t_f": 30.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 26995.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1710411108.7599163,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 135302457.78963676,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5701370.362533054,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 902016.3852642451,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 6425136.286194528,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1391057.5687047732,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6771259.586271287,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 10989942133963.246,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 8370.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 18000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9300.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "15d03dc26d9e38084266c4d7393c78a337e4d557457ac954e8e3410cc0875b57"
+  },
+  {
+   "id": "HE 600 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 620.0,
+    "b": 305.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 36365.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2374475442.09325,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 189754625.20419756,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 7659598.200300805,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1244292.6242898202,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 8772086.28619453,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1930379.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15695194.800270414,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 15958363979673.016,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 11340.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 13020.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "6c1bec0d462ccc87eb03105fd2fd9eb3d96e4638312064f70a8f625fcf66d007"
+  },
+  {
+   "id": "HE 650 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 640.0,
+    "b": 300.0,
+    "t_w": 13.5,
+    "t_f": 26.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 24163.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1751782355.1756408,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 117238819.93118276,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5474319.859923878,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 781592.1328745517,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 6136290.981127322,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1204788.78974924,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4576044.759933951,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 11049641539694.043,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7938.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8640.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "c1183af0122e2b6cb8e0ab0f5c37852817cc1ad1bb59727901dfb809cd837334"
+  },
+  {
+   "id": "HE 650 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 650.0,
+    "b": 300.0,
+    "t_w": 16.0,
+    "t_f": 31.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 28633.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2106160995.1756408,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 139839938.43517387,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6480495.369771203,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 932266.2562344925,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7319880.981127322,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1441412.2634436565,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 7492242.955446614,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 13395302662689.914,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9408.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 18600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 10400.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9a4fc6349614bbd991d949a8e5444b112ed1f0fa910741560a2a5fb4a8257ee7"
+  },
+  {
+   "id": "HE 650 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 668.0,
+    "b": 305.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 37373.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2816675808.508974,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 189791669.20419756,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 8433161.103320282,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1244535.53576523,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 9656960.981127322,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1935671.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15843370.800270414,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 18712699416857.062,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 12348.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 14028.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "24fb15dccd7294b3daab854a5ad7556b8ba510afcdd2ee7e0d296825dcbbe916"
+  },
+  {
+   "id": "HE 700 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 690.0,
+    "b": 300.0,
+    "t_w": 14.5,
+    "t_f": 27.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 26047.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2153013562.948139,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 121787993.16567087,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6240619.023038085,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 811919.9544378058,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7031821.676060115,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1256740.6792270066,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5215451.602185446,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 13383556591960.195,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9222.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 16200.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 10005.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a489a4bf7b41ee74a326a7ff9d4e0bc4a3814041142182477aac31c920967a29"
+  },
+  {
+   "id": "HE 700 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 700.0,
+    "b": 300.0,
+    "t_w": 17.0,
+    "t_f": 32.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 30637.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2568884282.948139,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 144408560.1433564,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 7339669.3798518265,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 962723.7342890428,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 8327131.676060115,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1495044.1529214229,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 8388246.7439098945,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 16109641335352.268,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 10812.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 19200.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 11900.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "e4c4577bf498ea34e46ad72d08a22c1bc2a32feb514f728d420df7d3283d5ea6"
+  },
+  {
+   "id": "HE 700 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 716.0,
+    "b": 304.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 38301.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 3292780581.614806,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 187974306.5375309,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 9197711.121829066,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1236673.0693258613,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 10538987.676060114,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1928783.710832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15948880.133603746,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 21474936676073.68,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 13356.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24320.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 15036.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "43d1536ab42764022f0ec077cf24637baf979c3b8d4e367f296be1f111284f30"
+  },
+  {
+   "id": "HE 800 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 790.0,
+    "b": 300.0,
+    "t_w": 15.0,
+    "t_f": 28.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 28435.778955533042,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 3015665232.4742656,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 126337048.1164691,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 7634595.525251305,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 842246.9874431273,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 8647021.844881235,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1309754.87396589,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5880926.4682105845,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 18339212241634.77,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 11010.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 16800.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 11850.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "81a3cd17948c27d64e45c1adf58e8c2be7afe19773824f8356d161607bc2f440"
+  },
+  {
+   "id": "HE 800 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 800.0,
+    "b": 300.0,
+    "t_w": 17.5,
+    "t_f": 33.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 33270.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 3572075004.140932,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 148980571.9351685,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 8930187.51035233,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 993203.8129011234,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 10176244.344881235,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1550446.4726603061,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 9322969.571077734,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 21910907920792.086,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 12845.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 19800.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 14000.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "43e1f169de036f4d7ac8aa6efffc9e5d3b823df4423786663b480fbffbfede96"
+  },
+  {
+   "id": "HE 800 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 814.0,
+    "b": 303.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 40279.77895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 4407218844.474265,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 186207691.37086424,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 10828547.529420799,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1229093.6724149454,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 12435235.844881235,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1927448.210832489,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 16208739.46693708,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 27888139728922.965,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 15414.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24240.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 17094.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a655e59b37e4ae67531aa62778272a5603db1c636310f663127d7d4171c06fdf"
+  },
+  {
+   "id": "HE 900 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 890.0,
+    "b": 300.0,
+    "t_w": 16.0,
+    "t_f": 30.0,
+    "r": 30.0
+   },
+   "properties": {
+    "A": {
+     "value": 32052.566611769187,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 4220750180.183802,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 135474720.34170943,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 9484831.865581578,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 903164.8022780629,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 10811038.145531137,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1414477.531247229,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 7490141.7890031105,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 25049275791182.074,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 13280.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 18000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 14240.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "5216af9af509050747c7ab0d1b3de200c3d74cb2f396061423b868bfdcb6eb48"
+  },
+  {
+   "id": "HE 900 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 900.0,
+    "b": 300.0,
+    "t_w": 18.5,
+    "t_f": 35.0,
+    "r": 30.0
+   },
+   "properties": {
+    "A": {
+     "value": 37127.56661176919,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 4940647471.850469,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 158158952.03432506,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 10979216.604112154,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1054393.013562167,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 12584100.645531137,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1658340.1145119406,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 11501929.86664249,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 29584620471470.72,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 15355.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 21000.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 16650.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "05d47043ddda051ab8ca8fb2117bf4233919d6a8159016e43228ba0f787ee605"
+  },
+  {
+   "id": "HE 1000 A",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 990.0,
+    "b": 300.0,
+    "t_w": 16.5,
+    "t_f": 31.0,
+    "r": 30.0
+   },
+   "properties": {
+    "A": {
+     "value": 34684.56661176919,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 5538462368.214045,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 140044531.7260796,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 11188812.865078878,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 933630.2115071975,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 12824377.909507826,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1469712.6729001713,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 8348450.28312175,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 32199073745593.156,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 15312.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 18600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 16335.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "960125397129eeeebb0bf3b5b1571b140c548d33774214b5c7adc2e71db48db7"
+  },
+  {
+   "id": "HE 1000 B",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 1000.0,
+    "b": 300.0,
+    "t_w": 19.0,
+    "t_f": 36.0,
+    "r": 30.0
+   },
+   "properties": {
+    "A": {
+     "value": 40004.56661176919,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 6447482941.547379,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 162757653.87699428,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 12894965.883094756,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1085051.0258466285,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 14855117.909507826,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1716268.3811648828,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 12670799.396418413,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 37812509179318.82,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 17632.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 21600.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 19000.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ab848c6b1aa32f54d61ff5963195c4d74af7cbe30e5e41ec69cb497eaece4cdc"
+  },
+  {
+   "id": "HE 1000 M",
+   "family": "HE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 1008.0,
+    "b": 302.0,
+    "t_w": 21.0,
+    "t_f": 40.0,
+    "r": 30.0
+   },
+   "properties": {
+    "A": {
+     "value": 44420.56661176919,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 7222994493.547379,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 184593267.2059358,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 14331338.280847972,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1222471.9682512304,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 16567949.909507826,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1939680.947776652,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 17129908.80439588,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 43242080402593.695,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 19488.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24160.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 21168.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, European sections: HE sections, dimensions and properties (CEHSD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "2673f7fe7f4967eb3b496dc0a4d407885c56224929b30727a93d1906682c2c16"
+  }
+ ]
+}

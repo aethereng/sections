@@ -1,0 +1,16 @@
+[package]
+name = "aether-sections-wasm"
+description = "The WebAssembly build of aether-sections: JSON in, JSON out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aether-sections = { path = "../aether-sections" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+wasm-bindgen = "0.2"

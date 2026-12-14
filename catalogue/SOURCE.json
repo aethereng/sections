@@ -1,0 +1,20 @@
+{
+ "etere_commit": "ef936cbaeeb231d2c0a7e267173e982354c11711",
+ "from": "registry/catalogue/",
+ "files": {
+  "he.dims.yaml": "43be277e9f48a164b8e7263c16533b68ad3bb1cf8e2208d6207dc2ce2ac6dff0",
+  "he.json": "d25aed5ff2500e5668f6cfc45d7a0e06dd1186b8982e383af58fbde3491103b6",
+  "hss-rect.dims.yaml": "ae9b809a62fa07876b090d2c21eb596bb64100829e5d23fb835b01698d9c0c0e",
+  "hss-rect.json": "561600c728d737f6334dc3c6f61aff5d456b1103a0d31c3f4b65058946bac010",
+  "hss-round.dims.yaml": "c562cbccf18f0c7d5338254b301c1c288c92d9902b6ab93e179c6647dded2fef",
+  "hss-round.json": "010abf983dc405935cce921586ee1cf1bc7b8bf55e8d024619138b06358b9b0b",
+  "ipe.dims.yaml": "d7e00a343079515db6ca8538e02b43d0fcd8fd36975001befb3362cb6adfdf27",
+  "ipe.json": "1e011a6a0ac890e1873e72ac31aa0e1e17ae0b4b50c09e5ffd8dd7412982c034",
+  "ub.dims.yaml": "6429dcd14576660d1c970a348f693ec3552a96ae3fb9f742cf3cf01ec8dd16ed",
+  "ub.json": "ae6b83518a351c28e8565706c023e1c87f212ea186d844c372ac647ea4ba8184",
+  "uc.dims.yaml": "f786f70d86ff1e74676d84acb8641da284d8bcb0d121c01dc0f9e04f187fc06a",
+  "uc.json": "ff2b13632a8820c1e959efa8693b675bb2bc613f55ac64b554924f1d37faa334",
+  "w.dims.yaml": "d5e1f290ed5a9b535fb9da888faf384c1c9cf02a6b1d6cb686bdc3a752d4e805",
+  "w.json": "5279ce9a85c56493eb83d19939c8431e55e9ccab97ab98fd7f8926804d457aec"
+ }
+}

@@ -1,0 +1,13 @@
+# The compiler the engine, its tests and its WebAssembly build use.
+#
+# rustup reads this file from rust/ and from every directory below it, so cargo, rustc and
+# wasm-pack run there use this toolchain, and `rustup toolchain install` run there installs it with
+# the target below. native/ and web/src-tauri/ lie outside rust/ and build with the default
+# toolchain.
+#
+# An exact release, because the compiler is an input to the vendored engine: web/scripts/
+# engine-marker.mjs and scripts/check_vendored_engine.py hash this file with the build's other
+# inputs, so moving this line marks the vendored engine stale until `npm run sync:etere` rebuilds it.
+[toolchain]
+channel = "1.97.1"
+targets = ["wasm32-unknown-unknown"]

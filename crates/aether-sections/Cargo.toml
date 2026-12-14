@@ -1,0 +1,16 @@
+[package]
+name = "aether-sections"
+description = "Section properties of seven kinds of structural steel section, evaluated exactly and rounded once"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+# `float_roundtrip` reads every JSON number to the nearest double: the golden vectors and the
+# catalogue are compared bit for bit.
+serde_json = { version = "1", features = ["float_roundtrip"] }

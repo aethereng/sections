@@ -1,0 +1,38 @@
+# The IPE family's nominal dimensions, the authored input to `registry/catalogue/ipe.json`.
+#
+# Each row is one section as the document named in `source` prints it: its designation, then
+# h, b, t_w, t_f and the root radius r, in mm, at the document's own precision. Every property in
+# ipe.json is computed by etere from these five numbers; no published property is carried here.
+#
+# EN 10365:2017 Table 1 prints the same h, b, t_w and t_f for all 21 sections. It is not the source
+# for r: its clause 5 leaves the radii of fillets to the manufacturer.
+#
+# Edit a row, then run `python scripts/gen_section_catalogue.py --write`.
+family: IPE
+kind: i
+geometry_type: open_thin_walled
+unit: mm
+source: "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)"
+columns: [id, h, b, t_w, t_f, r]
+sections:
+  - ["IPE 100", 100.0, 55.0, 4.1, 5.7, 7.0]
+  - ["IPE 120", 120.0, 64.0, 4.4, 6.3, 7.0]
+  - ["IPE 140", 140.0, 73.0, 4.7, 6.9, 7.0]
+  - ["IPE 160", 160.0, 82.0, 5.0, 7.4, 9.0]
+  - ["IPE 180", 180.0, 91.0, 5.3, 8.0, 9.0]
+  - ["IPE 200", 200.0, 100.0, 5.6, 8.5, 12.0]
+  - ["IPE 220", 220.0, 110.0, 5.9, 9.2, 12.0]
+  - ["IPE 240", 240.0, 120.0, 6.2, 9.8, 15.0]
+  - ["IPE 270", 270.0, 135.0, 6.6, 10.2, 15.0]
+  - ["IPE 300", 300.0, 150.0, 7.1, 10.7, 15.0]
+  - ["IPE 330", 330.0, 160.0, 7.5, 11.5, 20.0]
+  - ["IPE 360", 360.0, 170.0, 8.0, 12.7, 16.0]
+  - ["IPE 400", 400.0, 180.0, 8.6, 13.5, 20.0]
+  - ["IPE 450", 450.0, 190.0, 9.4, 14.6, 20.0]
+  - ["IPE 500", 500.0, 200.0, 10.2, 16.0, 20.0]
+  - ["IPE 550", 550.0, 210.0, 11.1, 17.2, 27.0]
+  - ["IPE 600", 600.0, 220.0, 12.0, 19.0, 20.0]
+  - ["IPE 750 x 134", 750.0, 264.0, 12.0, 15.5, 20.0]
+  - ["IPE 750 x 147", 753.0, 265.0, 13.2, 17.0, 20.0]
+  - ["IPE 750 x 173", 762.0, 267.0, 14.4, 21.6, 20.0]
+  - ["IPE 750 x 196", 770.0, 268.0, 15.6, 25.4, 20.0]

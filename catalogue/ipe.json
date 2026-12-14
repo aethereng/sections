@@ -1,0 +1,1500 @@
+{
+ "format": "etere.section-catalogue/1",
+ "family": "IPE",
+ "generator": "scripts/gen_section_catalogue.py",
+ "input": "registry/catalogue/ipe.dims.yaml",
+ "note": "Generated; never hand-edit. Each section's dims are transcribed from the document its `source` names; every property is computed by etere from those dims. `digest` is the section's content digest as the engine hashes it.",
+ "sections": [
+  {
+   "id": "IPE 100",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 100.0,
+    "b": 55.0,
+    "t_w": 4.1,
+    "t_f": 5.7,
+    "r": 7.0
+   },
+   "properties": {
+    "A": {
+     "value": 1032.3219599741,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1710121.2924353818,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 159186.8220697948,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 34202.42584870764,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 5788.6117116289015,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 39406.836773700605,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 9145.58557109894,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 11574.237308834066,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 353891805.84685737,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 363.26,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 627.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 409.99999999999994,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "cf129b3bb18e8cf4bba44552d27d225aded9be3c0e5d425269f5bdd9b18e60b1"
+  },
+  {
+   "id": "IPE 120",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 120.0,
+    "b": 64.0,
+    "t_w": 4.4,
+    "t_f": 6.3,
+    "r": 7.0
+   },
+   "properties": {
+    "A": {
+     "value": 1321.0219599741001,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 3177533.887697598,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 276681.8467685572,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 52958.8981282933,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 8646.307711517413,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 60725.03619745714,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 13580.519365095055,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 16901.110220148526,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 894214285.9128524,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 472.56000000000006,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 806.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 528.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "f8b92b55d326e4c97b1f3bf5637bc104f19dea11022332fcb2e6f2e0ccc07f28"
+  },
+  {
+   "id": "IPE 140",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 140.0,
+    "b": 73.0,
+    "t_w": 4.7,
+    "t_f": 6.9,
+    "r": 7.0
+   },
+   "properties": {
+    "A": {
+     "value": 1642.6019599741003,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 5412240.436526437,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 449178.10925551853,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 77317.72052180624,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 12306.249568644344,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 88344.3796212137,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 19246.60215909117,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 23994.851103046214,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1989366051.027039,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 593.14,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1007.4000000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 658.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a63610ab351e91c0e7075ba2a14250faabe5df6dbd25e0a05bc1aa4bd950655b"
+  },
+  {
+   "id": "IPE 160",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 160.0,
+    "b": 82.0,
+    "t_w": 5.0,
+    "t_f": 7.4,
+    "r": 9.0
+   },
+   "properties": {
+    "A": {
+     "value": 2009.1309950592267,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 8692929.261758054,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 683145.5100798655,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 108661.61577197566,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 16662.085611704035,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 123859.65128576683,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 26099.90644318111,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 35406.085236357925,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3977061384.576852,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 726.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1213.6000000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 800.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "bd2f276509564472a3d0d6027cc0b373827458416b848eee8c18d9bd01a0316e"
+  },
+  {
+   "id": "IPE 180",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 180.0,
+    "b": 91.0,
+    "t_w": 5.3,
+    "t_f": 8.0,
+    "r": 9.0
+   },
+   "properties": {
+    "A": {
+     "value": 2394.7309950592266,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 13169589.941987235,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 1008504.1087935419,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 146328.7771331915,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 22164.92546798993,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 166414.96263932355,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 34599.72609243999,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 47263.8977645657,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7458896388.637036,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 869.1999999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1456.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 954.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "27c2837a06ca11bd666ce7b92c35e12d0ab21780786cf15583c24fe0edc922b9"
+  },
+  {
+   "id": "IPE 200",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 200.0,
+    "b": 100.0,
+    "t_w": 5.6,
+    "t_f": 8.5,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 2848.4106578830697,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 19431682.510835927,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 1423683.2728531647,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 194316.82510835928,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 28473.665457063296,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 220638.64730170404,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 44612.15773666943,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 69157.87232056132,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 13052417225.722368,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1024.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 1700.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1120.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "10b92c1f2ed7cbf27a6ceb7bd812d2f02d8d42ec9ac937837cdaa1319d1d730e"
+  },
+  {
+   "id": "IPE 220",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 220.0,
+    "b": 110.0,
+    "t_w": 5.9,
+    "t_f": 9.2,
+    "r": 12.0
+   },
+   "properties": {
+    "A": {
+     "value": 3337.0506578830696,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 27718387.94364793,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 2048861.5086139678,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 251985.3449422539,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 37252.02742934487,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 285406.00242001656,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 58110.40333535189,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 90306.0525588366,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 22761130317.033947,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1189.44,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2023.9999999999998,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1298.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a38d2a0d3ec9f9cf4e3a4b23597173a35a642776a57a915723788033d45cb534"
+  },
+  {
+   "id": "IPE 240",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 240.0,
+    "b": 120.0,
+    "t_w": 6.2,
+    "t_f": 9.8,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 3911.621652942297,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 38916262.36399349,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 2836341.6458317633,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 324302.18636661244,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 47272.36076386272,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 366645.3333601066,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 73923.90791825557,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 129534.98544802597,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 37575882487.39566,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1366.48,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2352.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1488.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "8ac9da3a87a26f80c3e3d1fc05d5c3a6dd516aca5c74a316fa4bc46554d1a1d0"
+  },
+  {
+   "id": "IPE 270",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 270.0,
+    "b": 135.0,
+    "t_w": 6.6,
+    "t_f": 10.2,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 4594.5016529422965,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 57897829.39631645,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 4198687.84293185,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 428872.8103430848,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 62202.78285824962,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 483996.81749306415,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 96950.13624884402,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 159031.24436891513,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 70848700648.51045,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1647.36,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2754.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1782.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "e533f2cb85b77fc74f02845304f0794aa295bce5ef4d6c5e2acca40039cf508c"
+  },
+  {
+   "id": "IPE 300",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 300.0,
+    "b": 150.0,
+    "t_w": 7.1,
+    "t_f": 10.7,
+    "r": 15.0
+   },
+   "properties": {
+    "A": {
+     "value": 5381.201652942296,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 83561091.85847975,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 6037784.2439929135,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 557073.9457231984,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 80503.78991990551,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 628355.8864607274,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 125218.8341620796,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 199186.91786049947,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 126332318257.75562,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1978.06,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 3210.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2130.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "0d7e498957903a1b55fc0f997ce787bcc0f215a04b828cf853bdb5fd0b751b33"
+  },
+  {
+   "id": "IPE 330",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 330.0,
+    "b": 160.0,
+    "t_w": 7.5,
+    "t_f": 11.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 6325.8629385640825,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 119082623.30068013,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 7889474.0868068775,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 721712.8684889704,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 98618.42608508597,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 813929.1606316384,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 154338.72395756363,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 304000.97275428544,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 200081500670.59625,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2302.5,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 3680.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2475.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "92ff19d3f471fcb94e8c70f30df4c0176dbb662e3f86c7fb9794ce4e5c09d9d3"
+  },
+  {
+   "id": "IPE 360",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 360.0,
+    "b": 170.0,
+    "t_w": 8.0,
+    "t_f": 12.7,
+    "r": 16.0
+   },
+   "properties": {
+    "A": {
+     "value": 7214.552280681013,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 161131022.86277297,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 10428043.324902656,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 895172.3492376277,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 122682.8626459136,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1009714.2067337038,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 190532.97894695358,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 353063.8054928967,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 314450581463.087,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2676.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4318.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2880.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "c0c1c56df76dcedba6e982f5b739874b6fd68ec89bda599ec2c5b0807b204468"
+  },
+  {
+   "id": "IPE 400",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 400.0,
+    "b": 180.0,
+    "t_w": 8.6,
+    "t_f": 13.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 8411.162938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 230147208.36746454,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 13172992.749449113,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1150736.0418373228,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 146366.58610499016,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1300825.612604253,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 228607.15607377386,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 496738.05389225273,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 491952824036.5987,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3207.7999999999997,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4860.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3440.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "b961dc73938a5dc475aacd75e34d666d64dc73da88fd0bce8a1e39c32b3e3593"
+  },
+  {
+   "id": "IPE 450",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 450.0,
+    "b": 190.0,
+    "t_w": 9.4,
+    "t_f": 14.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 9846.882938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 335970639.12181836,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 16753044.401311636,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1493202.840541415,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 176347.83580328038,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1694629.9408359346,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 275973.2032491995,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 649756.0129690713,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 793981891694.2388,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3955.52,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5548.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4230.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "c291ebf64d4bf20b53ab21d75f36964447eeed05c80f043330b3ca94de239b56"
+  },
+  {
+   "id": "IPE 500",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 500.0,
+    "b": 200.0,
+    "t_w": 10.2,
+    "t_f": 16.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 11516.962938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 480168865.96167046,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 21410978.824114498,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1920675.4638466819,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 214109.788241145,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2186124.202186047,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 335457.7564246251,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 871070.2499486982,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1253912563855.4417,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4773.599999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 6400.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5100.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "470bf1952ad9c27edcc1fbbe9795aa55ce29868aeda47a4e5ff99004c330aab9"
+  },
+  {
+   "id": "IPE 550",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 550.0,
+    "b": 210.0,
+    "t_w": 11.1,
+    "t_f": 17.2,
+    "r": 27.0
+   },
+   "properties": {
+    "A": {
+     "value": 13572.93895553304,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 679329240.7213115,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 26706929.927780543,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2470288.1480774963,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 254351.71359790993,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2819740.7069370258,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 402388.87400260044,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1324001.3045614923,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1895363041767.4602,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5723.16,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7224.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6105.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "24caf7164328c2c70eb7ac767a8696fce709013566fc5a3e9d149d238d575f2b"
+  },
+  {
+   "id": "IPE 600",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 600.0,
+    "b": 220.0,
+    "t_w": 12.0,
+    "t_f": 19.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 15447.362938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 909520211.0317802,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 33842044.3069924,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3031734.036772601,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 307654.9482453854,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3471063.060298559,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 483626.10306933284,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1538994.1248732924,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2855938579578.165,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6744.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8360.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7200.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "54c501c6f396f1f3bec6e3c165702c09d785d76808d649329bfafb4a66655137"
+  },
+  {
+   "id": "IPE 750 x 134",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 750.0,
+    "b": 264.0,
+    "t_w": 12.0,
+    "t_f": 15.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 17155.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1518940962.100154,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 47678657.640325725,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4050509.232267077,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 361201.95182064944,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4678362.05097584,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 569622.1030693328,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1249134.9264583737,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6430542732510.935,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 8628.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8184.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9000.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "3f3ea9d8874490edf4cf2b4f295cd471a5c3997e41ae63a625272b9f8a12d854"
+  },
+  {
+   "id": "IPE 750 x 147",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 753.0,
+    "b": 265.0,
+    "t_w": 13.2,
+    "t_f": 17.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 18844.16293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1672536786.8334873,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 52911963.424000144,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4442328.783090271,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 399335.57301132183,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5143556.350975839,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 632032.2608324713,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1632331.031934275,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7165549734731.796,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9490.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9010.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9939.6,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "64cda86f04aed7b0978e559fa4e11d21e97b8340a8abff2351412c993ab9102f"
+  },
+  {
+   "id": "IPE 750 x 173",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 762.0,
+    "b": 267.0,
+    "t_w": 14.4,
+    "t_f": 21.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 22228.482938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2070137935.9779882,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 68753417.17192367,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5433432.902829366,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 515006.8702016754,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 6251929.978681983,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 811189.9305956098,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2787359.856259154,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9422521066714.48,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 10350.72,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11534.400000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 10972.800000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "74980ff55e340bdac229b33a9bd0d140c8c4978a67752b6e8adab583099a2765"
+  },
+  {
+   "id": "IPE 750 x 196",
+   "family": "IPE",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 770.0,
+    "b": 268.0,
+    "t_w": 15.6,
+    "t_f": 25.4,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 25177.282938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2414703318.4997115,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 81770754.9062296,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6271956.671427823,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 610229.514225594,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7207850.203269696,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 960133.0843587482,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4165320.6021237886,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 11334022738806.69,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 11219.52,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13614.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 12012.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020)",
+   "provenance": {
+    "source": "British Steel, European sections: IPE sections, dimensions and properties (CEISD:ENG:042020); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ec0c0a08f90baeeb7cb38198275cf338aba61fe060df33c728f8e57196b1e443"
+  }
+ ]
+}

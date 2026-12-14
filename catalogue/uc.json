@@ -1,0 +1,4411 @@
+{
+ "format": "etere.section-catalogue/1",
+ "family": "UC",
+ "generator": "scripts/gen_section_catalogue.py",
+ "input": "registry/catalogue/uc.dims.yaml",
+ "note": "Generated; never hand-edit. Each section's dims are transcribed from the document its `source` names; every property is computed by etere from those dims. `digest` is the section's content digest as the engine hashes it.",
+ "sections": [
+  {
+   "id": "UC 152x152x23",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 152.4,
+    "b": 152.2,
+    "t_w": 5.8,
+    "t_f": 6.8,
+    "r": 7.6
+   },
+   "properties": {
+    "A": {
+     "value": 2924.541608328653,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 12498038.771150725,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 3999186.002475832,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 164016.25683924835,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 52551.72145171922,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 181981.85806137745,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 80155.72022078418,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 46348.18840083527,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 21195045943.361515,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 805.04,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2069.9199999999996,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 883.92,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ce155832e234fd58074d2ef215fa16122a1540941bb5ede688111b85bbaf636c"
+  },
+  {
+   "id": "UC 152x152x30",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 157.6,
+    "b": 152.9,
+    "t_w": 6.5,
+    "t_f": 9.4,
+    "r": 7.6
+   },
+   "properties": {
+    "A": {
+     "value": 3826.301608328654,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 17480412.92261739,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 5604633.13764407,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 221832.65130225118,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 73311.09401758102,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 247665.06606137747,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 111589.91178369924,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 105180.38347619542,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 30773975678.50743,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 902.1999999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 2874.5200000000004,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1024.3999999999999,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "1da36c4c764dd991fb98f5969d438dcc5c552f274504b7427cb6f48d6f1305db"
+  },
+  {
+   "id": "UC 152x152x37",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 161.8,
+    "b": 154.4,
+    "t_w": 8.0,
+    "t_f": 11.5,
+    "r": 7.6
+   },
+   "properties": {
+    "A": {
+     "value": 4711.181608328654,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 22104678.181817397,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 7062493.639374304,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 273234.5881559629,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 91483.0782302371,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 308760.35406137747,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 139579.6159899457,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 191752.71475359783,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 39885591734.473274,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1110.4,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 3551.2000000000003,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1294.4,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "335d2c11b786f1cec1194da357a4e2e1d137824b2846253a80c9e58d3e045d0e"
+  },
+  {
+   "id": "UC 152x152x44",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 166.0,
+    "b": 155.9,
+    "t_w": 9.5,
+    "t_f": 13.6,
+    "r": 7.6
+   },
+   "properties": {
+    "A": {
+     "value": 5608.6616083286535,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 27031767.103417393,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 8600750.566913906,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 325683.94100502884,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 110336.76160248758,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 372236.79006137745,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 168724.0651961922,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 316963.0799186433,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 49939742121.75159,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1318.6,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4240.4800000000005,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1577.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "8670e0b8bbc999803e2ecf38e0c38c91eaa88d46fc76ee0133adb85893fbf8c2"
+  },
+  {
+   "id": "UC 152x152x51",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 170.2,
+    "b": 157.4,
+    "t_w": 11.0,
+    "t_f": 15.7,
+    "r": 7.6
+   },
+   "properties": {
+    "A": {
+     "value": 6518.7416083286535,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 32273932.25501739,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 10221879.75276288,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 379247.14753251924,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 129884.1137581052,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 438134.06406137743,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 199037.4344024387,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 488294.20538914815,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 60999706292.09702,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1526.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4942.36,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1872.1999999999998,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "e0444865d8ed8017b4f3d773ca34c9cebfe7bad60c5a8a2001123f803532022d"
+  },
+  {
+   "id": "UC 203x203x46",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 203.2,
+    "b": 203.6,
+    "t_w": 7.2,
+    "t_f": 11.0,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 5922.2925209025025,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 46048369.11191071,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 15485165.747019343,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 453231.97944794,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 152113.6124461625,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 501702.35204497154,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 231230.8194240441,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 233447.7975589308,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 143008757558.5305,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1304.6399999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 4479.2,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1463.04,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "5e6c6b5424bfb47d3e9618e5ad1d70007720fd6c7fc035e49e80f0c4a735cb37"
+  },
+  {
+   "id": "UC 203x203x52",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 206.2,
+    "b": 204.3,
+    "t_w": 7.9,
+    "t_f": 12.5,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 6677.432520902503,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 52958358.74904404,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 17779551.98633332,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 513660.1236570712,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 174053.37235764385,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 571658.4590449716,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 264632.38130636,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 331927.6006806592,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 166770819716.5276,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1431.48,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5107.5,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1628.98,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ba934db8ab8ee626c56d7585a336e56087f852801ef04d0fe4702eae9f985104"
+  },
+  {
+   "id": "UC 203x203x60",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 209.6,
+    "b": 205.8,
+    "t_w": 9.4,
+    "t_f": 14.2,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 7686.452520902502,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 61615336.23724404,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 20649955.35623587,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 587932.5976836263,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 200679.83825302107,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 660338.7680449716,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 305757.0371970369,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 490659.70359388634,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 197109812362.32468,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1703.28,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 5844.72,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 1970.24,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "5e094a826fc6a76f1ad320f732321730c3ebc35e93af1a5be82160df8038fc14"
+  },
+  {
+   "id": "UC 203x203x71",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 215.8,
+    "b": 206.4,
+    "t_w": 10.0,
+    "t_f": 17.3,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 9091.892520902502,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 76550363.58124405,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 25377071.506480973,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 709456.5670180172,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 245901.85568295515,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 803022.5600449716,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 374113.32495330763,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 826558.8017675516,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 249978428941.56,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1812.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7141.4400000000005,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2158.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "4541912dbfd685bb88d9e5ec9464268f4514692c9530d30e32f12356e4e06c9f"
+  },
+  {
+   "id": "UC 203x203x86",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 222.2,
+    "b": 209.1,
+    "t_w": 12.7,
+    "t_f": 20.5,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 11012.792520902502,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 94858526.57624403,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 31280069.195124242,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 853812.1203982361,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 299187.653707549,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 980994.3470449715,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 456737.17135652597,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1403457.5829482905,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 318140903564.407,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2301.24,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8573.1,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2821.9399999999996,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a3758f12fdd9a6d4e4062523dfa6c234e4759f006db596c6bb6fb505cc88096a"
+  },
+  {
+   "id": "UC 203x203x100",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 228.6,
+    "b": 210.3,
+    "t_w": 14.5,
+    "t_f": 23.7,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 12734.072520902502,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 113349130.80264404,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 36798855.51060793,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 991680.9344063347,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 349965.34009137354,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1152416.3990449717,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 535000.0306253383,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2143031.807390799,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 386240879436.47955,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2627.4,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9968.22,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3314.7,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "2720dcfedc7377b91f6c7e5c1a965846de41c7896bb8f348b34da409a5d0865b"
+  },
+  {
+   "id": "UC 203x203x113",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 235.0,
+    "b": 212.1,
+    "t_w": 16.3,
+    "t_f": 26.9,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 14502.992520902502,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 133376448.20624404,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 42861143.963275455,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1135118.708138247,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 404159.7733453603,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1333259.7770449715,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 618624.1178941504,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3114274.7162485686,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 464031996156.8653,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2953.5600000000004,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11410.98,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3830.5,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "b949c0e0362f5b120c1416a006098eb7a259da976ed1d27267348caf4820f9f5"
+  },
+  {
+   "id": "UC 203x203x127",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 241.4,
+    "b": 213.9,
+    "t_w": 18.1,
+    "t_f": 30.1,
+    "r": 12.7
+   },
+   "properties": {
+    "A": {
+     "value": 16294.952520902503,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 154742735.13304406,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 49206055.20622687,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1282044.201599371,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 460084.6676599053,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1521154.1630449716,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 705072.2971629628,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4345273.681074637,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 549234174742.62585,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3279.7200000000003,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12876.78,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4369.34,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d9210f51e7f63ed372426cc83a738a55cb8055a0da3f509679f02d0eb8f9d178"
+  },
+  {
+   "id": "UC 254x254x73",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 254.1,
+    "b": 254.6,
+    "t_w": 8.6,
+    "t_f": 14.2,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 9515.022938564081,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 116433917.99156065,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 39101391.19058244,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 916441.7000516384,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 307159.3966267278,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1014051.9036790084,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 467413.81507377385,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 661084.24536547,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 562590914203.5781,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 1941.02,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7230.639999999999,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2185.2599999999998,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "959698af23e96505041549a79cb1f78116653b044f5569bd48f621c2c2b07247"
+  },
+  {
+   "id": "UC 254x254x81",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 256.0,
+    "b": 255.0,
+    "t_w": 9.4,
+    "t_f": 15.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 10412.482938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 128013657.55327795,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 43160819.86264497,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1000106.699634984,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 338516.2342168233,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1112128.6128566545,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 515308.5632491995,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 853651.7780673068,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 623589251808.2891,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2113.12,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 7956.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2406.4,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "24a45e4394e8d422bdeb75700876ec92ed7604f04e7fd20e9e731b1269d785f7"
+  },
+  {
+   "id": "UC 254x254x89",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 260.3,
+    "b": 256.3,
+    "t_w": 10.3,
+    "t_f": 17.3,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 11536.052938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 145039245.02435237,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 48601711.54567265,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1114400.6532796954,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 379256.4303212848,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1245845.9139290086,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 577504.1913215534,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1136485.4037138363,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 717470616265.1062,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2324.71,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 8867.980000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 2681.09,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "8dfed87ca933bf40f306baeca17a68ed5e1dc6c24d86cf900cdb5087ec7b53b3"
+  },
+  {
+   "id": "UC 254x254x101",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 264.0,
+    "b": 257.0,
+    "t_w": 11.9,
+    "t_f": 19.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 13092.882938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 166032346.42794463,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 55523996.86702614,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1257820.8062723079,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 432093.3608328883,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1418493.4928566546,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 658815.6169224046,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1627375.8003329015,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 829130961375.8027,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2675.12,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10074.400000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3141.6,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "15723c321aef1a3614e4fd50a2fa0ec082c4448b5f38b18fbfbc57ebd53385b8"
+  },
+  {
+   "id": "UC 254x254x107",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 266.7,
+    "b": 258.8,
+    "t_w": 12.8,
+    "t_f": 20.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 13843.122938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 177465520.79471067,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 59308508.82405137,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1330825.0528287264,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 458334.68952126254,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1506413.6301790085,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 699494.8802447586,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1878739.8939626543,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 898738012401.233,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2888.96,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10610.800000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3413.76,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "c40fe74bedb31afe2ac3890010b08a2596e8ccfecea60a76d357b13964008cb6"
+  },
+  {
+   "id": "UC 254x254x115",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 269.0,
+    "b": 259.0,
+    "t_w": 13.5,
+    "t_f": 22.1,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 14825.962938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 191714422.44487795,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 64088280.94491601,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1425386.0404823641,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 494890.20034684177,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1620846.7388566546,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 755339.125273256,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2306743.9801315167,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 976699152993.1278,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3034.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11447.800000000001,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3631.5,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "129e2236fe04a26f3c99b27ba54a09c1fe2f84dac2d56350f81b9b3dc2b30ae4"
+  },
+  {
+   "id": "UC 254x254x132",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 276.3,
+    "b": 261.3,
+    "t_w": 15.3,
+    "t_f": 25.3,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 17018.352938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 227648862.2469357,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 75351991.48747978,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1647838.3079763714,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 576746.9689053178,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1891395.3464290085,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 881081.9586679636,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3408114.34532014,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1186812703925.6785,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3453.2100000000005,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13221.78,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4227.39,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "1efd92b6426a5a94268860a73842360630010caedf8ac98044939b10b9586dbf"
+  },
+  {
+   "id": "UC 254x254x149",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 282.0,
+    "b": 263.0,
+    "t_w": 17.3,
+    "t_f": 28.4,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 19177.722938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 261672211.7628048,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 86267260.60852925,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1855831.2890979066,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 656024.7955021237,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2150660.4094443675,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1003553.8418565276,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4790612.141118121,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1387025720206.4795,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3895.96,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 14938.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4878.6,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "0500aac5a6d89f9d77f588e71ae2f788cc435015b1c7f05c3dc902d38cd8ce4b"
+  },
+  {
+   "id": "UC 254x254x167",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 289.1,
+    "b": 265.2,
+    "t_w": 19.2,
+    "t_f": 31.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 21490.48293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 302338448.1851107,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 98749533.8285087,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2091583.8684545879,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 744717.4496870943,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2445649.5501790084,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1140377.7056481633,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6613473.315542081,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1635656665979.9316,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4333.4400000000005,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 16813.68,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5550.72,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "bba6c08d68088afcc9b7d1e013be5a7d5c3ea3e695824b44d3441bf3edf79403"
+  },
+  {
+   "id": "UC 305x305x97",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 307.9,
+    "b": 305.3,
+    "t_w": 9.9,
+    "t_f": 15.4,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 12489.892938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 225043680.33191222,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 73095856.42022824,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1461797.2090413265,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 478846.0951210497,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1611304.2744501054,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 727725.5077338406,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 984016.8628016908,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1563451841463.2878,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 2743.29,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 9403.24,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3048.21,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "e52ad1ee3826ad0625c7dba48d712feea530412a8522b82b223fb20e8ca3aa08"
+  },
+  {
+   "id": "UC 305x305x107",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 311.0,
+    "b": 306.0,
+    "t_w": 10.9,
+    "t_f": 17.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 13766.662938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 250549512.65957457,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 81250905.58032171,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1611250.885270576,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 531051.670459619,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1784496.3665531771,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 807538.8459531226,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1298596.866028055,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1755750818685.1719,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3019.3,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 10404.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3389.9,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "df87ab464899142410600415d8c71c1eba0da21315e6333daee3c566003082ef"
+  },
+  {
+   "id": "UC 305x305x118",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 314.5,
+    "b": 307.4,
+    "t_w": 12.0,
+    "t_f": 18.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 15165.32293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 279274687.9834372,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 90614316.78845903,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1775991.6564924465,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 589553.1346028565,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 1976763.043700105,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 897095.7090693327,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1706986.3212581414,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 1982134717300.6362,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3325.2,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 11496.759999999998,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3774.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "403d19c1f61e45a1f6e48289cbc6dcc57557a7b7da5db605b6d44b808688ab3f"
+  },
+  {
+   "id": "UC 305x305x129",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 318.0,
+    "b": 308.0,
+    "t_w": 13.1,
+    "t_f": 20.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 16659.042938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 310353293.87016,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 100413880.85339092,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 1951907.5086173585,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 652038.1873596812,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2183855.7612593207,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 992757.5646855432,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2244068.63887976,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2220320605127.115,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3626.08,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12689.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4165.8,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d2a5756bbfc175bf13d4c0baa01a3c787e72fd19c2630437ac906784ea5b3b2c"
+  },
+  {
+   "id": "UC 305x305x137",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 320.5,
+    "b": 309.2,
+    "t_w": 13.8,
+    "t_f": 21.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 17586.622938564084,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 330696109.1771872,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 107022003.16736408,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2063626.266316301,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 692250.9907332736,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2315785.6562001053,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1054406.2047140403,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2613126.7439831877,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2388769638616.7065,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3823.98,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13419.279999999999,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4422.900000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "60451df8033f6b362c45b826fc9708542d1ea043420e52fc37e13a9c680c1d3b"
+  },
+  {
+   "id": "UC 305x305x143",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 323.0,
+    "b": 309.0,
+    "t_w": 14.0,
+    "t_f": 22.9,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 18376.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 350287751.22318125,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 112718884.95940295,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2168964.4038587073,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 729572.0709346469,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2438533.2278470336,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1110777.716007897,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3001877.3764643027,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2537865976658.17,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3880.8,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 14152.199999999999,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4522.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "7e5ce50922d3a14fc15b1d0dbc0a45831f64865ea20b0adea0f6584d12dbb4a3"
+  },
+  {
+   "id": "UC 305x305x158",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 327.1,
+    "b": 311.2,
+    "t_w": 15.8,
+    "t_f": 25.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 20281.542938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 390021496.47495395,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 125724681.3767974,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2384723.3046466154,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 807999.2376400861,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2699675.4292001054,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1232108.3036526046,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3939137.499829712,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 2868547217072.851,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4378.18,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15560.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5168.18,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "2b62d76039dc5d617954df862651f6b264d7ccac8f19f231cff2b85d51b55bf4"
+  },
+  {
+   "id": "UC 305x305x179",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 333.0,
+    "b": 313.0,
+    "t_w": 18.0,
+    "t_f": 28.1,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 22916.362938564085,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 447956604.8798933,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 143812753.60852215,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2690430.0593386986,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 918931.3329618028,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3072456.555259321,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1403509.4418850252,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5583088.409900187,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3342352566147.547,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4982.4,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17590.600000000002,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5994.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ed582c7ff8299ea6695249eba358de3471095b239bb3466467afca1b2c4ed3d4"
+  },
+  {
+   "id": "UC 305x305x198",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 339.9,
+    "b": 314.5,
+    "t_w": 19.1,
+    "t_f": 31.4,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 25386.57293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 511593724.2551455,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 163027926.7288929,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3010260.219212389,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1036743.5722028166,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3459214.617450105,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1582976.1792512352,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 7581790.307446617,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3878933649905.9688,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5292.61,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 19750.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6492.09,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "64f989d140042d646612606b9070b5b3bfd32b2cf353ddba39e98210767c542b"
+  },
+  {
+   "id": "UC 305x305x202",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 341.0,
+    "b": 315.0,
+    "t_w": 20.1,
+    "t_f": 31.8,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 25953.102938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 522470570.82258004,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 165921052.61223713,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3064343.5238861,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1053467.0007126166,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3530024.48314089,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1610680.3164705173,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 7998815.50790655,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 3965705625853.4976,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5575.740000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 20034.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6854.1,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "28458ac8d91c29fec7ed072cfc7ab1e1938986d4457d0446bdaa157b0390026b"
+  },
+  {
+   "id": "UC 305x305x226",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 348.0,
+    "b": 317.0,
+    "t_w": 22.1,
+    "t_f": 35.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 29031.042938564085,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 598288277.87016,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 189342895.55506673,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3438438.378564138,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1194592.400978339,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3994799.7612593207,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1827830.2579090814,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 11089827.63678594,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4619671276626.5625,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6117.280000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 22570.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7690.8,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "cd05374047f0e756a5f21c79d35ed6b7efcce1b0c6c153f772b2a3aa8faf413d"
+  },
+  {
+   "id": "UC 305x305x240",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 352.5,
+    "b": 318.4,
+    "t_w": 23.0,
+    "t_f": 37.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 30724.02293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 644578734.8730205,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 203192626.6614466,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3657184.311336287,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1276335.5946070766,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4266307.831200105,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1953114.9302314352,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 13068426.468215812,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5034048559306.94,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6373.3,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 24007.36,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8107.5,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "68c7d34f709f16bc839ad4046706673ab6981941513ba70ec2ee187306d3c105"
+  },
+  {
+   "id": "UC 305x305x253",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 356.0,
+    "b": 319.0,
+    "t_w": 24.4,
+    "t_f": 39.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 32362.082938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 684896662.7576267,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 214682909.27401054,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3847734.060436105,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1345974.352815113,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4510250.129259321,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2061789.6652884302,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 15167445.386846315,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5372920694298.888,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6753.919999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 25264.8,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8686.4,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "fcd43527be63828642b6dea98d93280f8eec5649412825a05593394f6b23a4b5"
+  },
+  {
+   "id": "UC 305x305x283",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 365.3,
+    "b": 322.2,
+    "t_w": 26.8,
+    "t_f": 44.1,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 36187.68293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 791270363.7904706,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 246405385.83533427,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4332167.335288643,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1529518.2236830185,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5124431.780700105,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2344964.186814707,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 20837815.409150355,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6355376417403.843,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7426.280000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 28418.04,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9790.04,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "910d5b26f6c783b1903e7e8fee35b40ed83e392575d9ea5b61d0211a64217561"
+  },
+  {
+   "id": "UC 356x368x129",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 355.6,
+    "b": 368.6,
+    "t_w": 10.4,
+    "t_f": 17.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 16578.602938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 405914731.4097497,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 146134200.60756218,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2282984.99105596,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 792914.8161018023,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2501660.5396138746,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1200815.5867184817,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1609541.8360742333,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4176208936878.353,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3334.2400000000002,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 12901.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3698.2400000000002,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "93a60fae72cc53d51a653e245370d7af57ea0d968a098270e25cc69759c82b14"
+  },
+  {
+   "id": "UC 356x368x134",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 356.0,
+    "b": 369.0,
+    "t_w": 11.2,
+    "t_f": 18.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 17211.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 418657375.22304577,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 150807321.0426071,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2352007.725972167,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 817383.8538894694,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2585120.144732305,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1238940.957893907,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 1773049.9961978798,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4307207896297.9014,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3584.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 13284.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 3987.2,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "07df6823f2b08c3a3c2e0efa38693195c7031778d2a2f3490b55135ddf191bfb"
+  },
+  {
+   "id": "UC 356x368x147",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 360.0,
+    "b": 370.0,
+    "t_w": 12.3,
+    "t_f": 19.8,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 18936.282938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 466465396.8143896,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 167248120.74581265,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2591474.4267466087,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 904043.8959233116,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2861445.7093200176,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1371073.9365101175,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2333572.7891032887,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 4839158798140.551,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3940.92,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 14652.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4428.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a2d168b170bc57ac8c3c745f434671ef2a56ce0c7f10185e0874557169389c41"
+  },
+  {
+   "id": "UC 356x368x153",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 362.0,
+    "b": 370.5,
+    "t_w": 12.3,
+    "t_f": 20.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 19625.442938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 489351942.33828294,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 175555517.06651264,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2703601.891371729,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 947668.1083212558,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 2987118.215613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1436518.5885101175,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 2614569.551355104,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5112426384699.875,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 3943.38,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 15338.699999999999,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4452.6,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "200aaf1cb43362ef57dc47edd827714e79273c2df0433040f890b4eaaef2b9dd"
+  },
+  {
+   "id": "UC 356x368x162",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 364.0,
+    "b": 371.0,
+    "t_w": 13.3,
+    "t_f": 21.8,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 20780.282938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 518971215.4810562,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 185645562.41972408,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 2851490.1949508586,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1000784.7030712889,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3162449.7093200176,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1518273.0779793996,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3066191.958850888,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 5434812825405.53,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4261.320000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 16175.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 4841.2,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "a095bbfd58b4271d7b35e3c418c43331dd162d32890ad62a552b4355d0385ce7"
+  },
+  {
+   "id": "UC 356x368x177",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 368.2,
+    "b": 372.6,
+    "t_w": 14.4,
+    "t_f": 23.8,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 22695.762938564083,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 574639029.4746829,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 205320432.13432372,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3121341.822241624,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1102095.7173071587,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3477628.721613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1672712.08659561,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 3955968.5596959386,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6088333922809.959,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4616.64,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17735.760000000002,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5302.08,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "b7a134410a0e2a0b10675849342d2793232dec872658fd846998d825a7766640"
+  },
+  {
+   "id": "UC 356x368x179",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 368.0,
+    "b": 374.0,
+    "t_w": 15.0,
+    "t_f": 23.9,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 23023.562938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 579396035.7796216,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 208526663.03281215,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3148891.498802291,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1115115.8450952522,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3513690.891026161,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1693638.5974771788,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 4069724.228879392,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6172639979083.537,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 4803.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 17877.2,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 5520.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "337bd248c41510ef0fceb0d662c94f62c1bf12755db4f6a27701a121ee10160b"
+  },
+  {
+   "id": "UC 356x368x196",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 372.0,
+    "b": 374.0,
+    "t_w": 16.4,
+    "t_f": 26.2,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 25182.402938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 639884513.2602037,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 228613561.84565344,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3440239.3186032455,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1222532.4162869167,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3860551.568144592,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1858215.0055341737,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5309111.003551927,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 6834267549374.32,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5241.44,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 19597.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6100.799999999999,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "ce69ae86939fb8d54b50f5906d3709b22823c1f045b43cabf1d565df923b7c05"
+  },
+  {
+   "id": "UC 356x368x202",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 374.6,
+    "b": 374.7,
+    "t_w": 16.5,
+    "t_f": 27.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 25867.062938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 666073174.464883,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 236915987.7387642,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3556183.5262406995,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1264563.5854751226,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 3994127.0786138745,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 1921588.7221811018,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 5755165.879901662,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 7156388568671.717,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5289.900000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 20233.8,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6180.900000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "aaa9186ef66604545231b0d0536e960c056eaa8a1586f40e607726565b92de6a"
+  },
+  {
+   "id": "UC 356x406x216",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 375.0,
+    "b": 394.0,
+    "t_w": 17.3,
+    "t_f": 27.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 27700.042938564082,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 714945336.048737,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 282570918.9822626,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 3813041.792259931,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1434370.1471180841,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4285471.704144592,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2178435.8858565274,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 6521898.351717209,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 8520734620112.518,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5529.08,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 21827.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 6487.5,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "272624ec0b4370f5e2f0d5121fff6569fbc58af8ce807b2150aa839ab792a5dc"
+  },
+  {
+   "id": "UC 356x406x235",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 381.0,
+    "b": 394.8,
+    "t_w": 18.4,
+    "t_f": 30.2,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 30088.32293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 794306324.4173496,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 309968146.72472703,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4169587.0048154835,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1570254.036092842,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4708889.577613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2385420.752472738,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 8338863.205576388,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9536219628889.703,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 5899.04,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 23845.920000000002,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7010.4,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9d369120e8e74cb6b7a79380dce6ba2e780b85ecc03b7d98f13113c1d0e3fbbc"
+  },
+  {
+   "id": "UC 356x406x237",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 380.0,
+    "b": 395.0,
+    "t_w": 18.9,
+    "t_f": 30.2,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 30241.80293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 791335620.5588703,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 310454848.79324704,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4164924.318730897,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1571923.2850290989,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 4708730.828144592,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2389297.284207379,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 8419398.16806535,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 9496816929133.914,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6040.44,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 23858.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 7181.999999999999,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "892994b2f27a443921041a8a22365eb33738c3345efb30eeefbb8e4b01141f67"
+  },
+  {
+   "id": "UC 356x406x262",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 387.0,
+    "b": 398.0,
+    "t_w": 21.1,
+    "t_f": 33.3,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 33610.60293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 897639742.4519895,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 350231678.00719225,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 4638965.077271264,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1759958.1809406646,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5282711.641320017,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2678244.325439799,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 11335302.498113956,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 10953818818397.9,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 6760.4400000000005,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 26506.8,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8165.700000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "07049c8544e05fd709d6eef4276a79be46becfd83ff046e25c65f322602b6709"
+  },
+  {
+   "id": "UC 356x406x287",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 393.6,
+    "b": 399.0,
+    "t_w": 22.6,
+    "t_f": 36.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 36715.92293856409,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1002209293.2293497,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 386819214.6332716,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5092526.896490598,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 1938943.4317457222,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 5834864.637613875,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 2951769.5906437226,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 14741789.050685775,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 12331836211478.2,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7245.560000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 29127.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 8895.36,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "9be7f87217c93bb5583cfa3444888560e8e6a50e23c935e6e325998bf93c16a6"
+  },
+  {
+   "id": "UC 356x406x314",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 399.0,
+    "b": 401.0,
+    "t_w": 24.9,
+    "t_f": 39.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 40065.58293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1105887667.8084621,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 426090454.2624217,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 5543296.580493544,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2125139.422755221,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 6397141.4974384485,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 3239238.3935230714,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 18910249.678632237,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 13759351297183.006,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 7963.0199999999995,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 31759.2,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 9935.099999999999,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "99a380524f8502b177ec24bf91d3e9e9b8c0ebe0bc48dc8a63612e91356cb877"
+  },
+  {
+   "id": "UC 356x406x340",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 406.4,
+    "b": 403.0,
+    "t_w": 26.6,
+    "t_f": 42.9,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 43448.72293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1228888530.5200162,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 468589471.35426736,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6047679.776181182,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2325506.0613115006,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7021465.597613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 3546484.6365208505,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 23906273.744369444,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 15478945294087.473,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 8527.96,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 34577.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 10810.24,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "39534e2afde95c05ef1d17e3c89a83083b7bc8ef43513b53ea3e1d30e627859f"
+  },
+  {
+   "id": "UC 356x406x347",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 407.0,
+    "b": 404.0,
+    "t_w": 27.2,
+    "t_f": 43.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 44346.08293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1253005793.9359372,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 480910511.94204444,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6157276.628677824,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2380745.1086239824,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7161904.600144592,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 3631586.4774024202,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 25323732.857876893,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 15868470709884.576,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 8693.119999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 35309.600000000006,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 11070.4,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "af531d609ab98b8f107b2f122cd4916ac7964f9a473cc493f3f2f4e721ecdabd"
+  },
+  {
+   "id": "UC 356x406x382",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 416.0,
+    "b": 406.0,
+    "t_w": 29.8,
+    "t_f": 48.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 48855.36293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1416739631.2230458,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 536226646.2399902,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 6811248.227033874,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2641510.572610789,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 7987868.144732305,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 4033757.233222553,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 33480267.050514635,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 18154489335101.11,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9536.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 38976.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 12396.800000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "bcf29a1438a05edd783cdd7d19d8ce161b15720c95cfe775fc9dbb9b797724bb"
+  },
+  {
+   "id": "UC 356x406x393",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 419.0,
+    "b": 407.0,
+    "t_w": 30.6,
+    "t_f": 49.2,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 50202.522938564085,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1469639706.600683,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 553741472.4087718,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 7014986.666351709,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2721088.316505021,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 8244830.627613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 4156802.032397979,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 36108065.693069965,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 18931318996125.812,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 9810.36,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 40048.8,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 12821.400000000001,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "36d5ea807a47f21710a3aaeb3c435d071e4cea87e87c36f4098d3a1e370b799f"
+  },
+  {
+   "id": "UC 356x406x421",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 425.0,
+    "b": 409.0,
+    "t_w": 32.8,
+    "t_f": 52.6,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 53859.60293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1599376764.9885287,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 600891935.9470696,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 7526478.894063665,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 2938346.8750467952,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 8903590.696438449,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 4492668.785630399,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 44166519.60672263,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 20833187811736.72,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 10489.439999999999,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 43026.8,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 13939.999999999998,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "2c0108a1ef3f33b8695de0717d05c7e3bacc6679f4a7aa4e2b4e069ceb5d4b6f"
+  },
+  {
+   "id": "UC 356x406x463",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 435.0,
+    "b": 412.0,
+    "t_w": 35.8,
+    "t_f": 57.4,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 59104.12293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1805192827.728155,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 670441234.4843059,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 8299737.138980023,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 3254569.099438378,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 9900851.319026161,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 4981928.204038246,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 57467256.01779523,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 23898172797336.258,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 11463.16,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 47297.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 15572.999999999998,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "3f7628990d279ed356f52655c5f10492effccddfca02fa3f0d388c628c805342"
+  },
+  {
+   "id": "UC 356x406x467",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 436.6,
+    "b": 412.2,
+    "t_w": 35.8,
+    "t_f": 58.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 59636.04293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 1833489276.9449499,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 678421209.9053725,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 8398943.091822948,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 3291708.9272458637,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 10024844.535613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 5037759.928038245,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 59047271.84066679,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 24310878062141.977,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 11477.48,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 47815.2,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 15630.279999999999,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "d883ae5fdf610c2703e6492e23c4275a71e30de0b9bc2ebf1000c1f11febe9e6"
+  },
+  {
+   "id": "UC 356x406x509",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 446.0,
+    "b": 416.0,
+    "t_w": 39.1,
+    "t_f": 62.7,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 65045.22293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2048861259.1083496,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 754108963.3776491,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 9187718.65071009,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 3625523.8623925433,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 11055914.832613874,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 5556086.392386876,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 75137270.34119092,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 27698212959623.71,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 12535.460000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 52166.4,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 17438.600000000002,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "bee2a489b3c3e3db58f8558887cae918ccd352d74ae99051e079201a91c89b33"
+  },
+  {
+   "id": "UC 356x406x551",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 455.6,
+    "b": 418.5,
+    "t_w": 42.1,
+    "t_f": 67.5,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 70338.12293856409,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2272839423.12535,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 826813567.0376714,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 9977346.018987488,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 3951319.3167869602,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 12098652.417613875,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 6061871.314294722,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 93812101.336308,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 31133997659264.254,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 13497.260000000002,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 56497.5,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 19180.760000000002,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "edf6c6c4b94965f949bd029d7dae4afecb282a930b34f2330e92e777fb6c58a0"
+  },
+  {
+   "id": "UC 356x406x592",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 465.0,
+    "b": 421.0,
+    "t_w": 45.0,
+    "t_f": 72.3,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 75637.96293856409,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2505187164.2267895,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 901840028.1516378,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 10774998.555814149,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 4284275.668178801,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 13161475.027320018,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 6578724.24155564,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 115274523.02911039,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 34768929448739.168,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 14418.0,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 60876.6,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 20925.0,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "823a3e29bc86f48d2ea2b3c1a8b4742c78f2089db5d78794e5f49b0525c55763"
+  },
+  {
+   "id": "UC 356x406x634",
+   "family": "UC",
+   "kind": "i",
+   "geometry_type": "open_thin_walled",
+   "unit": "mm",
+   "plate_dims": {
+    "h": 474.6,
+    "b": 424.0,
+    "t_w": 47.6,
+    "t_f": 77.0,
+    "r": 20.0
+   },
+   "properties": {
+    "A": {
+     "value": 80899.92293856408,
+     "unit": "mm^2"
+    },
+    "I_y": {
+     "value": 2751908842.5893497,
+     "unit": "mm^4"
+    },
+    "I_z": {
+     "value": 981381729.3585153,
+     "unit": "mm^4"
+    },
+    "W_el_y": {
+     "value": 11596750.28482659,
+     "unit": "mm^3"
+    },
+    "W_el_z": {
+     "value": 4629159.100747714,
+     "unit": "mm^3"
+    },
+    "W_pl_y": {
+     "value": 14257485.837613875,
+     "unit": "mm^3"
+    },
+    "W_pl_z": {
+     "value": 7112682.627375773,
+     "unit": "mm^3"
+    },
+    "I_T": {
+     "value": 139176653.7257249,
+     "unit": "mm^4"
+    },
+    "I_w": {
+     "value": 38785619133938.805,
+     "unit": "mm^6"
+    },
+    "A_vz": {
+     "value": 15260.560000000001,
+     "unit": "mm^2"
+    },
+    "A_vy": {
+     "value": 65296.0,
+     "unit": "mm^2"
+    },
+    "A_w": {
+     "value": 22590.960000000003,
+     "unit": "mm^2"
+    }
+   },
+   "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026)",
+   "provenance": {
+    "source": "British Steel, Sections: Universal columns (UC), dimensions and properties (CUCD:ENG:072026); section properties computed by etere",
+    "value_origin": "computed",
+    "rights": "open"
+   },
+   "digest": "f0951c821f9938e92904cad9d9c48783e7533bc71086677afad2671d5d38590e"
+  }
+ ]
+}
