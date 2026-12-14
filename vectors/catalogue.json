@@ -1,7 +1,7 @@
 {
  "format": "aether-sections.golden/1",
  "reference": "etere",
- "etere_commit": "ef936cbaeeb231d2c0a7e267173e982354c11711",
+ "etere_commit": "96fc261f06e1827946d61a7e1f48bdcc3016ff58",
  "python": "3.13.1",
  "entries": [
   {"id":"HE 100 A","family":"HE","unit":"mm","shape":{"kind":"i","h":96.0,"b":100.0,"t_w":5.0,"t_f":8.0,"r":12.0},"properties":{"A":"40a09738a82669a9","I_y":"414aa4cdb3fc17f1","I_z":"41346afdca8a243c","W_el_y":"40f1c333cd52baa1","W_el_z":"40da228c885ee6b3","W_pl_y":"40f4445193219c74","W_pl_z":"40e4168b5862cfc1","I_T":"40e9cc64b65eaac5","I_w":"41e34d23e9769641","A_vz":"4079000000000000","A_vy":"4099000000000000","A_w":"407e000000000000"}},

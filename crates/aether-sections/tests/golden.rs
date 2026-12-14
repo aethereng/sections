@@ -3,7 +3,8 @@
 //!
 //! `vectors/*.json` are written by `scripts/gen_vectors.py` from an etere checkout at the commit
 //! each file names. Each entry is built through `build_in`, the unit conversion included, and every
-//! property the reference wrote is compared by its IEEE-754 bits. The catalogue's own stored values
+//! property the reference wrote is compared by its IEEE-754 bits; an entry the reference refused
+//! holds its words, and this crate must refuse it in the same words. The catalogue's own stored values
 //! are held to the same builder, so the catalogue and the calculator give the same numbers.
 
 use aether_sections::{Section, Shape, build_in};
@@ -21,49 +22,103 @@ fn from_hex(v: &J) -> f64 {
     f64::from_bits(u64::from_str_radix(hex, 16).expect("hex"))
 }
 
-fn built(e: &J) -> Section {
+fn built(e: &J) -> Result<Section, String> {
     let shape: Shape = serde_json::from_value(e["shape"].clone()).expect("a shape");
-    let unit = e["unit"].as_str().expect("unit");
-    build_in("v", &shape, unit).unwrap_or_else(|err| panic!("{}: {err}", e["id"]))
+    build_in("v", &shape, e["unit"].as_str().expect("unit"))
 }
 
-/// (entry id, property, the reference's value, this crate's value).
-type Mismatch = (String, String, f64, Option<f64>);
+/// (entry id, property or `refusal`, the reference's outcome, this crate's), as text.
+type Mismatch = (String, String, String, String);
 
-/// Every property of every entry, compared by bits; the entries counted by kind and the
-/// properties compared.
-fn compare(doc: &J) -> (Vec<Mismatch>, BTreeMap<String, usize>, usize) {
-    let (mut bad, mut kinds, mut compared) = (Vec::new(), BTreeMap::new(), 0);
+/// What the vectors hold and what was compared: the mismatches, the built entries counted by
+/// kind, the properties compared and the refusals compared.
+struct Compared {
+    bad: Vec<Mismatch>,
+    kinds: BTreeMap<String, usize>,
+    properties: usize,
+    refusals: usize,
+}
+
+/// Every entry against the reference's outcome: each property compared by bits, each refusal
+/// word for word.
+fn compare(doc: &J) -> Compared {
+    let mut c = Compared {
+        bad: Vec::new(),
+        kinds: BTreeMap::new(),
+        properties: 0,
+        refusals: 0,
+    };
     for e in doc["entries"].as_array().expect("entries") {
         let id = e["id"].as_str().expect("id").to_string();
-        let s = built(e);
-        *kinds.entry(s.shape.kind().to_string()).or_insert(0) += 1;
+        if let Some(words) = e.get("refusal") {
+            c.refusals += 1;
+            let want = words.as_str().expect("a refusal is its words");
+            match built(e) {
+                Err(got) if got == want => {}
+                got => c.bad.push((
+                    id,
+                    "refusal".into(),
+                    want.into(),
+                    format!("{:?}", got.map(|s| s.named())),
+                )),
+            }
+            continue;
+        }
+        let s = built(e).unwrap_or_else(|err| panic!("{id}: {err}"));
+        *c.kinds.entry(s.shape.kind().to_string()).or_insert(0) += 1;
         let got: BTreeMap<&str, f64> = s.named().into_iter().collect();
         let want = e["properties"].as_object().expect("properties");
         for (k, v) in want {
-            compared += 1;
+            c.properties += 1;
             let g = got.get(k.as_str()).copied();
             if g.map(f64::to_bits) != Some(from_hex(v).to_bits()) {
-                bad.push((id.clone(), k.clone(), from_hex(v), g));
+                c.bad.push((
+                    id.clone(),
+                    k.clone(),
+                    format!("{:?}", from_hex(v)),
+                    format!("{g:?}"),
+                ));
             }
         }
         // a property this crate writes that the reference does not is a mismatch too
         for k in got.keys().filter(|k| !want.contains_key(**k)) {
-            bad.push((id.clone(), k.to_string(), f64::NAN, got.get(k).copied()));
+            c.bad.push((
+                id.clone(),
+                k.to_string(),
+                "none".into(),
+                format!("{:?}", got.get(k)),
+            ));
         }
     }
-    (bad, kinds, compared)
+    c
 }
 
-fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str]) {
+/// `refused`: whether the vectors must hold a refusal (the parametric set) or none (the catalogue).
+fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str], refused: bool) {
     let doc = read(rel);
-    let (bad, kinds, compared) = compare(&doc);
+    let Compared {
+        bad,
+        kinds,
+        properties: compared,
+        refusals,
+    } = compare(&doc);
     let entries: usize = kinds.values().copied().fold(0, |a, b| a + b);
-    println!("{rel}: {entries} sections {kinds:?}, {compared} properties, {} differ", bad.len());
-    assert!(entries >= min_entries, "precondition: {rel} holds its sections");
+    println!(
+        "{rel}: {entries} sections {kinds:?}, {compared} properties, {refusals} refusals, {} differ",
+        bad.len()
+    );
+    assert!(
+        entries + refusals >= min_entries,
+        "precondition: {rel} holds its sections"
+    );
     for k in kinds_needed {
         assert!(kinds.contains_key(*k), "precondition: {rel} holds a {k}");
     }
+    assert_eq!(
+        refusals > 0,
+        refused,
+        "precondition: {rel} holds a refusal only where one is expected"
+    );
     if let Some((id, k, want, got)) = bad.first() {
         panic!(
             "{} propert(ies) differ from the reference; the first: {id} / {k}: reference {want:?}, here {got:?}",
@@ -74,13 +129,46 @@ fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str]) {
 
 #[test]
 fn every_catalogue_section_matches_the_reference_bit_for_bit() {
-    assert_bit_for_bit("vectors/catalogue.json", 2005, &["i", "chs", "rhs"]);
+    assert_bit_for_bit("vectors/catalogue.json", 2005, &["i", "chs", "rhs"], false);
 }
 
 #[test]
 fn the_parametric_set_of_each_kind_matches_the_reference_bit_for_bit() {
     let all = ["i", "rect", "circle", "chs", "rhs", "u", "c"];
-    assert_bit_for_bit("vectors/parametric.json", 7 * 40, &all);
+    assert_bit_for_bit("vectors/parametric.json", 7 * 40, &all, true);
+}
+
+/// A refusal row whose words differ from this crate's, or one this crate builds, is reported,
+/// and nothing else.
+#[test]
+fn the_comparison_sees_a_refusal() {
+    let doc = read("vectors/parametric.json");
+    let entries = doc["entries"].as_array().expect("entries");
+    let at = entries
+        .iter()
+        .position(|e| e.get("refusal").is_some())
+        .expect("precondition: a refusal row");
+    let built_at = entries
+        .iter()
+        .position(|e| e.get("refusal").is_none())
+        .expect("a built row");
+    for (row, change) in [(at, "words"), (built_at, "built")] {
+        let mut doc = doc.clone();
+        let e = &mut doc["entries"][row];
+        let id = e["id"].as_str().expect("id").to_string();
+        if change == "words" {
+            e["refusal"] = J::String(format!("{} ", e["refusal"].as_str().expect("words")));
+        } else {
+            e.as_object_mut().expect("an entry").remove("properties");
+            e["refusal"] = J::String("refused".into());
+        }
+        let seen: Vec<(String, String)> = compare(&doc)
+            .bad
+            .into_iter()
+            .map(|(i, k, _, _)| (i, k))
+            .collect();
+        assert_eq!(seen, vec![(id, "refusal".to_string())], "{change}");
+    }
 }
 
 /// One ulp moved in one property of one entry is reported, and nothing else.
@@ -95,8 +183,11 @@ fn the_comparison_sees_one_ulp() {
         let bumped = from_hex(target).to_bits() + 1;
         *target = J::String(format!("{bumped:016x}"));
         let id = doc["entries"][at]["id"].as_str().expect("id").to_string();
-        let seen: Vec<(String, String)> =
-            compare(&doc).0.into_iter().map(|(i, k, _, _)| (i, k)).collect();
+        let seen: Vec<(String, String)> = compare(&doc)
+            .bad
+            .into_iter()
+            .map(|(i, k, _, _)| (i, k))
+            .collect();
         assert_eq!(seen, vec![(id, name.to_string())], "{rel}");
     }
 }
@@ -116,16 +207,36 @@ fn the_catalogue_files_hold_the_builders_values() {
             let d = &e["plate_dims"];
             let g = |k: &str| d.get(k).and_then(J::as_f64).unwrap_or(0.0);
             let shape = match e["kind"].as_str() {
-                Some("i") => Shape::I { h: g("h"), b: g("b"), t_w: g("t_w"), t_f: g("t_f"), r: g("r") },
-                Some("chs") => Shape::Chs { d: g("D"), t: g("t") },
-                Some("rhs") => Shape::Rhs { b: g("B"), h: g("H"), t: g("t"), r: g("r"), built_up: false },
+                Some("i") => Shape::I {
+                    h: g("h"),
+                    b: g("b"),
+                    t_w: g("t_w"),
+                    t_f: g("t_f"),
+                    r: g("r"),
+                },
+                Some("chs") => Shape::Chs {
+                    d: g("D"),
+                    t: g("t"),
+                },
+                Some("rhs") => Shape::Rhs {
+                    b: g("B"),
+                    h: g("H"),
+                    t: g("t"),
+                    r: g("r"),
+                    built_up: false,
+                },
                 other => panic!("no shape for catalogue kind {other:?}"),
             };
             let s = build_in("c", &shape, e["unit"].as_str().expect("unit")).expect("builds");
             let got: BTreeMap<&str, f64> = s.named().into_iter().collect();
             for (k, v) in e["properties"].as_object().expect("properties") {
                 let want = v["value"].as_f64().expect("a value");
-                assert_eq!(got.get(k.as_str()).map(|x| x.to_bits()), Some(want.to_bits()), "{} {k}", e["id"]);
+                assert_eq!(
+                    got.get(k.as_str()).map(|x| x.to_bits()),
+                    Some(want.to_bits()),
+                    "{} {k}",
+                    e["id"]
+                );
                 compared += 1;
             }
             sections += 1;

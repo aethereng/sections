@@ -35,6 +35,23 @@ pub use shape_builders::{
 pub const COLD_FORMED_C_NO_WEB: &str =
     "a lipped channel with h at or below t has no web: its flat height h - t is not above zero";
 
+/// The span of t_w/t_f over which a rolled I's torsion constant is taken: the least and the
+/// greatest ratio, as doubles in mm, over the 578 rolled I sections of the catalogue
+/// (`catalogue/` he, ipe, ub, uc and w), from HE 650 B to W10X12. The torsion formula states no
+/// range of its own. The reference's `ROLLED_I_T_W_OVER_T_F`.
+pub const ROLLED_I_T_W_OVER_T_F: (f64, f64) = (0.5161290322580645, 0.9047619047619048);
+
+/// The span of r/t_f, as [`ROLLED_I_T_W_OVER_T_F`] is taken, from W14X873 to HE 280 A. The
+/// reference's `ROLLED_I_R_OVER_T_F`.
+pub const ROLLED_I_R_OVER_T_F: (f64, f64) = (0.10707803992740472, 2.076923076923077);
+
+/// The refusal of a rolled I whose t_w/t_f is outside [`ROLLED_I_T_W_OVER_T_F`], the reference's
+/// words.
+pub const ROLLED_I_T_W_OUT_OF_SPAN: &str = "a rolled I's t_w/t_f is outside 0.516 to 0.905, the span of the rolled I sections in the section catalogue, over which its torsion constant is taken";
+
+/// The refusal of a rolled I whose r/t_f is outside [`ROLLED_I_R_OVER_T_F`], the reference's words.
+pub const ROLLED_I_R_OUT_OF_SPAN: &str = "a rolled I's r/t_f is outside 0.107 to 2.077, the span of the rolled I sections in the section catalogue, over which its torsion constant is taken";
+
 /// The length units a dimension may arrive in, each with its factor to mm.
 pub const LENGTH_UNITS: [(&str, f64); 5] = [
     ("mm", 1.0),
@@ -54,10 +71,14 @@ pub fn length_to_mm(unit: &str) -> Result<f64, String> {
 }
 
 /// The section `shape` describes, its dimensions in mm, named `id`. Refuses, in the reference's
-/// words, a tube radius the tube cannot take and a cold-formed C with no web.
+/// words, a rolled I outside the catalogue's span, a tube radius the tube cannot take and a
+/// cold-formed C with no web.
 pub fn build(id: &str, shape: &Shape) -> Result<Section, String> {
     Ok(match *shape {
-        Shape::I { h, b, t_w, t_f, r } => build_i_section(id, h, b, t_w, t_f, r),
+        Shape::I { h, b, t_w, t_f, r } => {
+            rolled_i_span(t_w, t_f, r)?;
+            build_i_section(id, h, b, t_w, t_f, r)
+        }
         Shape::Rect { b, h } => build_rectangle(id, b, h),
         Shape::Circle { d } => build_circle(id, d),
         Shape::Chs { d, t } => build_chs(id, d, t),
@@ -87,6 +108,24 @@ pub fn build_in(id: &str, shape: &Shape, unit: &str) -> Result<Section, String> 
     build(id, &shape.scaled(length_to_mm(unit)?))
 }
 
+/// The reference's refusal of a rolled I (r not 0) whose t_w/t_f or r/t_f, each divided as a
+/// double, lies outside the catalogue's span, in the words of the first ratio that is out. A NaN
+/// ratio is outside; a welded I (r = 0) is not read.
+fn rolled_i_span(t_w: f64, t_f: f64, r: f64) -> Result<(), String> {
+    if r == 0.0 {
+        return Ok(());
+    }
+    for ((lo, hi), ratio, words) in [
+        (ROLLED_I_T_W_OVER_T_F, t_w / t_f, ROLLED_I_T_W_OUT_OF_SPAN),
+        (ROLLED_I_R_OVER_T_F, r / t_f, ROLLED_I_R_OUT_OF_SPAN),
+    ] {
+        if !(lo..=hi).contains(&ratio) {
+            return Err(words.to_string());
+        }
+    }
+    Ok(())
+}
+
 /// The reference's refusals of a tube radius: a box takes none, and a tube states none (sharp
 /// corners) or one at least its wall that leaves a flat on each wall.
 fn tube_radius(b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Result<(), String> {
@@ -99,7 +138,11 @@ fn tube_radius(b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Result<(), Str
             return Err(RHS_RADIUS_BELOW_WALL.to_string());
         }
         // the lesser of the two, or NaN where either is: a NaN dimension refuses
-        let least = if b.is_nan() || h.is_nan() || h < b { h } else { b };
+        let least = if b.is_nan() || h.is_nan() || h < b {
+            h
+        } else {
+            b
+        };
         let least = if b.is_nan() { b } else { least };
         if !(2.0 * r < least) {
             return Err(RHS_RADIUS_NO_FLAT.to_string());

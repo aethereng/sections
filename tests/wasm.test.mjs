@@ -23,16 +23,33 @@ function computed(entry) {
   return JSON.parse(section_properties(JSON.stringify(entry.shape), entry.unit))
 }
 
+/** The words the wasm refuses an entry in, or null where it builds the entry. */
+function refusal(entry) {
+  try {
+    computed(entry)
+    return null
+  } catch (err) {
+    return err.message
+  }
+}
+
 /**
- * Every property of every entry, compared by bits. Returns the mismatches as [id, property], the
- * entries counted by kind, the properties compared, and the milliseconds the wasm took.
+ * Every entry against the reference's outcome: each property compared by bits, each refusal word
+ * for word. Returns the mismatches as [id, property or 'refusal'], the built entries counted by
+ * kind, the properties compared, the refusals compared, and the milliseconds the wasm took.
  */
 function compare(doc) {
   const bad = []
   const kinds = {}
   let compared = 0
+  let refusals = 0
   let ms = 0
   for (const e of doc.entries) {
+    if ('refusal' in e) {
+      refusals += 1
+      if (refusal(e) !== e.refusal) bad.push([e.id, 'refusal'])
+      continue
+    }
     const t0 = performance.now()
     const out = computed(e)
     ms += performance.now() - t0
@@ -46,27 +63,43 @@ function compare(doc) {
       if (!(name in e.properties)) bad.push([e.id, name])
     }
   }
-  return { bad, kinds, compared, ms }
+  return { bad, kinds, compared, refusals, ms }
 }
 
 const vectors = (rel) => JSON.parse(read(rel).toString('utf8'))
 
-function assertBitForBit(t, rel, minEntries, kindsNeeded) {
-  const { bad, kinds, compared, ms } = compare(vectors(rel))
+/** `refused`: whether the vectors must hold a refusal (the parametric set) or none (the catalogue). */
+function assertBitForBit(t, rel, minEntries, kindsNeeded, refused) {
+  const { bad, kinds, compared, refusals, ms } = compare(vectors(rel))
   const entries = Object.values(kinds).reduce((a, b) => a + b, 0)
   t.diagnostic(`${rel}: ${entries} sections ${JSON.stringify(kinds)}, ${compared} properties, ` +
-    `${bad.length} differ, ${ms.toFixed(0)} ms in the wasm`)
-  assert.ok(entries >= minEntries, `precondition: ${rel} holds its sections`)
+    `${refusals} refusals, ${bad.length} differ, ${ms.toFixed(0)} ms in the wasm`)
+  assert.ok(entries + refusals >= minEntries, `precondition: ${rel} holds its sections`)
   for (const k of kindsNeeded) assert.ok(k in kinds, `precondition: ${rel} holds a ${k}`)
+  assert.equal(refusals > 0, refused, `precondition: ${rel} holds a refusal only where one is expected`)
   assert.deepEqual(bad.slice(0, 5), [], `${bad.length} properties differ from the reference`)
 }
 
 test('every catalogue section matches the reference bit for bit', (t) => {
-  assertBitForBit(t, 'vectors/catalogue.json', 2005, ['i', 'chs', 'rhs'])
+  assertBitForBit(t, 'vectors/catalogue.json', 2005, ['i', 'chs', 'rhs'], false)
 })
 
 test('the parametric set of each kind matches the reference bit for bit', (t) => {
-  assertBitForBit(t, 'vectors/parametric.json', 7 * 40, ['i', 'rect', 'circle', 'chs', 'rhs', 'u', 'c'])
+  assertBitForBit(t, 'vectors/parametric.json', 7 * 40, ['i', 'rect', 'circle', 'chs', 'rhs', 'u', 'c'], true)
+})
+
+test('the comparison sees a refusal', () => {
+  const doc = vectors('vectors/parametric.json')
+  const at = doc.entries.findIndex((e) => 'refusal' in e)
+  const builtAt = doc.entries.findIndex((e) => !('refusal' in e))
+  assert.ok(at >= 0 && builtAt >= 0, 'precondition: a refusal row and a built row')
+  const words = structuredClone(doc)
+  words.entries[at].refusal += ' '
+  assert.deepEqual(compare(words).bad, [[doc.entries[at].id, 'refusal']])
+  const built = structuredClone(doc)
+  delete built.entries[builtAt].properties
+  built.entries[builtAt].refusal = 'refused'
+  assert.deepEqual(compare(built).bad, [[doc.entries[builtAt].id, 'refusal']])
 })
 
 test('the comparison sees one ulp', () => {

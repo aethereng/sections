@@ -38,9 +38,11 @@ A shape is its `kind` and its dimensions. In JSON it is written `{"kind": "i", "
 Dimensions may be given in `mm`, `cm`, `m`, `in` or `ft`. Each is taken to mm by one multiplication
 before the section is built.
 
-Some dimensions are refused, with a message that says why: a box section with a corner radius, a
-tube corner radius below the wall or too large to leave a flat on each wall, a lipped channel whose
-depth is not above its wall, and an unknown unit.
+Some dimensions are refused, with a message that says why: a rolled I whose `t_w/t_f` or `r/t_f`
+lies outside the span of the catalogue's rolled I sections, over which its torsion constant is
+taken (`ROLLED_I_T_W_OVER_T_F`, `ROLLED_I_R_OVER_T_F`); a box section with a corner radius; a tube
+corner radius below the wall or too large to leave a flat on each wall; a lipped channel whose depth
+is not above its wall; and an unknown unit.
 
 ## Properties
 
@@ -139,10 +141,11 @@ commit `catalogue/SOURCE.json` names and writes:
   with rolled and welded I sections and rounded, sharp-cornered and built-up rectangular tubes.
 
 Each entry is a shape, its unit and every property the reference writes, as the big-endian bits
-of the double. The native tests (`crates/aether-sections/tests/golden.rs`) and the WebAssembly test
-(`tests/wasm.test.mjs`) build every entry and compare every property by its bits. Each also moves
+of the double; an entry the reference refuses holds its message instead. The native tests
+(`crates/aether-sections/tests/golden.rs`) and the WebAssembly test (`tests/wasm.test.mjs`) build
+every entry, compare every property by its bits and every refusal word for word. Each also moves
 one property of one entry by one unit in the last place and asserts that the comparison reports
-that property and no other.
+that property and no other, and does the same for one refusal.
 
 `scripts/gen_vectors.py` checks the copies, with the reference checkout's own Python environment:
 

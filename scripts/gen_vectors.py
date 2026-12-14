@@ -12,8 +12,10 @@ held to. This script, run with that checkout's own Python environment, writes:
 
 A vector entry is the shape in this package's vocabulary, the unit its lengths are in, and every
 property the reference builder writes (its aliases left out), as the big-endian IEEE-754 bits of
-the double. `crates/aether-sections/tests/golden.rs` builds each entry and compares every property
-bit for bit; `tests/wasm.test.mjs` does the same through the WebAssembly build.
+the double; where the reference refuses the shape (a `ValueError`), the entry holds its words as
+`refusal` in place of the properties. `crates/aether-sections/tests/golden.rs` builds each entry
+and compares every property bit for bit, and each refusal word for word; `tests/wasm.test.mjs`
+does the same through the WebAssembly build.
 
     python scripts/gen_vectors.py --etere <checkout> --commit <sha>           check: exit 1 names what moved
     python scripts/gen_vectors.py --etere <checkout> --commit <sha> --write   regenerate
@@ -76,6 +78,14 @@ def properties(shape: dict, unit: str) -> dict[str, str]:
         assert name in units or name == "A_w", name
         out[name] = hexbits(q.to(unit_of))
     return out
+
+
+def outcome(shape: dict, unit: str) -> dict:
+    """The reference's outcome for `shape`: its properties, or the words it refuses the shape in."""
+    try:
+        return {"properties": properties(shape, unit)}
+    except ValueError as refused:
+        return {"refusal": str(refused)}
 
 
 def catalogue_shape(entry: dict) -> dict:
@@ -148,8 +158,7 @@ def parametric() -> list[dict]:
         for n in range(PER_KIND):
             style, unit = STYLES[n % len(STYLES)]
             shape = draw(rng, kind, style)
-            out.append({"id": f"{kind}-{n:02d}", "unit": unit, "shape": shape,
-                        "properties": properties(shape, unit)})
+            out.append({"id": f"{kind}-{n:02d}", "unit": unit, "shape": shape, **outcome(shape, unit)})
     return out
 
 
@@ -165,7 +174,7 @@ def catalogue_vectors(files: dict[str, bytes]) -> list[dict]:
         for e in json.loads(files[name])["sections"]:
             shape = catalogue_shape(e)
             out.append({"id": e["id"], "family": e["family"], "unit": e["unit"], "shape": shape,
-                        "properties": properties(shape, e["unit"])})
+                        **outcome(shape, e["unit"])})
     return out
 
 
