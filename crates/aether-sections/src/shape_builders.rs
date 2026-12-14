@@ -163,14 +163,17 @@ fn moduli_section(
 /// property, as the reference's bag has none. Exact and rounded once per property.
 pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
     let (bd, hd, n) = (Exact::of(b), Exact::of(h), Exact::int);
+    let a = &bd * &hd;
+    // b·h² and h·b², each formed once
+    let (bhh, hbb) = (&a * &hd, &a * &bd);
     let m = [
-        &bd * &hd,
-        &bd * &hd * &hd * &hd / n(12),
-        &hd * &bd * &bd * &bd / n(12),
-        &bd * &hd * &hd / n(6),
-        &hd * &bd * &bd / n(6),
-        &bd * &hd * &hd / n(4),
-        &hd * &bd * &bd / n(4),
+        a,
+        &bhh * &hd / n(12),
+        &hbb * &bd / n(12),
+        &bhh / n(6),
+        &hbb / n(6),
+        &bhh / n(4),
+        &hbb / n(4),
     ];
     moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None)
 }
@@ -182,14 +185,14 @@ pub fn build_circle(id: &str, d: f64) -> Section {
     let pi = pi_decimal();
     let d2 = &dd * &dd;
     let i = pi * &d2 * &d2 / n(64);
-    let half = &dd / n(2);
+    let w_el = &i / (&dd / n(2));
     let w_pl = &d2 * &dd / n(6);
     let m = [
         pi * &d2 / n(4),
         i.clone(),
-        i.clone(),
-        &i / &half,
-        &i / &half,
+        i,
+        w_el.clone(),
+        w_el,
         w_pl.clone(),
         w_pl,
     ];
@@ -205,18 +208,18 @@ pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
     let di = &dd - n(2) * &td;
     let (d2, di2) = (&dd * &dd, &di * &di);
     let i = pi * (&d2 * &d2 - &di2 * &di2) / n(64);
-    let half = &dd / n(2);
+    let w_el = &i / (&dd / n(2));
     let w_pl = (&d2 * &dd - &di2 * &di) / n(6);
+    let i_t = n(2) * &i;
     let m = [
         pi * (&d2 - &di2) / n(4),
         i.clone(),
-        i.clone(),
-        &i / &half,
-        &i / &half,
+        i,
+        w_el.clone(),
+        w_el,
         w_pl.clone(),
         w_pl,
     ];
-    let i_t = n(2) * &i;
     moduli_section(id, GeometryType::ClosedHollow, Shape::Chs { d, t }, m, Some(i_t))
 }
 
@@ -235,6 +238,20 @@ pub const RHS_RADIUS_NO_FLAT: &str =
 /// square r x r less its quarter disc; the rectangle loses four of them.
 fn rounded_rect_moments(b: &Exact, h: &Exact, r: &Exact) -> (Exact, Exact, Exact, Exact, Exact) {
     let n = Exact::int;
+    let area = b * h;
+    // b·h² and h·b², each formed once
+    let (bhh, hbb) = (&area * h, &area * b);
+    let sharp = (
+        area,
+        &bhh * h / n(12),
+        &hbb * b / n(12),
+        &bhh / n(8),
+        &hbb / n(8),
+    );
+    if r.is_zero() {
+        // every corner term carries a factor r, so each is zero
+        return sharp;
+    }
     let pi = pi_decimal();
     let (hh, bh) = (h / n(2), b / n(2));
     let (a, c) = (&bh - r, &hh - r);
@@ -249,11 +266,11 @@ fn rounded_rect_moments(b: &Exact, h: &Exact, r: &Exact) -> (Exact, Exact, Exact
     let sp_y1 = r * (&hh * &hh / n(2) - &c * &c / n(2)) - (&c * &q + &r3 / n(3));
     let sp_x1 = r * (&bh * &bh / n(2) - &a * &a / n(2)) - (&a * &q + &r3 / n(3));
     (
-        b * h - (n(4) - pi) * r * r,
-        b * h * h * h / n(12) - n(4) * sp_y2,
-        h * b * b * b / n(12) - n(4) * sp_x2,
-        b * h * h / n(8) - n(2) * sp_y1,
-        h * b * b / n(8) - n(2) * sp_x1,
+        sharp.0 - (n(4) - pi) * r * r,
+        sharp.1 - n(4) * sp_y2,
+        sharp.2 - n(4) * sp_x2,
+        sharp.3 - n(2) * sp_y1,
+        sharp.4 - n(2) * sp_x1,
     )
 }
 

@@ -141,17 +141,20 @@ fn horizontal_exact(length: &Exact, t: &Exact, z: Exact) -> ExactSegment {
     (length * t, z, length * t * t * t / Exact::int(12))
 }
 
-/// [`composite_section`] held exactly: `(A, centroid, I about it)`, every sum exact.
+/// [`composite_section`] held exactly: `(A, centroid, I about it)`, every sum exact. The own
+/// second moments and the parallel-axis terms are summed apart and then added: the terms of each
+/// sum share one denominator, so neither sum widens it.
 fn composite_exact(segments: &[ExactSegment]) -> (Exact, Exact, Exact) {
     let zero = || Exact::int(0);
     let a = segments.iter().fold(zero(), |s, x| s + &x.0);
     let q = segments.iter().fold(zero(), |s, x| s + &x.0 * &x.1);
     let bar = &q / &a;
-    let i = segments.iter().fold(zero(), |s, x| {
+    let own = segments.iter().fold(zero(), |s, x| s + &x.2);
+    let shift = segments.iter().fold(zero(), |s, x| {
         let d = &x.1 - &bar;
-        s + &x.2 + &x.0 * &d * &d
+        s + &x.0 * &d * &d
     });
-    (a, bar, i)
+    (a, bar, own + shift)
 }
 
 /// [`cold_formed_c_warping_properties`] held exactly: `(e_sc, I_T, I_w)`, the same forms.
