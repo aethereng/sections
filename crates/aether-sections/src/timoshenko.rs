@@ -5,33 +5,30 @@
 //! I, `A_s_y` is 5/6 of `A_vy`.
 //!
 //! The reference is etere's `etere/core/properties_parts/timoshenko_shear.py`. Each area is
-//! evaluated exactly from the dims' binary values ([`Exact`], with the circle's and the CHS's pi
-//! the reference's 51-digit decimal) and rounded to a double once. Each function returns
-//! `(A_s_y, A_s_z)`.
+//! evaluated exactly from the dims' binary values ([`Exact`]) and rounded to a double once. Each
+//! function returns `(A_s_y, A_s_z)`.
+//!
+//! The rectangle, the circle and the CHS take a fraction of the section's area, so they take the
+//! exact area `A` their builder has already formed (the circle's and the CHS's with the reference's
+//! 51-digit pi). The value is the one the dims give, so its rounding is the same.
 
 use crate::exact::Exact;
-use crate::shape_builders::pi_decimal;
 
-/// A solid `b × h` rectangle: `5/6·b·h` in both planes.
-pub fn rectangle(b: f64, h: f64) -> (f64, f64) {
-    let n = Exact::int;
-    let a_s = (n(5) * Exact::of(b) * Exact::of(h) / n(6)).to_f64();
+/// A solid `b × h` rectangle: `5/6·A` in both planes, `A = b·h` exact.
+pub fn rectangle(a: &Exact) -> (f64, f64) {
+    let a_s = (Exact::int(5) * a / Exact::int(6)).to_f64();
     (a_s, a_s)
 }
 
-/// A solid round bar of diameter `d`: `0.9·A` in both planes, `A = π·d²/4`.
-pub fn circle(d: f64) -> (f64, f64) {
-    let (dd, n) = (Exact::of(d), Exact::int);
-    let a_s = (n(9) * pi_decimal() * &dd * &dd / n(40)).to_f64();
+/// A solid round bar: `0.9·A` in both planes, `A = π·d²/4` exact.
+pub fn circle(a: &Exact) -> (f64, f64) {
+    let a_s = (Exact::int(9) * a / Exact::int(10)).to_f64();
     (a_s, a_s)
 }
 
-/// A round tube, outer diameter `d` and wall `t`: `0.5·A` in both planes,
-/// `A = π·(d² − (d − 2t)²)/4`.
-pub fn chs(d: f64, t: f64) -> (f64, f64) {
-    let (dd, n) = (Exact::of(d), Exact::int);
-    let di = &dd - n(2) * Exact::of(t);
-    let a_s = (pi_decimal() * (&dd * &dd - &di * &di) / n(8)).to_f64();
+/// A round tube: `0.5·A` in both planes, `A = π·(d² − (d − 2t)²)/4` exact.
+pub fn chs(a: &Exact) -> (f64, f64) {
+    let a_s = (a / Exact::int(2)).to_f64();
     (a_s, a_s)
 }
 

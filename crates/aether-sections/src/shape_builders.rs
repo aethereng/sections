@@ -182,7 +182,7 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
         &bhh / n(4),
         &hbb / n(4),
     ];
-    let a_s = timoshenko::rectangle(b, h);
+    let a_s = timoshenko::rectangle(&m[0]);
     moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None, a_s)
 }
 
@@ -195,16 +195,9 @@ pub fn build_circle(id: &str, d: f64) -> Section {
     let i = pi * &d2 * &d2 / n(64);
     let w_el = &i / (&dd / n(2));
     let w_pl = &d2 * &dd / n(6);
-    let m = [
-        pi * &d2 / n(4),
-        i.clone(),
-        i,
-        w_el.clone(),
-        w_el,
-        w_pl.clone(),
-        w_pl,
-    ];
-    let a_s = timoshenko::circle(d);
+    let area = pi * &d2 / n(4);
+    let a_s = timoshenko::circle(&area);
+    let m = [area, i.clone(), i, w_el.clone(), w_el, w_pl.clone(), w_pl];
     moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None, a_s)
 }
 
@@ -220,16 +213,10 @@ pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
     let w_el = &i / (&dd / n(2));
     let w_pl = (&d2 * &dd - &di2 * &di) / n(6);
     let i_t = n(2) * &i;
-    let m = [
-        pi * (&d2 - &di2) / n(4),
-        i.clone(),
-        i,
-        w_el.clone(),
-        w_el,
-        w_pl.clone(),
-        w_pl,
-    ];
-    let (shape, a_s) = (Shape::Chs { d, t }, timoshenko::chs(d, t));
+    let area = pi * (&d2 - &di2) / n(4);
+    let a_s = timoshenko::chs(&area);
+    let m = [area, i.clone(), i, w_el.clone(), w_el, w_pl.clone(), w_pl];
+    let shape = Shape::Chs { d, t };
     moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t), a_s)
 }
 
