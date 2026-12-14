@@ -1,0 +1,40 @@
+{
+  "name": "@aethereng/sections",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Section properties of seven kinds of structural steel section, and the rolled-section catalogue they are held to, as a WebAssembly module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aethereng/sections.git"
+  },
+  "type": "module",
+  "main": "./pkg/aether_sections.js",
+  "types": "./pkg/aether_sections.d.ts",
+  "exports": {
+    ".": {
+      "types": "./pkg/aether_sections.d.ts",
+      "default": "./pkg/aether_sections.js"
+    },
+    "./aether_sections_bg.wasm": "./pkg/aether_sections_bg.wasm",
+    "./catalogue/*": "./catalogue/*",
+    "./vectors/*": "./vectors/*"
+  },
+  "files": [
+    "pkg/aether_sections.js",
+    "pkg/aether_sections.d.ts",
+    "pkg/aether_sections_bg.wasm",
+    "pkg/aether_sections_bg.wasm.d.ts",
+    "catalogue",
+    "vectors"
+  ],
+  "scripts": {
+    "build:wasm": "wasm-pack build --release --target web --out-dir ../../pkg --out-name aether_sections --no-pack crates/aether-sections-wasm",
+    "test:rust": "cargo test --workspace",
+    "test:wasm": "node --test tests/wasm.test.mjs",
+    "test": "npm run test:rust && npm run test:wasm"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
