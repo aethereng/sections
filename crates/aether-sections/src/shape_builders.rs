@@ -5,11 +5,12 @@
 
 use crate::exact::Exact;
 use crate::shape::{GeometryType, Section, Shape};
+use crate::timoshenko;
 
 /// The pi of properties_parts/exact_decimal.py, `_PI_D`,
 /// 3.14159265358979323846264338327950288419716939937510: its 51 digits over 10^50, the rational
 /// that decimal is, built once.
-fn pi_decimal() -> &'static Exact {
+pub(crate) fn pi_decimal() -> &'static Exact {
     static PI_D: std::sync::OnceLock<Exact> = std::sync::OnceLock::new();
     PI_D.get_or_init(|| {
         let (mut num, mut den) = (Exact::int(0), Exact::int(1));
@@ -108,6 +109,7 @@ pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> 
     let i_w = &i_z * (&hd - &tfd) * (&hd - &tfd) / n(4);
     let w_el_y = &i_y / (&hd / n(2)); // after fillet correction, as in Python
     let w_el_z = &i_z / (&bd / n(2));
+    let (a_s_y, a_s_z) = timoshenko::i_section(h, b, t_w, t_f);
     Section {
         id: id.to_string(),
         geometry_type: GeometryType::OpenThinWalled,
@@ -125,18 +127,21 @@ pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> 
         a_vy: Some(a_vy.to_f64()),
         a_w: Some(h * t_w), // AISC G2.1 web area: overall depth × web thickness
         y_o: None,
+        a_s_y,
+        a_s_z,
     }
 }
 
 /// A section with the seven moduli `[A, I_y, I_z, W_el_y, W_el_z, W_pl_y, W_pl_z]`, each rounded
-/// once from its exact value, and `I_T` where the kind has one; no shear area, warping constant or
-/// shear-centre offset.
+/// once from its exact value, `I_T` where the kind has one, and the Timoshenko shear areas
+/// `(A_s_y, A_s_z)`; no EN 1993-1-1 shear area, warping constant or shear-centre offset.
 fn moduli_section(
     id: &str,
     geometry_type: GeometryType,
     shape: Shape,
     m: [Exact; 7],
     i_t: Option<Exact>,
+    (a_s_y, a_s_z): (f64, f64),
 ) -> Section {
     let [a, i_y, i_z, w_el_y, w_el_z, w_pl_y, w_pl_z] = m.map(|x| x.to_f64());
     Section {
@@ -156,11 +161,13 @@ fn moduli_section(
         a_vy: None,
         a_w: None,
         y_o: None,
+        a_s_y,
+        a_s_z,
     }
 }
 
-/// `build_rectangle`: a solid b×h rectangle, the major axis y along b. No torsion or shear-area
-/// property, as the reference's bag has none. Exact and rounded once per property.
+/// `build_rectangle`: a solid b×h rectangle, the major axis y along b. No torsion property or
+/// EN 1993-1-1 shear area, as the reference's bag has none. Exact and rounded once per property.
 pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
     let (bd, hd, n) = (Exact::of(b), Exact::of(h), Exact::int);
     let a = &bd * &hd;
@@ -175,7 +182,8 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
         &bhh / n(4),
         &hbb / n(4),
     ];
-    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None)
+    let a_s = timoshenko::rectangle(b, h);
+    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None, a_s)
 }
 
 /// `build_circle_section`: a solid round bar of diameter d, with the reference's 50-digit pi.
@@ -196,7 +204,8 @@ pub fn build_circle(id: &str, d: f64) -> Section {
         w_pl.clone(),
         w_pl,
     ];
-    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None)
+    let a_s = timoshenko::circle(d);
+    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None, a_s)
 }
 
 /// `build_CHS_section`: a round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall;
@@ -220,7 +229,8 @@ pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
         w_pl.clone(),
         w_pl,
     ];
-    moduli_section(id, GeometryType::ClosedHollow, Shape::Chs { d, t }, m, Some(i_t))
+    let (shape, a_s) = (Shape::Chs { d, t }, timoshenko::chs(d, t));
+    moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t), a_s)
 }
 
 /// The words a rectangular hollow section is refused in, the reference's `RHS_BOX_RADIUS`,
@@ -336,7 +346,8 @@ pub fn build_rhs(id: &str, b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Se
         built_up,
     };
     let m = [a, i_y, i_z, w_el_y, w_el_z, w_pl_y, w_pl_z];
-    moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t))
+    let a_s = timoshenko::rhs(b, h, t);
+    moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t), a_s)
 }
 
 /// `(e0, y_o, I_w)` for a PLAIN (unlipped) channel, t_w and t_f independent: centerline
@@ -409,6 +420,7 @@ pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section 
             + &tfd * (&bd - &x_pna) * (&bd - &x_pna)
     };
     let (_e0, y_o, i_w) = channel_warping_properties(h, b, t_w, t_f);
+    let (a_s_y, a_s_z) = timoshenko::i_section(h, b, t_w, t_f);
     Section {
         id: id.to_string(),
         geometry_type: GeometryType::Channel,
@@ -426,5 +438,7 @@ pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section 
         a_vy: Some((n(2) * &bd * &tfd).to_f64()),
         a_w: Some(h * t_w), // AISC web shear area d·t_w, same convention as build_i_section
         y_o: Some(y_o),
+        a_s_y,
+        a_s_z,
     }
 }

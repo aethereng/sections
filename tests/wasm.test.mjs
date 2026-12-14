@@ -36,13 +36,15 @@ function refusal(entry) {
 /**
  * Every entry against the reference's outcome: each property compared by bits, each refusal word
  * for word. Returns the mismatches as [id, property or 'refusal'], the built entries counted by
- * kind, the properties compared, the refusals compared, and the milliseconds the wasm took.
+ * kind, the properties compared, the refusals compared, the built entries whose vector holds both
+ * Timoshenko shear areas, and the milliseconds the wasm took.
  */
 function compare(doc) {
   const bad = []
   const kinds = {}
   let compared = 0
   let refusals = 0
+  let shearAreas = 0
   let ms = 0
   for (const e of doc.entries) {
     if ('refusal' in e) {
@@ -54,6 +56,7 @@ function compare(doc) {
     const out = computed(e)
     ms += performance.now() - t0
     kinds[out.kind] = (kinds[out.kind] ?? 0) + 1
+    if ('A_s_y' in e.properties && 'A_s_z' in e.properties) shearAreas += 1
     for (const [name, hex] of Object.entries(e.properties)) {
       compared += 1
       if (!(name in out.properties) || bits(out.properties[name]) !== hex) bad.push([e.id, name])
@@ -63,19 +66,20 @@ function compare(doc) {
       if (!(name in e.properties)) bad.push([e.id, name])
     }
   }
-  return { bad, kinds, compared, refusals, ms }
+  return { bad, kinds, compared, refusals, shearAreas, ms }
 }
 
 const vectors = (rel) => JSON.parse(read(rel).toString('utf8'))
 
 /** `refused`: whether the vectors must hold a refusal (the parametric set) or none (the catalogue). */
 function assertBitForBit(t, rel, minEntries, kindsNeeded, refused) {
-  const { bad, kinds, compared, refusals, ms } = compare(vectors(rel))
+  const { bad, kinds, compared, refusals, shearAreas, ms } = compare(vectors(rel))
   const entries = Object.values(kinds).reduce((a, b) => a + b, 0)
   t.diagnostic(`${rel}: ${entries} sections ${JSON.stringify(kinds)}, ${compared} properties, ` +
     `${refusals} refusals, ${bad.length} differ, ${ms.toFixed(0)} ms in the wasm`)
   assert.ok(entries + refusals >= minEntries, `precondition: ${rel} holds its sections`)
   for (const k of kindsNeeded) assert.ok(k in kinds, `precondition: ${rel} holds a ${k}`)
+  assert.equal(shearAreas, entries, `precondition: every built entry of ${rel} holds A_s_y and A_s_z`)
   assert.equal(refusals > 0, refused, `precondition: ${rel} holds a refusal only where one is expected`)
   assert.deepEqual(bad.slice(0, 5), [], `${bad.length} properties differ from the reference`)
 }
@@ -103,7 +107,13 @@ test('the comparison sees a refusal', () => {
 })
 
 test('the comparison sees one ulp', () => {
-  for (const [rel, at, name] of [['vectors/parametric.json', 300, 'W_pl_z'], ['vectors/catalogue.json', 2000, 'I_T']]) {
+  const cases = [
+    ['vectors/parametric.json', 300, 'W_pl_z'],
+    ['vectors/catalogue.json', 2000, 'I_T'],
+    ['vectors/parametric.json', 350, 'A_s_y'],
+    ['vectors/catalogue.json', 1000, 'A_s_z'],
+  ]
+  for (const [rel, at, name] of cases) {
     const doc = vectors(rel)
     const props = doc.entries[at].properties
     assert.ok(name in props, `precondition: ${rel} entry ${at} holds ${name}`)

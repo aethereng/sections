@@ -4,6 +4,8 @@
 //! - [`exact`]: exact rational arithmetic on `f64` inputs, rounded once to the nearest double.
 //! - `shape_builders`: the I, rectangle, circle, CHS, RHS and channel builders.
 //! - `cold_formed`: the thin-line segments, their composite section and the cold-formed C builder.
+//! - [`timoshenko`]: the Timoshenko shear areas `A_s_y` and `A_s_z` of each kind, which every
+//!   builder fills.
 //!
 //! Every builder evaluates each property exactly from the binary values of the dimensions and
 //! rounds it to a double once, so the result does not depend on the order of the arithmetic or on
@@ -16,6 +18,7 @@
 
 pub mod exact;
 pub mod shape;
+pub mod timoshenko;
 
 mod cold_formed;
 mod shape_builders;

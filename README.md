@@ -56,12 +56,14 @@ The properties are in mm units.
 | `W_pl_y`, `W_pl_z` | mm³ | Plastic section moduli |
 | `I_T` | mm⁴ | St-Venant torsion constant |
 | `I_w` | mm⁶ | Warping constant |
-| `A_vz` | mm² | Web shear area |
-| `A_vy` | mm² | Flange shear area |
+| `A_vz` | mm² | Web shear area (EN 1993-1-1 6.2.6(3), for a design check's shear resistance) |
+| `A_vy` | mm² | Flange shear area (EN 1993-1-1 6.2.6(3), for a design check's shear resistance) |
 | `A_w` | mm² | Web area by the overall depth |
 | `y_o` | mm | Distance from the centroid to the shear centre |
+| `A_s_y` | mm² | Timoshenko shear area for a shear force along y: a beam element's shear stiffness is `G·A_s_y` |
+| `A_s_z` | mm² | Timoshenko shear area for a shear force along z: a beam element's shear stiffness is `G·A_s_z` |
 
-Each kind writes the properties it has:
+Each kind writes the properties it has, and every kind also writes `A_s_y` and `A_s_z`:
 
 | Kind | Properties |
 | --- | --- |
@@ -72,6 +74,13 @@ Each kind writes the properties it has:
 | `c` | `A_gross`, `I_y_gross`, `I_z_gross`, `W_el_y_gross`, `I_T`, `I_w`, `y_o` |
 
 The lipped channel's area, second moments and elastic modulus are those of its gross section.
+
+The Timoshenko shear areas are, per kind: a rectangle 5/6·b·h; a round bar 0.9·A; a CHS 0.5·A; an
+I or a plain channel 5/6·2·b·t_f along y and (h − 2·t_f)·t_w along z; an RHS 2·(b − 2t)·t along y
+and 2·(h − 2t)·t along z; a lipped channel 5/6·2·(b − t)·t along y and h·t along z. A root or
+corner radius and a lip do not enter. They are distinct from `A_vy` and `A_vz`: on an I, `A_s_y`
+is 5/6 of `A_vy`. The reference's property bag carries no Timoshenko shear area, so the catalogue
+files hold none; the vectors hold both for every section.
 
 ## The catalogue
 
@@ -140,7 +149,8 @@ commit `catalogue/SOURCE.json` names and writes:
 * `vectors/parametric.json`: a seeded set of each of the seven kinds, its lengths in mm, m or in,
   with rolled and welded I sections and rounded, sharp-cornered and built-up rectangular tubes.
 
-Each entry is a shape, its unit and every property the reference writes, as the big-endian bits
+Each entry is a shape, its unit and every property the reference writes, with the Timoshenko shear
+areas of the reference's `timoshenko_shear.py`, as the big-endian bits
 of the double; an entry the reference refuses holds its message instead. The native tests
 (`crates/aether-sections/tests/golden.rs`) and the WebAssembly test (`tests/wasm.test.mjs`) build
 every entry, compare every property by its bits and every refusal word for word. Each also moves

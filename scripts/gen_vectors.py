@@ -11,8 +11,10 @@ held to. This script, run with that checkout's own Python environment, writes:
     vectors/parametric.json   a seeded set of each of the seven kinds, built by the reference builder
 
 A vector entry is the shape in this package's vocabulary, the unit its lengths are in, and every
-property the reference builder writes (its aliases left out), as the big-endian IEEE-754 bits of
-the double; where the reference refuses the shape (a `ValueError`), the entry holds its words as
+property the reference builder writes (its aliases left out) followed by the Timoshenko shear areas
+A_s_y and A_s_z (`properties_parts/timoshenko_shear.py`, which no property bag of the reference
+carries), as the big-endian IEEE-754 bits of the double; where the reference refuses the shape (a
+`ValueError`), the entry holds its words as
 `refusal` in place of the properties. `crates/aether-sections/tests/golden.rs` builds each entry
 and compares every property bit for bit, and each refusal word for word; `tests/wasm.test.mjs`
 does the same through the WebAssembly build.
@@ -67,7 +69,8 @@ def reference_builders():
 
 
 def properties(shape: dict, unit: str) -> dict[str, str]:
-    """Every property the reference writes for `shape`, aliases left out, as hex bits, in its order."""
+    """Every property the reference writes for `shape`, aliases left out, as hex bits, in its order,
+    then its Timoshenko shear areas."""
     builders, units = reference_builders()
     sec = builders[shape["kind"]](shape, unit)
     out = {}
@@ -77,7 +80,26 @@ def properties(shape: dict, unit: str) -> dict[str, str]:
         unit_of = units[name] if name in units else "mm^2"  # A_w, the one key the table leaves out
         assert name in units or name == "A_w", name
         out[name] = hexbits(q.to(unit_of))
-    return out
+    return out | shear_areas(shape, unit)
+
+
+def shear_areas(shape: dict, unit: str) -> dict[str, str]:
+    """The reference's Timoshenko shear areas of `shape`, as hex bits, on its lengths taken to mm
+    one by one as the reference builders take them (`etere.units.length_to_mm`)."""
+    from etere.core import properties as p
+    from etere.units import length_to_mm
+
+    mm = {k: length_to_mm(v, unit) for k, v in shape.items() if k not in ("kind", "box")}
+    a_s = {
+        "i": lambda: p.timoshenko_shear_i(mm["h"], mm["b"], mm["t_w"], mm["t_f"]),
+        "u": lambda: p.timoshenko_shear_i(mm["h"], mm["b"], mm["t_w"], mm["t_f"]),
+        "rect": lambda: p.timoshenko_shear_rectangle(mm["b"], mm["h"]),
+        "circle": lambda: p.timoshenko_shear_circle(mm["d"]),
+        "chs": lambda: p.timoshenko_shear_chs(mm["d"], mm["t"]),
+        "rhs": lambda: p.timoshenko_shear_rhs(mm["b"], mm["h"], mm["t"]),
+        "c": lambda: p.timoshenko_shear_cold_formed_c(mm["h"], mm["b"], mm["t"]),
+    }[shape["kind"]]()
+    return {"A_s_y": hexbits(a_s[0]), "A_s_z": hexbits(a_s[1])}
 
 
 def outcome(shape: dict, unit: str) -> dict:

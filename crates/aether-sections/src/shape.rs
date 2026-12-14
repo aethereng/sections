@@ -154,10 +154,18 @@ pub struct Section {
     pub a_w: Option<f64>,
     /// Distance from the centroid to the shear centre (channel, cold-formed C).
     pub y_o: Option<f64>,
+    /// Timoshenko shear area for a shear force along y, the area a beam element's shear
+    /// deformation takes (shear stiffness `G·A_s_y`); every kind ([`crate::timoshenko`]). Distinct
+    /// from EN 1993-1-1 6.2.6(3)'s `a_vy`, which a check's shear resistance reads.
+    pub a_s_y: f64,
+    /// Timoshenko shear area for a shear force along z (shear stiffness `G·A_s_z`); every kind.
+    /// Distinct from EN 1993-1-1 6.2.6(3)'s `a_vz`.
+    pub a_s_z: f64,
 }
 
 impl Section {
-    /// The properties this kind has, by the names the reference writes them under, in its order.
+    /// The properties this kind has, by the names the reference writes them under, in its order,
+    /// then the Timoshenko shear areas `A_s_y` and `A_s_z`, which every kind has.
     pub fn named(&self) -> Vec<(&'static str, f64)> {
         let cold = self.geometry_type == GeometryType::ColdFormedC;
         let mut out = if cold {
@@ -187,6 +195,7 @@ impl Section {
             ("y_o", self.y_o),
         ];
         out.extend(optional.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))));
+        out.extend([("A_s_y", self.a_s_y), ("A_s_z", self.a_s_z)]);
         out
     }
 }

@@ -31,12 +31,14 @@ fn built(e: &J) -> Result<Section, String> {
 type Mismatch = (String, String, String, String);
 
 /// What the vectors hold and what was compared: the mismatches, the built entries counted by
-/// kind, the properties compared and the refusals compared.
+/// kind, the properties compared, the refusals compared and the built entries whose vector holds
+/// both Timoshenko shear areas.
 struct Compared {
     bad: Vec<Mismatch>,
     kinds: BTreeMap<String, usize>,
     properties: usize,
     refusals: usize,
+    shear_areas: usize,
 }
 
 /// Every entry against the reference's outcome: each property compared by bits, each refusal
@@ -47,6 +49,7 @@ fn compare(doc: &J) -> Compared {
         kinds: BTreeMap::new(),
         properties: 0,
         refusals: 0,
+        shear_areas: 0,
     };
     for e in doc["entries"].as_array().expect("entries") {
         let id = e["id"].as_str().expect("id").to_string();
@@ -68,6 +71,9 @@ fn compare(doc: &J) -> Compared {
         *c.kinds.entry(s.shape.kind().to_string()).or_insert(0) += 1;
         let got: BTreeMap<&str, f64> = s.named().into_iter().collect();
         let want = e["properties"].as_object().expect("properties");
+        if want.contains_key("A_s_y") && want.contains_key("A_s_z") {
+            c.shear_areas += 1;
+        }
         for (k, v) in want {
             c.properties += 1;
             let g = got.get(k.as_str()).copied();
@@ -101,6 +107,7 @@ fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str], refu
         kinds,
         properties: compared,
         refusals,
+        shear_areas,
     } = compare(&doc);
     let entries: usize = kinds.values().copied().fold(0, |a, b| a + b);
     println!(
@@ -114,6 +121,10 @@ fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str], refu
     for k in kinds_needed {
         assert!(kinds.contains_key(*k), "precondition: {rel} holds a {k}");
     }
+    assert_eq!(
+        shear_areas, entries,
+        "precondition: every built entry of {rel} holds A_s_y and A_s_z"
+    );
     assert_eq!(
         refusals > 0,
         refused,
@@ -177,6 +188,8 @@ fn the_comparison_sees_one_ulp() {
     for (rel, at, name) in [
         ("vectors/parametric.json", 300, "W_pl_z"),
         ("vectors/catalogue.json", 2000, "I_T"),
+        ("vectors/parametric.json", 350, "A_s_y"),
+        ("vectors/catalogue.json", 1000, "A_s_z"),
     ] {
         let mut doc = read(rel);
         let target = &mut doc["entries"][at]["properties"][name];
@@ -193,11 +206,13 @@ fn the_comparison_sees_one_ulp() {
 }
 
 /// The catalogue's stored values are the builder's: each family file's properties, read as the
-/// nearest doubles, equal what this crate computes from the same plate dims, bit for bit.
+/// nearest doubles, equal what this crate computes from the same plate dims, bit for bit. A file
+/// holds the reference's property bag, which carries no Timoshenko shear area, so only the keys a
+/// file holds are compared; every section's `A_s_y` and `A_s_z` are counted as not in its file.
 #[test]
 fn the_catalogue_files_hold_the_builders_values() {
     let manifest = read("catalogue/SOURCE.json");
-    let (mut sections, mut compared) = (0usize, 0usize);
+    let (mut sections, mut compared, mut not_in_file) = (0usize, 0usize, 0usize);
     for name in manifest["files"].as_object().expect("files").keys() {
         if !name.ends_with(".json") {
             continue;
@@ -229,7 +244,16 @@ fn the_catalogue_files_hold_the_builders_values() {
             };
             let s = build_in("c", &shape, e["unit"].as_str().expect("unit")).expect("builds");
             let got: BTreeMap<&str, f64> = s.named().into_iter().collect();
-            for (k, v) in e["properties"].as_object().expect("properties") {
+            let stated = e["properties"].as_object().expect("properties");
+            for k in ["A_s_y", "A_s_z"] {
+                assert!(
+                    got.contains_key(k) && !stated.contains_key(k),
+                    "{} {k}",
+                    e["id"]
+                );
+                not_in_file += 1;
+            }
+            for (k, v) in stated {
                 let want = v["value"].as_f64().expect("a value");
                 assert_eq!(
                     got.get(k.as_str()).map(|x| x.to_bits()),
@@ -242,6 +266,9 @@ fn the_catalogue_files_hold_the_builders_values() {
             sections += 1;
         }
     }
-    println!("catalogue files: {sections} sections, {compared} properties");
+    println!(
+        "catalogue files: {sections} sections, {compared} properties, {not_in_file} shear areas not in a file"
+    );
     assert_eq!(sections, 2005, "precondition: the catalogue's sections");
+    assert_eq!(not_in_file, 2 * sections);
 }
