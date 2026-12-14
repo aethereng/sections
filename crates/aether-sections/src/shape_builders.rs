@@ -210,7 +210,7 @@ pub fn build_circle(id: &str, d: f64) -> Section {
 
 /// `build_CHS_section`: a round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall;
 /// `I_T = 2·I` (the polar moment is the exact torsion constant of a solid of revolution). The
-/// shear area of EN 1993-1-1 §6.2.6(3)(d) is not part of the reference's bag.
+/// shear area of EN 1993-1-1 §6.2.6(3)(g) is not part of the reference's bag.
 pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
     let (dd, td, n) = (Exact::of(d), Exact::of(t), Exact::int);
     let pi = pi_decimal();
@@ -325,7 +325,7 @@ pub(super) fn tube_closed_forms(
 /// rounded once per property ([`Exact`]); I_T is Bredt on the midline contour (radius r - t/2).
 /// A box, and a tube with no radius, is the same closed forms at zero radii: the sharp
 /// solid-minus-void box, with Bredt torsion `2 t Bm^2 Hm^2 / (Bm + Hm)`. Shear areas per
-/// EN 1993-1-1 6.2.6(3)(c) are not part of the reference's bag. [`crate::build`] refuses a radius
+/// EN 1993-1-1 6.2.6(3)(f) are not part of the reference's bag. [`crate::build`] refuses a radius
 /// the shape cannot take before this runs.
 pub fn build_rhs(id: &str, b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Section {
     let n = Exact::int;
