@@ -1,0 +1,4 @@
+# The catalogue is a byte copy whose sha256 sums catalogue/SOURCE.json records, and the vectors
+# are compared byte for byte by scripts/gen_vectors.py: both are checked out exactly as committed.
+catalogue/** -text
+vectors/** -text
