@@ -187,9 +187,15 @@ fn a_box_is_the_tube_with_its_mark() {
         b[7],
         (2.0 * 10.0 * (190.0 * 190.0) * (290.0 * 290.0)) / (190.0 + 290.0)
     );
-    assert_ne!(b[7], t[7], "the rounded midline contour changes the torsion constant");
+    assert_ne!(
+        b[7], t[7],
+        "the rounded midline contour changes the torsion constant"
+    );
     for s in [&boxed, &tube] {
-        assert_eq!((s.i_w, s.a_vz, s.a_vy, s.a_w, s.y_o), (None, None, None, None, None));
+        assert_eq!(
+            (s.i_w, s.a_vz, s.a_vy, s.a_w, s.y_o),
+            (None, None, None, None, None)
+        );
     }
 }
 
@@ -223,7 +229,10 @@ fn a_tubes_radius_is_refused_in_the_references_words() {
         .expect("a shape");
         build("T", &shape)
     };
-    assert!(rhs(false, 0.0).is_ok(), "r of 0 is a tube with sharp corners");
+    assert!(
+        rhs(false, 0.0).is_ok(),
+        "r of 0 is a tube with sharp corners"
+    );
     assert_eq!(
         rhs(false, 9.99).err(),
         Some(RHS_RADIUS_BELOW_WALL.to_string())
@@ -233,7 +242,10 @@ fn a_tubes_radius_is_refused_in_the_references_words() {
         Some(RHS_RADIUS_NO_FLAT.to_string())
     );
     assert_eq!(rhs(true, 20.0).err(), Some(RHS_BOX_RADIUS.to_string()));
-    assert!(rhs(false, 10.0).is_ok(), "r = t leaves a sharp inside corner");
+    assert!(
+        rhs(false, 10.0).is_ok(),
+        "r = t leaves a sharp inside corner"
+    );
     assert!(rhs(false, f64::from_bits(100.0_f64.to_bits() - 1)).is_ok());
     assert!(rhs(true, 0.0).is_ok());
 }
@@ -242,7 +254,17 @@ fn a_tubes_radius_is_refused_in_the_references_words() {
 /// just above it builds.
 #[test]
 fn a_cold_formed_c_with_h_at_or_below_t_is_refused_by_name() {
-    let c = |h: f64| build("C", &Shape::C { h, b: 74.0, t: 1.96, g: 20.8 });
+    let c = |h: f64| {
+        build(
+            "C",
+            &Shape::C {
+                h,
+                b: 74.0,
+                t: 1.96,
+                g: 20.8,
+            },
+        )
+    };
     assert_eq!(c(1.96).err(), Some(COLD_FORMED_C_NO_WEB.to_string()));
     assert_eq!(c(1.0).err(), Some(COLD_FORMED_C_NO_WEB.to_string()));
     assert!(c(200.0).is_ok());
