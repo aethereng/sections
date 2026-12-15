@@ -2,9 +2,9 @@
 //! an arc (a filleted I, a round bar, a round tube, a tube with rounded corners), the polygon's area,
 //! second moments and fibre moment at fine chords reach the exact values, and at the drawn chords
 //! they stand off by the slivers between chord and arc. On a kind with no arc the polygon is the
-//! shape, and the two agree to rounding.
+//! shape, and the two agree to rounding: the fibre moment and Wagner's coefficients.
 
-use aether_sections::{Outline, Shape, build, fibre_moment, outline, outline_with};
+use aether_sections::{Outline, Shape, build, fibre_moment, outline, outline_with, wagner};
 
 /// `∫ y^m z^n dA` over the polygon about the point `c`, by Green's theorem on each edge:
 /// `∮ y^(m+1) z^n / (m + 1) dz`, a polynomial along the edge that three Gauss points integrate
@@ -173,5 +173,26 @@ fn a_shape_with_no_arc_is_its_polygon() {
             relative(got, i_n) < 1e-12,
             "{name}: polygon I_n {got} against exact {i_n}"
         );
+        // Wagner's coefficients about the pole taken as the shear centre, the polygon's about its
+        // own centroid
+        let drawn = outline(&shape).expect("an outline");
+        let c = drawn.properties().centroid;
+        let i = |m, n| polygon(&drawn, c, m, n);
+        let want = [
+            (i(3, 0) + i(1, 2)) / i(2, 0) - 2.0 * pole[0],
+            (i(0, 3) + i(2, 1)) / i(0, 2) - 2.0 * pole[1],
+        ];
+        let got = wagner(&shape, pole).expect("a section");
+        for k in 0..2 {
+            // a length of the section: its radius of gyration, the pole's reach and the value
+            let gyration = (i(2, 0) / i(0, 0)).sqrt();
+            let scale = gyration + pole[0].abs() + pole[1].abs() + want[k].abs();
+            assert!(
+                (got[k] - want[k]).abs() <= 1e-12 * scale,
+                "{name}: beta {k} {} against the polygon's {}",
+                got[k],
+                want[k]
+            );
+        }
     }
 }
