@@ -6,6 +6,15 @@
 //! - `cold_formed`: the thin-line segments, their composite section and the cold-formed C builder.
 //! - [`timoshenko`]: the Timoshenko shear areas `A_s_y` and `A_s_z` of each kind, which every
 //!   builder fills.
+//! - `validity`: whether a shape's dimensions make a section ([`check`]).
+//! - `fibre`: a shape's exact area integrals and its fibre moment ([`fibre_moment`]).
+//! - `wagner`: Wagner's coefficients about a stated shear centre ([`wagner`]) and a rectangular
+//!   hollow section's warping constant ([`rhs_warping`]).
+//! - `outline`: the closed loops a host draws a section from ([`outline()`]).
+//!
+//! [`check`], [`fibre_moment`], [`wagner`] and [`outline()`] each take one property from a shape
+//! and build no [`Section`]: a rolled I outside the catalogue's span, whose torsion constant
+//! [`build`] refuses, still has them.
 //!
 //! Every builder evaluates each property exactly from the binary values of the dimensions and
 //! rounds it to a double once, so the result does not depend on the order of the arithmetic or on
@@ -21,18 +30,28 @@ pub mod shape;
 pub mod timoshenko;
 
 mod cold_formed;
+mod fibre;
+mod outline;
 mod shape_builders;
+mod validity;
+mod wagner;
 
 pub use cold_formed::{
     build_cold_formed_c, build_cold_formed_c_gross_segments, build_cold_formed_c_x_segments,
     cold_formed_c_notional_widths, cold_formed_c_warping_properties, composite_section,
     horizontal_segment, neumaier_sum, vertical_segment,
 };
+pub use fibre::fibre_moment;
+pub use outline::{
+    ARC_SEGMENTS, Outline, OutlineProperties, ROUND_SEGMENTS, outline, outline_with,
+};
 pub use shape::{GeometryType, Section, Shape};
 pub use shape_builders::{
     RHS_BOX_RADIUS, RHS_RADIUS_BELOW_WALL, RHS_RADIUS_NO_FLAT, build_chs, build_circle,
     build_i_section, build_rectangle, build_rhs, build_u_section, channel_warping_properties,
 };
+pub use validity::check;
+pub use wagner::{rhs_warping, wagner};
 
 /// The refusal of a cold-formed C whose `h` is not above `t`: its flat web height is not above 0.
 pub const COLD_FORMED_C_NO_WEB: &str =

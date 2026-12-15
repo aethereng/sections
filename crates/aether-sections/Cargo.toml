@@ -11,7 +11,10 @@ publish = false
 workspace = true
 
 [dependencies]
-serde = { version = "1", features = ["derive"] }
+# rust-lang's libm, pinned exactly: an outline's sines and cosines, the same bits on every platform
+# and in the WebAssembly build. A new release can change a last bit.
+libm = "=0.2.16"
+serde ={ version = "1", features = ["derive"] }
 
 [dev-dependencies]
 # `float_roundtrip` reads every JSON number to the nearest double: the golden vectors and the
