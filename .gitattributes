@@ -2,3 +2,5 @@
 # are compared byte for byte by scripts/gen_vectors.py: both are checked out exactly as committed.
 catalogue/** -text
 vectors/** -text
+# pkg/ is the built module, compared byte for byte with a rebuild by scripts/check-pkg.mjs.
+pkg/** -text

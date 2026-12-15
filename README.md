@@ -149,8 +149,16 @@ WebAssembly target; [wasm-pack](https://rustwasm.github.io/wasm-pack/); and Node
 ```sh
 npm run build:wasm   # the WebAssembly module, written to pkg/
 npm test             # the Rust tests, then the golden vectors through the WebAssembly module
-npm run check        # rustfmt, clippy (no function over 100 lines) and no source file over 1,000 lines
+npm run check        # rustfmt, clippy (no function over 100 lines), no source file over 1,000 lines,
+                     # and pkg/ rebuilt equal to the committed pkg/
 ```
+
+pkg/ is committed, so a dependency on this repository by its git commit carries the module. A
+change to the crates is committed with the pkg/ that `npm run build:wasm` writes for it;
+`npm run check:pkg` builds the module again into `target/pkg-check` and compares each file byte for
+byte with pkg/ at HEAD. The module's panic messages hold source paths, written with the build
+system's separators and with the dependencies' paths taken below the cargo home, so the comparison
+holds on the operating system that built the committed pkg/.
 
 `npm run test:rust` and `npm run test:wasm` run either half on its own.
 

@@ -29,13 +29,14 @@
     "vectors"
   ],
   "scripts": {
-    "build:wasm": "wasm-pack build --release --target web --out-dir ../../pkg --out-name aether_sections --no-pack crates/aether-sections-wasm",
+    "build:wasm": "node scripts/build-wasm.mjs",
     "test:rust": "cargo test --workspace",
     "test:wasm": "node --test tests/wasm.test.mjs",
     "test": "npm run test:rust && npm run test:wasm",
     "check:fmt": "cargo fmt --all --check",
     "check:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
     "check:size": "node scripts/check-size.mjs",
+    "check:pkg": "node scripts/check-pkg.mjs",
     "check": "node scripts/check.mjs"
   },
   "engines": {
