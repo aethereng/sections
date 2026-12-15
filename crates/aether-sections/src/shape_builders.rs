@@ -215,19 +215,21 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
     moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, i_t, a_s)
 }
 
-/// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi.
-/// Exact and rounded once per property, `W_pl = d³/6` included.
+/// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi, and
+/// its torsion constant, the polar moment `π d⁴ / 32` (`torsion_constant_circle`, which the
+/// reference keeps beside its bag). Exact and rounded once per property, `W_pl = d³/6` included.
 pub fn build_circle(id: &str, d: f64) -> Section {
     let (dd, n) = (Exact::of(d), Exact::int);
     let pi = pi_decimal();
     let d2 = &dd * &dd;
+    let i_t = Some(pi * &d2 * &d2 / n(32));
     let i = pi * &d2 * &d2 / n(64);
     let w_el = &i / (&dd / n(2));
     let w_pl = &d2 * &dd / n(6);
     let area = pi * &d2 / n(4);
     let a_s = timoshenko::circle(&area);
     let m = [area, i.clone(), i, w_el.clone(), w_el, w_pl.clone(), w_pl];
-    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None, a_s)
+    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, i_t, a_s)
 }
 
 /// `build_CHS_section`: a round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall;

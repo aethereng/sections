@@ -70,16 +70,15 @@ Each kind writes the properties it has, and every kind also writes `A_s_y` and `
 | Kind | Properties |
 | --- | --- |
 | `i` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T`, `I_w`, `A_vz`, `A_vy`, `A_w` |
-| `rect` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T` |
-| `circle` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z` |
-| `chs`, `rhs` | the same, and `I_T` |
+| `rect`, `circle`, `chs`, `rhs` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T` |
 | `u` | `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T`, `A_vz`, `A_vy`, `I_w`, `y_o`, `A_w` |
 | `c` | `A_gross`, `I_y_gross`, `I_z_gross`, `W_el_y_gross`, `I_T`, `I_w`, `y_o` |
 
 The lipped channel's area, second moments and elastic modulus are those of its gross section.
 
 A rectangle's `I_T` is Saint-Venant's series for a solid rectangle, the Wood Handbook's
-`K = h b³ / φ` (FPL-GTR-282, eq. 9-11), with `b` and `h` read either way round.
+`K = h b³ / φ` (FPL-GTR-282, eq. 9-11), with `b` and `h` read either way round. A circle's `I_T`
+is its polar moment `π d⁴ / 32`.
 
 The Timoshenko shear areas are the shear correction factor of the shear strain energy at Poisson's
 ratio 0, `A_s = Q²/∫τ² dA`, for every kind (Gruttmann and Wagner 2001, "Shear correction factors in
