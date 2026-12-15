@@ -186,6 +186,31 @@ impl Nat {
         })
     }
 
+    /// `floor(self / k)` for one limb `k` above zero. A `k` below 2^32 takes each limb in two
+    /// halves, so every step is a 64-bit division rather than a 128-bit one.
+    pub(super) fn div_limb(&self, k: u64) -> Nat {
+        let a = self.limbs();
+        if k >> 32 == 0 {
+            return Nat::with(a.len(), |v| {
+                let mut rem = 0u64;
+                for i in (0..a.len()).rev() {
+                    let hi = (rem << 32) | (a[i] >> 32);
+                    let lo = ((hi % k) << 32) | (a[i] & 0xffff_ffff);
+                    v[i] = ((hi / k) << 32) | (lo / k);
+                    rem = lo % k;
+                }
+            });
+        }
+        Nat::with(a.len(), |v| {
+            let (k, mut rem) = (u128::from(k), 0u128);
+            for i in (0..a.len()).rev() {
+                let cur = (rem << 64) | u128::from(a[i]);
+                v[i] = (cur / k) as u64;
+                rem = cur % k;
+            }
+        })
+    }
+
     #[inline]
     pub(super) fn shl(&self, n: u64) -> Nat {
         let a = self.limbs();

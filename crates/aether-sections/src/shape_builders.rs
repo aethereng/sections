@@ -3,27 +3,59 @@
 //! evaluated exactly from the dims' binary values and rounded to a double once, as it evaluates in
 //! 60-digit decimal.
 
-use crate::exact::Exact;
+use crate::exact::{Exact, PI_DIGITS, tanh_tail};
 use crate::shape::{GeometryType, Section, Shape};
 use crate::timoshenko;
+
+/// The 51 digits of properties_parts/exact_decimal.py's zeta(5), `_ZETA5_D`, its point after the
+/// first.
+const ZETA5_DIGITS: &str = "103692775514336992633136548645703416805708091950191";
+
+/// The rational a string of decimal digits is with its point after the first digit.
+fn decimal(digits: &str) -> Exact {
+    let (mut num, mut den) = (Exact::int(0), Exact::int(1));
+    for (k, c) in digits.chars().enumerate() {
+        num = num * Exact::int(10) + Exact::int(i64::from(c.to_digit(10).expect("a digit")));
+        if k > 0 {
+            den = den * Exact::int(10);
+        }
+    }
+    num / den
+}
 
 /// The pi of properties_parts/exact_decimal.py, `_PI_D`, as the rational its 51 digits over 10^50
 /// are, built once.
 pub(crate) fn pi_decimal() -> &'static Exact {
     static PI_D: std::sync::OnceLock<Exact> = std::sync::OnceLock::new();
-    PI_D.get_or_init(|| {
-        let (mut num, mut den) = (Exact::int(0), Exact::int(1));
-        for (k, c) in "314159265358979323846264338327950288419716939937510"
-            .chars()
-            .enumerate()
-        {
-            num = num * Exact::int(10) + Exact::int(i64::from(c.to_digit(10).expect("a digit")));
-            if k > 0 {
-                den = den * Exact::int(10);
-            }
-        }
-        num / den
+    PI_D.get_or_init(|| decimal(PI_DIGITS))
+}
+
+/// `192 / π⁵` and `λ(5) = (31/32) ζ(5)`, the sum of `1/n⁵` over odd n, with the reference's pi and
+/// zeta(5), built once.
+fn saint_venant_constants() -> &'static (Exact, Exact) {
+    static C: std::sync::OnceLock<(Exact, Exact)> = std::sync::OnceLock::new();
+    C.get_or_init(|| {
+        let pi = pi_decimal();
+        let pi2 = pi * pi;
+        let n = Exact::int;
+        (
+            n(192) / (&pi2 * &pi2 * pi),
+            decimal(ZETA5_DIGITS) * n(31) / n(32),
+        )
     })
+}
+
+/// properties_parts/solid.py's `torsion_constant_rectangle`: Saint-Venant's torsion constant of a
+/// solid rectangle with short side `s` and long side `l`, the Wood Handbook's `K = h b³ / φ`
+/// (FPL-GTR-282, eq. 9-11), `I_T = (s³ l / 3) [1 − (192 / π⁵) (s / l) (λ(5) − C)]`: the sum of
+/// `tanh(n π l / 2s) / n⁵` over odd n taken as `λ(5)` less the exponential sum `C` of
+/// [`tanh_tail`], as `1 − tanh x = 2 e^(-2x) / (1 + e^(-2x))`. b and h are read either way round.
+fn rectangle_torsion(b: f64, h: f64) -> Exact {
+    let (s, l) = if b <= h { (b, h) } else { (h, b) };
+    let (sd, ld, n) = (Exact::of(s), Exact::of(l), Exact::int);
+    let (k, lambda5) = saint_venant_constants();
+    let bracket = n(1) - k * &sd * (lambda5 - tanh_tail(l, s)) / &ld;
+    &sd * &sd * &sd * &ld * bracket / n(3)
 }
 
 /// properties_parts/i_section.py's `_fillet_decimal` and `_fillet_own_decimal`, exactly: one rolled
@@ -161,8 +193,9 @@ fn moduli_section(
     }
 }
 
-/// `build_rectangle`: a solid b×h rectangle, the major axis y along b. No torsion property or
-/// EN 1993-1-1 shear area, as the reference's bag has none. Exact and rounded once per property.
+/// `build_rectangle`: a solid b×h rectangle, the major axis y along b, with Saint-Venant's torsion
+/// constant ([`rectangle_torsion`], which the reference keeps beside its bag) and no EN 1993-1-1
+/// shear area or warping constant. Exact and rounded once per property.
 pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
     let (bd, hd, n) = (Exact::of(b), Exact::of(h), Exact::int);
     let a = &bd * &hd;
@@ -178,7 +211,8 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
         &hbb / n(4),
     ];
     let a_s = timoshenko::rectangle(&m[0]);
-    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None, a_s)
+    let i_t = Some(rectangle_torsion(b, h));
+    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, i_t, a_s)
 }
 
 /// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi.

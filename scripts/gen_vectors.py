@@ -11,9 +11,10 @@ held to. This script, run with that checkout's own Python environment, writes:
     vectors/parametric.json   a seeded set of each of the seven kinds, built by the reference builder
 
 A vector entry is the shape in this package's vocabulary, the unit its lengths are in, and every
-property the reference builder writes (its aliases left out) followed by the Timoshenko shear areas
-A_s_y and A_s_z (`properties_parts/timoshenko_shear.py`, which no property bag of the reference
-carries), as the big-endian IEEE-754 bits of the double; where the reference refuses the shape (a
+property the reference builder writes (its aliases left out), then a rectangle's torsion constant
+I_T (`properties_parts/solid.py`'s `torsion_constant_rectangle`) and the Timoshenko shear areas
+A_s_y and A_s_z (`properties_parts/timoshenko_shear.py`), which no property bag of the reference
+carries, as the big-endian IEEE-754 bits of the double; where the reference refuses the shape (a
 `ValueError`), the entry holds its words as `refusal` in place of the properties.
 `crates/aether-sections/tests/golden.rs` builds each entry
 and compares every property bit for bit, and each refusal word for word; `tests/wasm.test.mjs`
@@ -72,7 +73,7 @@ def reference_builders():
 
 def properties(shape: dict, unit: str) -> dict[str, str]:
     """Every property the reference writes for `shape`, aliases left out, as hex bits, in its order,
-    then its Timoshenko shear areas."""
+    then a rectangle's torsion constant and its Timoshenko shear areas."""
     builders, units = reference_builders()
     sec = builders[shape["kind"]](shape, unit)
     out = {}
@@ -82,7 +83,19 @@ def properties(shape: dict, unit: str) -> dict[str, str]:
         unit_of = units[name] if name in units else "mm^2"  # A_w, the one key the table leaves out
         assert name in units or name == "A_w", name
         out[name] = hexbits(q.to(unit_of))
-    return out | shear_areas(shape, unit)
+    return out | rectangle_torsion(shape, unit) | shear_areas(shape, unit)
+
+
+def rectangle_torsion(shape: dict, unit: str) -> dict[str, str]:
+    """A rectangle's torsion constant as the reference gives it beside its bag, as hex bits, on its
+    lengths taken to mm one by one; nothing for any other kind."""
+    if shape["kind"] != "rect":
+        return {}
+    from etere.core import properties as p
+    from etere.units import length_to_mm
+
+    b, h = length_to_mm(shape["b"], unit), length_to_mm(shape["h"], unit)
+    return {"I_T": hexbits(p.torsion_constant_rectangle(b, h))}
 
 
 def shear_areas(shape: dict, unit: str) -> dict[str, str]:

@@ -23,8 +23,14 @@ use std::borrow::Cow;
 use std::cmp::Ordering;
 
 mod nat;
+mod saint_venant;
 
 use nat::Nat;
+pub(crate) use saint_venant::tanh_tail;
+
+/// The 51 digits of the reference's pi (etere's properties_parts/exact_decimal.py, `_PI_D`), its
+/// point after the first.
+pub(crate) const PI_DIGITS: &str = "314159265358979323846264338327950288419716939937510";
 
 /// A rational number held exactly, or NaN: `±(num / den) * 2^exp`, `num` odd or zero, `den` odd.
 /// Zero is `+0 / 1 * 2^0`.

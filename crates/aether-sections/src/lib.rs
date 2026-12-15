@@ -18,7 +18,8 @@
 //!
 //! Every builder evaluates each property exactly from the binary values of the dimensions and
 //! rounds it to a double once, so the result does not depend on the order of the arithmetic or on
-//! the platform. The reference implementation is the Python section builder of etere
+//! the platform. The one term no rational holds, the exponential sum in a solid rectangle's torsion
+//! constant, is taken in fixed point to within `2^-238` before that rounding. The reference implementation is the Python section builder of etere
 //! (`etere/core/properties_parts/`), which evaluates in 60-digit decimal; `tests/golden.rs` holds
 //! every property of every catalogue section and of a parametric set to it, bit for bit.
 
