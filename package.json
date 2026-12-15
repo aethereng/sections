@@ -32,7 +32,11 @@
     "build:wasm": "wasm-pack build --release --target web --out-dir ../../pkg --out-name aether_sections --no-pack crates/aether-sections-wasm",
     "test:rust": "cargo test --workspace",
     "test:wasm": "node --test tests/wasm.test.mjs",
-    "test": "npm run test:rust && npm run test:wasm"
+    "test": "npm run test:rust && npm run test:wasm",
+    "check:fmt": "cargo fmt --all --check",
+    "check:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
+    "check:size": "node scripts/check-size.mjs",
+    "check": "node scripts/check.mjs"
   },
   "engines": {
     "node": ">=20"

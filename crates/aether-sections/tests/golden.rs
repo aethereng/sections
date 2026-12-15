@@ -109,7 +109,7 @@ fn assert_bit_for_bit(rel: &str, min_entries: usize, kinds_needed: &[&str], refu
         refusals,
         shear_areas,
     } = compare(&doc);
-    let entries: usize = kinds.values().copied().fold(0, |a, b| a + b);
+    let entries: usize = kinds.values().copied().sum();
     println!(
         "{rel}: {entries} sections {kinds:?}, {compared} properties, {refusals} refusals, {} differ",
         bad.len()

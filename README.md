@@ -149,6 +149,7 @@ WebAssembly target; [wasm-pack](https://rustwasm.github.io/wasm-pack/); and Node
 ```sh
 npm run build:wasm   # the WebAssembly module, written to pkg/
 npm test             # the Rust tests, then the golden vectors through the WebAssembly module
+npm run check        # rustfmt, clippy (no function over 100 lines) and no source file over 1,000 lines
 ```
 
 `npm run test:rust` and `npm run test:wasm` run either half on its own.

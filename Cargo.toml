@@ -7,3 +7,7 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/aethereng/sections"
+
+# A function longer than clippy's default of 100 lines is refused (`npm run check:clippy`).
+[workspace.lints.clippy]
+too_many_lines = "deny"
