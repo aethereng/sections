@@ -92,12 +92,12 @@ def shear_areas(shape: dict, unit: str) -> dict[str, str]:
     mm = {k: length_to_mm(v, unit) for k, v in shape.items() if k not in ("kind", "box")}
     a_s = {
         "i": lambda: p.timoshenko_shear_i(mm["h"], mm["b"], mm["t_w"], mm["t_f"]),
-        "u": lambda: p.timoshenko_shear_i(mm["h"], mm["b"], mm["t_w"], mm["t_f"]),
+        "u": lambda: p.timoshenko_shear_channel(mm["h"], mm["b"], mm["t_w"], mm["t_f"]),
         "rect": lambda: p.timoshenko_shear_rectangle(mm["b"], mm["h"]),
         "circle": lambda: p.timoshenko_shear_circle(mm["d"]),
         "chs": lambda: p.timoshenko_shear_chs(mm["d"], mm["t"]),
         "rhs": lambda: p.timoshenko_shear_rhs(mm["b"], mm["h"], mm["t"]),
-        "c": lambda: p.timoshenko_shear_cold_formed_c(mm["h"], mm["b"], mm["t"]),
+        "c": lambda: p.timoshenko_shear_cold_formed_c(mm["h"], mm["b"], mm["t"], mm["g"]),
     }[shape["kind"]]()
     return {"A_s_y": hexbits(a_s[0]), "A_s_z": hexbits(a_s[1])}
 

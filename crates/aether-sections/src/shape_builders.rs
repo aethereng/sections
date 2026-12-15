@@ -407,7 +407,7 @@ pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section 
             + &tfd * (&bd - &x_pna) * (&bd - &x_pna)
     };
     let (_e0, y_o, i_w) = channel_warping_properties(h, b, t_w, t_f);
-    let (a_s_y, a_s_z) = timoshenko::i_section(h, b, t_w, t_f);
+    let (a_s_y, a_s_z) = timoshenko::channel(h, b, t_w, t_f);
     Section {
         id: id.to_string(),
         geometry_type: GeometryType::Channel,

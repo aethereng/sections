@@ -75,12 +75,26 @@ Each kind writes the properties it has, and every kind also writes `A_s_y` and `
 
 The lipped channel's area, second moments and elastic modulus are those of its gross section.
 
-The Timoshenko shear areas are, per kind: a rectangle 5/6·b·h; a round bar 0.9·A; a CHS 0.5·A; an
-I or a plain channel 5/6·2·b·t_f along y and (h − 2·t_f)·t_w along z; an RHS 2·(b − 2t)·t along y
-and 2·(h − 2t)·t along z; a lipped channel 5/6·2·(b − t)·t along y and h·t along z. A root or
-corner radius and a lip do not enter. They are distinct from `A_vy` and `A_vz`: on an I, `A_s_y`
-is 5/6 of `A_vy`. The reference's property bag carries no Timoshenko shear area, so the catalogue
-files hold none; the vectors hold both for every section.
+The Timoshenko shear areas are the shear correction factor of the shear strain energy at Poisson's
+ratio 0, `A_s = Q²/∫τ² dA`, for every kind (Gruttmann and Wagner 2001, "Shear correction factors in
+Timoshenko's beam theory for arbitrary shaped cross-sections", Universität Karlsruhe, Institut für
+Baustatik, Mitteilung 6, eqs. (20) and (21), p. 5). At Poisson's ratio 0 that factor equals Cowper's
+shear coefficient (Cowper 1966, "The shear coefficient in Timoshenko's beam theory", J. Appl. Mech.
+33, 335-340), and no material constant enters.
+
+* A solid takes the closed form: a rectangle 5/6·A (Cowper eq. (34), p. 338), a round bar 6/7·A
+  (eq. (32), p. 337).
+* A thin-walled kind takes the integral on its wall's centreline, `A_s = Q²/∫q²/t ds` with `q` the
+  shear flow of equilibrium, in closed form. The centreline from the dims: an I's flanges at
+  ±(h − t_f)/2; a channel's web at t_w/2 from its back, with flanges b − t_w/2 long; an RHS's
+  (b − t) × (h − t); a CHS's diameter d − t; a lipped channel's notional widths h − t, b − t and
+  g − t/2. A root or corner radius does not enter.
+* An I's `A_s_y` is 5/6·2·b·t_f and a CHS's areas are 0.5·A. The I's along z and the RHS's equal
+  Cowper's Fig. 3 (p. 339) at Poisson's ratio 0.
+
+`crates/aether-sections/src/timoshenko.rs` gives each form. They are distinct from `A_vy` and
+`A_vz`: on an I, `A_s_y` is 5/6 of `A_vy`. The reference's property bag carries no Timoshenko
+shear area, so the catalogue files hold none; the vectors hold both for every section.
 
 ## The catalogue
 

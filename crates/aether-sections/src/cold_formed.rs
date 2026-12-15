@@ -207,7 +207,7 @@ pub fn build_cold_formed_c(id: &str, h: f64, b: f64, t: f64, g: f64) -> Section 
     ];
     let (_a_check, x_c, i_z) = composite_exact(&x_segments);
     let (e_sc, i_t, i_w) = warping_exact(&h_p, &b_p, &c_p, &td);
-    let (a_s_y, a_s_z) = crate::timoshenko::cold_formed_c(h, b, t);
+    let (a_s_y, a_s_z) = crate::timoshenko::cold_formed_c(h, b, t, g);
     Section {
         id: id.to_string(),
         geometry_type: GeometryType::ColdFormedC,
