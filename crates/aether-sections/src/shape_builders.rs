@@ -7,9 +7,8 @@ use crate::exact::Exact;
 use crate::shape::{GeometryType, Section, Shape};
 use crate::timoshenko;
 
-/// The pi of properties_parts/exact_decimal.py, `_PI_D`,
-/// 3.14159265358979323846264338327950288419716939937510: its 51 digits over 10^50, the rational
-/// that decimal is, built once.
+/// The pi of properties_parts/exact_decimal.py, `_PI_D`, as the rational its 51 digits over 10^50
+/// are, built once.
 pub(crate) fn pi_decimal() -> &'static Exact {
     static PI_D: std::sync::OnceLock<Exact> = std::sync::OnceLock::new();
     PI_D.get_or_init(|| {
@@ -74,14 +73,10 @@ fn rolled_i_torsion(h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> f64 {
     (thin + n(2) * &a1 * &d1_2 * &d1_2 - coef(420, 1000) * &tf2 * &tf2).to_f64()
 }
 
-/// `build_I_section`: dims in mm (already canonicalised); r = 0 is the welded I. Returns the full
-/// etere property bag including the AISC alias `A_w = h·t_w` (the overall-depth web area, distinct
-/// from the EC clear-web `A_vz = h_w·t_w`).
-///
-/// EVALUATED EXACTLY, rounded once per property, as the reference's 60-digit decimal is: [`Exact`]
-/// holds each dim and the reference's pi (`pi_decimal`) as rationals, so nothing rounds before
-/// `to_f64`. `A_w` is one float product, as the reference's is. `tests/golden.rs` holds every
-/// property to the reference, bit for bit.
+/// `build_I_section`: dims in mm; r = 0 is the welded I. The reference's property bag, with the
+/// AISC `A_w = h·t_w` (the overall-depth web area, distinct from EN 1993-1-1's clear-web
+/// `A_vz = h_w·t_w`), and the Timoshenko shear areas. Each property is exact and rounded once, the
+/// reference's pi (`pi_decimal`) included; `A_w` is one float product, as the reference's is.
 pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> Section {
     let (hd, bd, twd, tfd) = (Exact::of(h), Exact::of(b), Exact::of(t_w), Exact::of(t_f));
     let n = Exact::int;
@@ -107,7 +102,7 @@ pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> 
     // I_w reads the rolled i_z, fillets and their own second moments included, as
     // properties_parts/i_section.py does: it is assigned after the fillet block in both engines.
     let i_w = &i_z * (&hd - &tfd) * (&hd - &tfd) / n(4);
-    let w_el_y = &i_y / (&hd / n(2)); // after fillet correction, as in Python
+    let w_el_y = &i_y / (&hd / n(2)); // fillets included, as the reference's
     let w_el_z = &i_z / (&bd / n(2));
     let (a_s_y, a_s_z) = timoshenko::i_section(h, b, t_w, t_f);
     Section {
@@ -186,7 +181,7 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
     moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None, a_s)
 }
 
-/// `build_circle_section`: a solid round bar of diameter d, with the reference's 50-digit pi.
+/// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi.
 /// Exact and rounded once per property, `W_pl = d³/6` included.
 pub fn build_circle(id: &str, d: f64) -> Section {
     let (dd, n) = (Exact::of(d), Exact::int);
@@ -337,16 +332,16 @@ pub fn build_rhs(id: &str, b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Se
     moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t), a_s)
 }
 
-/// `(e0, y_o, I_w)` for a PLAIN (unlipped) channel, t_w and t_f independent: centerline
-/// (thin-wall, Vlasov) closed forms, exact and rounded once per output ([`Exact`]). e0 was compared
-/// with Trahair, Bradford, Nethercot & Gardner, *Behaviour and Design of Steel Structures to EC3*,
-/// 4th ed., §5.12.8, p.213; no test or script runs that comparison. The centerline model is NOT the
-/// plate model of `build_u_section`'s A, I_y, I_z and W_pl (h_w = h−2·t_f, full outer width b):
-/// the two agree to ~0.01% on realistic thin walls but are not algebraically identical.
+/// `(e0, y_o, I_w)` for a plain (unlipped) channel, t_w and t_f independent: centreline
+/// (thin-wall, Vlasov) closed forms, exact and rounded once per output ([`Exact`]). e0 agrees with
+/// Trahair, Bradford, Nethercot & Gardner, *Behaviour and Design of Steel Structures to EC3*, 4th
+/// ed., §5.12.8, p. 213, by a hand comparison that no test or script runs. The centreline model is
+/// not the plate model of `build_u_section`'s A, I_y, I_z and W_pl (h_w = h − 2·t_f, full outer
+/// width b): the two agree to within about 0.01% on thin walls.
 ///
 /// ```text
-/// a       = h - t_f                                     (web centerline height)
-/// b_line  = b - t_w/2                                   (flange centerline projection)
+/// a       = h - t_f                                     (web centreline height)
+/// b_line  = b - t_w/2                                   (flange centreline projection)
 /// e0      = 3*t_f*b_line^2 / (6*t_f*b_line + t_w*a)      (web midline -> shear centre, mm)
 /// x_c     = t_f*b_line^2 / (t_w*a + 2*t_f*b_line)        (web midline -> centroid, mm)
 /// y_o     = x_c + e0                                     (centroid -> shear centre, mm)
@@ -383,12 +378,12 @@ pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section 
     let n = Exact::int;
     let h_w = &hd - n(2) * &tfd;
     let a = n(2) * &bd * &tfd + &h_w * &twd;
-    // position-invariant: identical in form to build_i_section (proven)
+    // the I's forms, as the doc above states
     let i_y = &bd * &hd * &hd * &hd / n(12) - (&bd - &twd) * &h_w * &h_w * &h_w / n(12);
     let w_pl_y = &bd * &tfd * (&hd - &tfd) + &twd / n(4) * &h_w * &h_w;
     let w_el_y = &i_y / (&hd / n(2));
     let i_t = (n(2) * &bd * &tfd * &tfd * &tfd + &h_w * &twd * &twd * &twd) / n(3);
-    // position-dependent: the off-center web (channel-specific)
+    // the off-centre web's own
     let x_bar = (&twd * &twd * &h_w / n(2) + &bd * &bd * &tfd) / &a;
     let i_z0 = &h_w * &twd * &twd * &twd / n(3) + n(2) * &bd * &bd * &bd * &tfd / n(3); // about x=0 (web's outer face)
     let i_z = &i_z0 - &a * &x_bar * &x_bar;

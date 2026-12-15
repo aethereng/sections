@@ -121,9 +121,9 @@ fn chs_hss6625_oracle() {
     );
 }
 
-/// Square RHS symmetry + the reference's values for a 200 x 200 x 10 tube with 20 mm outside
-/// corners, each the double `build_RHS_section` authors (tests/fixtures/builder-parity/rhs.json
-/// holds the rest of the population bit for bit).
+/// Square RHS symmetry and the reference's values for a 200 x 200 x 10 tube with 20 mm outside
+/// corners, each the double `build_RHS_section` writes (`vectors/` holds the other tubes bit for
+/// bit).
 #[test]
 fn rhs_square_symmetry() {
     let s = build_rhs("SHS200x10", 200.0, 200.0, 10.0, 2.0 * 10.0, false);
@@ -132,8 +132,7 @@ fn rhs_square_symmetry() {
     assert_eq!(s.i_y, 43376334.286068685);
     assert_eq!(s.w_el_y, 433763.3428606869);
     assert_eq!(s.w_pl_y, 516731.55701948836);
-    // A closed_hollow bag carries no shear areas (AUTHORED_PROPERTY_KEYS); both are None,
-    // and both engines must agree on that or a supplied bag is refused at the seam.
+    // a tube carries no EN 1993-1-1 shear area, as the reference's closed_hollow bag has none
     assert!(s.a_vz.is_none() && s.a_vy.is_none());
     // Bredt on the midline contour with its corners rounded to r - t/2 = 15 mm
     assert_eq!(s.i_t.unwrap(), 70238004.78059532);

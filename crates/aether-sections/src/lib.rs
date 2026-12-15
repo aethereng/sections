@@ -39,13 +39,13 @@ pub const COLD_FORMED_C_NO_WEB: &str =
     "a lipped channel with h at or below t has no web: its flat height h - t is not above zero";
 
 /// The span of t_w/t_f over which a rolled I's torsion constant is taken: the least and the
-/// greatest ratio, as doubles in mm, over the 578 rolled I sections of the catalogue
-/// (`catalogue/` he, ipe, ub, uc and w), from HE 650 B to W10X12. The torsion formula states no
-/// range of its own. The reference's `ROLLED_I_T_W_OVER_T_F`.
+/// greatest ratio, as doubles in mm, over the rolled I sections of the catalogue (`catalogue/` he,
+/// ipe, ub, uc and w). The torsion formula states no range of its own. The reference's
+/// `ROLLED_I_T_W_OVER_T_F`, which etere's `tests/test_rolled_i_span.py` derives from the catalogue.
 pub const ROLLED_I_T_W_OVER_T_F: (f64, f64) = (0.5161290322580645, 0.9047619047619048);
 
-/// The span of r/t_f, as [`ROLLED_I_T_W_OVER_T_F`] is taken, from W14X873 to HE 280 A. The
-/// reference's `ROLLED_I_R_OVER_T_F`.
+/// The span of r/t_f, taken as [`ROLLED_I_T_W_OVER_T_F`] is. The reference's
+/// `ROLLED_I_R_OVER_T_F`.
 pub const ROLLED_I_R_OVER_T_F: (f64, f64) = (0.10707803992740472, 2.076923076923077);
 
 /// The refusal of a rolled I whose t_w/t_f is outside [`ROLLED_I_T_W_OVER_T_F`], the reference's

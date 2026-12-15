@@ -4,6 +4,7 @@
 //! 60-digit decimal from each plate dimension's exact binary value (`decimal.Decimal(x)`, not its
 //! shortest repr) and rounds each property to a double once; float64 rounds at every operation and
 //! can land an ulp or more away.
+//!
 //! Here every finite double is the rational `m * 2^e` and `+ - * /` are exact, so the one rounding
 //! is `Exact::to_f64`'s: to nearest, ties to even, as `float(Decimal)` rounds.
 //!
@@ -11,8 +12,8 @@
 //! but one whose exact value lies within about `1e-58` (relative) of a midpoint between two doubles
 //! without being on it.
 //!
-//! A division by zero, or a non-finite input, gives NaN rather than a panic: the reference raises
-//! there, and the wire refuses a dim that is not above zero before a builder runs.
+//! A division by zero, or a non-finite input, gives NaN rather than a panic where the reference
+//! raises. This crate does not refuse a dimension that is not above zero; its caller does.
 //!
 //! A value is held as `±(num / den) * 2^exp` with `num` odd (or zero) and `den` odd, so the power of
 //! two every double carries stays in `exp`: a sum of doubles aligns exponents by a shift and
@@ -254,7 +255,7 @@ impl Exact {
         // Scale so the quotient carries 55 or 56 bits: num * 2^s / den in [2^54, 2^56).
         let s: i64 = 55 - (self.num.bits() as i64 - self.den.bits() as i64);
         let (q, sticky) = scaled_quotient(&self.num, &self.den, s);
-        // The value is (q + a fraction below one) * 2^-t.
+        // The value is (q + a fraction below one) * 2^(exp - s).
         round_to_f64(sign, q, sticky, s - self.exp)
     }
 }

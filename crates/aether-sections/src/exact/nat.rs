@@ -1,7 +1,6 @@
 //! The unsigned integers [`super::Exact`] holds its numerators and denominators in: 64-bit limbs,
 //! little-endian, with no zero limb at the top (zero has none). A value of up to [`INLINE`] limbs
-//! is held in the struct itself; a wider one takes the heap. The operands of a section property
-//! fit inline, so their arithmetic allocates nothing.
+//! is held in the struct itself; a wider one takes the heap.
 
 use std::cmp::Ordering;
 

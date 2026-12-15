@@ -1,5 +1,5 @@
-//! The WebAssembly build of `aether-sections`. One call, JSON in and JSON out: the logic is the
-//! core crate's, so the numbers are its numbers.
+//! The WebAssembly build of `aether-sections`: one call, JSON in and JSON out, every number the
+//! core crate's.
 
 use wasm_bindgen::prelude::*;
 

@@ -17,10 +17,9 @@
 //! states each kind's centreline and form. Each area is evaluated exactly from the dims' binary
 //! values ([`Exact`]) and rounded to a double once. Each function returns `(A_s_y, A_s_z)`.
 //!
-//! The rectangle, the circle and the CHS take a fraction of the section's area, so they take the
-//! exact area `A` their builder has already formed (the circle's and the CHS's with the reference's
-//! 51-digit pi). The value is the one the dims give, so its rounding is the same. The CHS's `A/2`
-//! is the thin tube's integral: its centreline's area `π·(d − t)·t` is the tube's exact area.
+//! The rectangle, the circle and the CHS take a fraction of the exact area `A` their builder has
+//! formed (the circle's and the CHS's with the reference's 51-digit pi), rounded once. The CHS's
+//! `A/2` is the thin tube's integral: its centreline's area `π·(d − t)·t` is the tube's exact area.
 
 use crate::exact::Exact;
 
@@ -120,8 +119,9 @@ fn lipped_c_z(hp: &Exact, bp: &Exact, cp: &Exact) -> (Exact, Exact) {
     (j, n(2) * lip + n(2) * flange + web)
 }
 
-/// `(J, K)` per unit wall of a lipped channel along y: `yc` is the centroid's distance from the web
-/// and `e = b_p − yc` the lips' offset from it; the web's flow runs linearly from `s2` to `−s2`.
+/// `(J, K)` per unit wall of a lipped channel along y: `yc` is the centroid's distance from the web,
+/// `e = b_p − yc` the lips' distance from the centroid and `s1 = e·c_p` the first moment at a lip's
+/// end; the web's flow runs linearly from `yc·h_p/2` to `−yc·h_p/2`.
 fn lipped_c_y(hp: &Exact, bp: &Exact, cp: &Exact) -> (Exact, Exact) {
     let n = Exact::int;
     let lam = hp + n(2) * bp + n(2) * cp;

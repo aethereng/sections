@@ -8,10 +8,9 @@ use crate::shape::{GeometryType, Section, Shape};
 
 // ── composite thin-line-segment assembly, in f64 (the effective-width sections' path) ──
 
-/// Neumaier's compensated sum: the loop of the Python twin's `neumaier_sum`.
-///
-/// The reference's arithmetic: `Iterator::sum` folds left to right with no compensation, and on a
-/// cold-formed C's effective section it is one ulp off in `z_bar`.
+/// Neumaier's compensated sum, the loop of the reference's `neumaier_sum`. A plain left-to-right
+/// sum (`Iterator::sum`) is one ulp off the reference's `z_bar` of a cold-formed C's effective
+/// section.
 ///
 /// As in the reference, the compensation is added only when non-zero and finite: an infinite sum
 /// stays +inf. A sum that is not finite is returned as it is, for the caller to refuse.
@@ -58,8 +57,8 @@ pub fn vertical_segment(length: f64, t: f64, z_center: f64) -> (f64, f64, f64) {
     (length * t, z_center, t * (length * length * length) / 12.0)
 }
 
-/// A thin line segment running in x (a flange): own inertia is length*t^3/12 (negligible, kept
-/// exact for consistency with `vertical_segment`).
+/// A thin line segment running in x (a flange): own inertia is length*t^3/12, small but kept, as
+/// `vertical_segment` keeps its own.
 pub fn horizontal_segment(length: f64, t: f64, z_center: f64) -> (f64, f64, f64) {
     (length * t, z_center, length * (t * t * t) / 12.0)
 }
@@ -69,9 +68,9 @@ pub fn cold_formed_c_notional_widths(h: f64, b: f64, t: f64, g: f64) -> (f64, f6
     (h - t, b - t, g - t / 2.0)
 }
 
-/// The 5 centerline segments (web, top/bottom flange, top/bottom lip) of a SYMMETRIC lipped
-/// channel. z = 0 at the web's mid-height; each flange's centreline meets the web's end at
-/// z = ±h_p/2, and each lip runs from there toward mid-height.
+/// The 5 centreline segments (web, top/bottom flange, top/bottom lip) of a symmetric lipped
+/// channel. z = 0 at the web's mid-height; each flange's centreline is at z = ±h_p/2, and each lip
+/// runs from its flange's tip toward mid-height.
 pub fn build_cold_formed_c_gross_segments(h: f64, b: f64, t: f64, g: f64) -> Vec<(f64, f64, f64)> {
     let (h_p, b_p, c_p) = cold_formed_c_notional_widths(h, b, t, g);
     vec![
@@ -83,8 +82,8 @@ pub fn build_cold_formed_c_gross_segments(h: f64, b: f64, t: f64, g: f64) -> Vec
     ]
 }
 
-/// The SAME 5 centerline elements for the x (flange-width) direction that I_z_gross, x_c and y_o
-/// need: x = 0 at the web's centerline, positive toward the flange tips and lips. The helpers swap
+/// The same 5 centreline segments for the x (flange-width) direction that I_z_gross, x_c and y_o
+/// need: x = 0 at the web's centreline, positive toward the flange tips and lips. The helpers swap
 /// roles from the z (I_y) assembly: the web and lips sit at one x each (`horizontal_segment`, own
 /// inertia `length*t^3/12` with `length` their z-run), and each flange spans x from 0 to b_p
 /// (`vertical_segment`, own inertia `t*b_p^3/12`).
@@ -178,11 +177,12 @@ fn warping_exact(a: &Exact, b: &Exact, c: &Exact, t: &Exact) -> (Exact, Exact, E
     (e_sc, i_t, i_w)
 }
 
-/// `build_cold_formed_c_section`: the GROSS (unreduced) properties only, from dims in mm, on the
-/// sharp-corner centerline model of [`cold_formed_c_notional_widths`]. The segments, the composite
-/// sums and the closed forms are this module's, evaluated exactly and rounded once per property,
-/// as the reference evaluates them in 60-digit decimal. `w_el_z`, `w_pl_y` and `w_pl_z` hold 0.0:
-/// not computed for this kind. [`crate::build`] refuses `h` at or below `t` before this runs.
+/// `build_cold_formed_c_section`: the gross (unreduced) properties only, from dims in mm, on the
+/// sharp-corner centreline model of [`cold_formed_c_notional_widths`], and the Timoshenko shear
+/// areas. The segments, the composite sums and the closed forms are this module's, evaluated
+/// exactly and rounded once per property, as the reference evaluates them in 60-digit decimal.
+/// `w_el_z`, `w_pl_y` and `w_pl_z` hold 0.0: not computed for this kind. [`crate::build`] refuses
+/// `h` at or below `t` before this runs.
 pub fn build_cold_formed_c(id: &str, h: f64, b: f64, t: f64, g: f64) -> Section {
     let n = Exact::int;
     let (hd, bd, td, gd) = (Exact::of(h), Exact::of(b), Exact::of(t), Exact::of(g));

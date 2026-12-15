@@ -14,8 +14,8 @@ A vector entry is the shape in this package's vocabulary, the unit its lengths a
 property the reference builder writes (its aliases left out) followed by the Timoshenko shear areas
 A_s_y and A_s_z (`properties_parts/timoshenko_shear.py`, which no property bag of the reference
 carries), as the big-endian IEEE-754 bits of the double; where the reference refuses the shape (a
-`ValueError`), the entry holds its words as
-`refusal` in place of the properties. `crates/aether-sections/tests/golden.rs` builds each entry
+`ValueError`), the entry holds its words as `refusal` in place of the properties.
+`crates/aether-sections/tests/golden.rs` builds each entry
 and compares every property bit for bit, and each refusal word for word; `tests/wasm.test.mjs`
 does the same through the WebAssembly build.
 
@@ -45,10 +45,12 @@ PER_KIND = 40
 
 
 def git(etere: Path, *args: str) -> bytes:
+    """The output of git run in the etere checkout."""
     return subprocess.run(["git", "-C", str(etere), *args], check=True, capture_output=True).stdout
 
 
 def hexbits(x: float) -> str:
+    """The double's big-endian IEEE-754 bits, as 16 hex digits."""
     return struct.pack(">d", float(x)).hex()
 
 
@@ -141,12 +143,14 @@ STYLES = (("whole", "mm"), ("tenth", "mm"), ("hundredth", "mm"), ("in", "in"), (
 
 
 def draw(rng: random.Random, kind: str, style: str) -> dict:
-    """One shape of `kind` whose plates the reference builds, its lengths in `style`."""
+    """One shape of `kind` whose plates the reference builds, its lengths in `style`, drawn again
+    until its plates fit together and every length but a radius is above zero."""
     L = lambda lo, hi: styled(rng, lo, hi, style)  # noqa: E731
     while True:
         if kind in ("i", "i-welded"):
             s = {"kind": "i", "h": L(100, 1000), "b": L(50, 400), "t_w": L(3, 25), "t_f": L(5, 40),
                  "r": 0.0 if kind == "i-welded" else L(5, 30)}
+            # both flanges and their root radii fit in the depth; the flange is wider than the web
             ok = s["h"] > 2 * (s["t_f"] + s["r"]) and s["b"] > s["t_w"]
         elif kind == "rect":
             s, ok = {"kind": "rect", "b": L(10, 500), "h": L(10, 500)}, True
@@ -154,25 +158,31 @@ def draw(rng: random.Random, kind: str, style: str) -> dict:
             s, ok = {"kind": "circle", "d": L(10, 500)}, True
         elif kind == "chs":
             s = {"kind": "chs", "d": L(20, 1000), "t": L(1, 50)}
-            ok = s["d"] > 2 * s["t"]
+            ok = s["d"] > 2 * s["t"]  # the wall leaves a bore
         elif kind in ("rhs", "rhs-box"):
             s = {"kind": "rhs", "b": L(20, 600), "h": L(20, 600), "t": L(1, 30), "r": 0.0}
             if kind == "rhs-box":
                 s["box"] = True
             elif rng.random() < 0.8:
+                # four tubes in five take an outside corner radius of 1 to 3 walls
                 s["r"] = round(s["t"] * rng.choice((1.0, 1.5, 2.0, 2.5, 3.0)), 6)
+            # the walls leave a void, and the corners leave a flat on each wall
             ok = min(s["b"], s["h"]) > 2 * s["t"] and 2 * s["r"] < min(s["b"], s["h"])
         elif kind == "u":
             s = {"kind": "u", "h": L(50, 400), "b": L(30, 120), "t_w": L(4, 15), "t_f": L(6, 20)}
+            # both flanges fit in the depth; the flange is wider than the web
             ok = s["h"] > 2 * s["t_f"] and s["b"] > s["t_w"]
         else:  # "c"
             s = {"kind": "c", "h": L(50, 400), "b": L(30, 120), "t": L(1, 4), "g": L(10, 40)}
+            # the web, the flanges and the lips are each longer than the wall is thick
             ok = s["h"] > s["t"] and s["b"] > s["t"] and s["g"] > s["t"]
         if ok and all(v > 0 for k, v in s.items() if k not in ("kind", "r", "box")):
             return s
 
 
 def parametric() -> list[dict]:
+    """The seeded set: PER_KIND shapes of each of the nine variants below, the n-th of each written
+    in the n-th style of STYLES, cycling, and the reference's outcome for each."""
     rng = random.Random(SEED)
     kinds = ("i", "i-welded", "rect", "circle", "chs", "rhs", "rhs-box", "u", "c")
     out = []
@@ -185,12 +195,16 @@ def parametric() -> list[dict]:
 
 
 def catalogue_files(etere: Path, commit: str) -> dict[str, bytes]:
+    """Each `.json` and `.dims.yaml` file of registry/catalogue/ by name, its bytes as `commit`
+    holds them."""
     names = git(etere, "ls-tree", "--name-only", commit, "registry/catalogue/").decode().split()
     keep = [n for n in names if n.endswith(".json") or n.endswith(".dims.yaml")]
     return {Path(n).name: git(etere, "show", f"{commit}:{n}") for n in keep}
 
 
 def catalogue_vectors(files: dict[str, bytes]) -> list[dict]:
+    """The reference's outcome for every section of every family file, by file name, then in the
+    file's order."""
     out = []
     for name in sorted(n for n in files if n.endswith(".json")):
         for e in json.loads(files[name])["sections"]:
@@ -208,6 +222,7 @@ def render(header: dict, entries: list[dict]) -> bytes:
 
 
 def build(etere: Path, commit: str) -> dict[Path, bytes]:
+    """Every file this script writes, by path, with the bytes the reference at `commit` gives."""
     files = catalogue_files(etere, commit)
     header = {"format": FORMAT, "reference": "etere", "etere_commit": commit,
               "python": platform.python_version()}

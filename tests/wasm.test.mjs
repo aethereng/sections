@@ -1,6 +1,7 @@
 // The WebAssembly build against the golden vectors. Every entry of vectors/catalogue.json and
-// vectors/parametric.json goes through pkg/aether_sections_bg.wasm, and every property the
-// reference wrote is compared by its IEEE-754 bits. Build first: `npm run build:wasm`.
+// vectors/parametric.json goes through pkg/aether_sections_bg.wasm: every property the reference
+// wrote is compared by its IEEE-754 bits, and every refusal word for word. Build first:
+// `npm run build:wasm`.
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
