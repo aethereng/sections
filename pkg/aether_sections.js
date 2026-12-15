@@ -1,6 +1,28 @@
 /* @ts-self-types="./aether_sections.d.ts" */
 
 /**
+ * The fibre moment `I_n` of the shape `shape_json` about the pole `(pole_y, pole_z)` from its
+ * centroid, the shape's lengths and the pole's in `unit`, in mm⁶. A refusal is thrown as an
+ * `Error` carrying its words.
+ * @param {string} shape_json
+ * @param {string} unit
+ * @param {number} pole_y
+ * @param {number} pole_z
+ * @returns {number}
+ */
+export function fibre_moment(shape_json, unit, pole_y, pole_z) {
+    const ptr0 = passStringToWasm0(shape_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(unit, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.fibre_moment(ptr0, len0, ptr1, len1, pole_y, pole_z);
+    if (ret[2]) {
+        throw takeFromExternrefTable0(ret[1]);
+    }
+    return ret[0];
+}
+
+/**
  * The properties of the section `shape_json` describes (`{"kind": "i", "h": ..., ...}`), its
  * lengths in `unit` (`mm`, `cm`, `m`, `in` or `ft`), as JSON:
  * `{"kind", "geometry_type", "properties": {name: value, ...}}`, the values in mm units under the
@@ -31,6 +53,47 @@ export function section_properties(shape_json, unit) {
         wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
     }
 }
+
+/**
+ * Whether the shape `shape_json` describes, its lengths in `unit`, makes a section. A shape that
+ * does not is thrown as an `Error` carrying the words that name the dimension.
+ * @param {string} shape_json
+ * @param {string} unit
+ */
+export function shape_check(shape_json, unit) {
+    const ptr0 = passStringToWasm0(shape_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(unit, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.shape_check(ptr0, len0, ptr1, len1);
+    if (ret[1]) {
+        throw takeFromExternrefTable0(ret[0]);
+    }
+}
+
+/**
+ * Wagner's coefficients `[beta_y, beta_z]` of the shape `shape_json` about the shear centre
+ * `(y0, z0)` from its centroid, the shape's lengths and the shear centre's in `unit`, in mm. A
+ * refusal is thrown as an `Error` carrying its words.
+ * @param {string} shape_json
+ * @param {string} unit
+ * @param {number} y0
+ * @param {number} z0
+ * @returns {Float64Array}
+ */
+export function wagner(shape_json, unit, y0, z0) {
+    const ptr0 = passStringToWasm0(shape_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(unit, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    const ret = wasm.wagner(ptr0, len0, ptr1, len1, y0, z0);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v3 = getArrayF64FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+    return v3;
+}
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -52,6 +115,19 @@ function __wbg_get_imports() {
         __proto__: null,
         "./aether_sections_bg.js": import0,
     };
+}
+
+function getArrayF64FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getFloat64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
+}
+
+let cachedFloat64ArrayMemory0 = null;
+function getFloat64ArrayMemory0() {
+    if (cachedFloat64ArrayMemory0 === null || cachedFloat64ArrayMemory0.byteLength === 0) {
+        cachedFloat64ArrayMemory0 = new Float64Array(wasm.memory.buffer);
+    }
+    return cachedFloat64ArrayMemory0;
 }
 
 function getStringFromWasm0(ptr, len) {
@@ -143,6 +219,7 @@ function __wbg_finalize_init(instance, module) {
     wasmInstance = instance;
     wasm = instance.exports;
     wasmModule = module;
+    cachedFloat64ArrayMemory0 = null;
     cachedUint8ArrayMemory0 = null;
     wasm.__wbindgen_start();
     return wasm;

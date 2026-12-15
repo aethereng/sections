@@ -14,12 +14,12 @@ return the same bits.
 | Path | What it is |
 | --- | --- |
 | `crates/aether-sections/` | The library: the shape vocabulary, the builders and their tests. |
-| `crates/aether-sections-wasm/` | The WebAssembly build: one function, JSON in and JSON out. |
+| `crates/aether-sections-wasm/` | The WebAssembly build: a section's properties (JSON in, JSON out), a shape's check, its fibre moment and its Wagner coefficients. |
 | `catalogue/` | Rolled sections by family, each with its dimensions and computed properties. |
 | `catalogue/SOURCE.json` | The commit of the reference the catalogue is copied from, and each file's sha256. |
-| `vectors/` | Golden vectors: the reference's value of every property, as IEEE-754 bits. |
+| `vectors/` | Golden vectors: the reference's value of every property, as IEEE-754 bits; `beyond.json`, this library's value of each property the reference has none of. |
 | `scripts/gen_vectors.py` | Writes or checks `catalogue/` and `vectors/` against the reference. |
-| `tests/wasm.test.mjs` | The golden vectors run through the WebAssembly build. |
+| `tests/wasm.test.mjs` | The golden vectors and `beyond.json` run through the WebAssembly build. |
 
 ## Shapes
 
@@ -96,6 +96,29 @@ shear coefficient (Cowper 1966, "The shear coefficient in Timoshenko's beam theo
 `A_vz`: on an I, `A_s_y` is 5/6 of `A_vy`. The reference's property bag carries no Timoshenko
 shear area, so the catalogue files hold none; the vectors hold both for every section.
 
+## A shape's check, fibre moment, Wagner coefficients and outline
+
+Four calls each take one thing from a shape and build no section, so a rolled I outside the
+catalogue's span, whose torsion constant `build` refuses, still has them. Their axes: y along the
+flange width `b`, z along the depth `h`, a channel's flanges running from its web towards +y. Each
+formula is homogeneous in the lengths, so a shape given in any one length unit with the unit `mm`
+returns its values in that unit's powers.
+
+| Call | Unit | What it gives |
+| --- | --- | --- |
+| `check` | | Whether the dimensions make a section: every length above 0; a wall that leaves a void short of its opposite wall; an I's `t_w + 2r` below `b` and `2(t_f + r)` below `h`; a tube's corner radius at least its wall and short of the flat on each wall, and none on a box; a channel's web below `b` and two flanges below `h`; a lipped channel's lip longer than its wall and two lips below `h`. A refusal names the dimension. `build` does not call it. |
+| `fibre_moment(shape, pole)` | mm⁶ | `I_n = ∫ r⁴ dA − I_p² / A` about the pole, given from the centroid, `r` the distance from the pole and `I_p = ∫ r² dA`: the stiffness of a twisted member's fibres stretching, `E I_n τ⁴ / 8` at twist rate `τ`. |
+| `wagner(shape, shear_centre)` | mm | `beta_y = ∫ y (y² + z²) dA / I_z − 2 y0` and `beta_z = ∫ z (y² + z²) dA / I_y − 2 z0`, the integrals about the centroid and the shear centre `(y0, z0)` given from it. |
+| `outline(shape)` | mm | Closed loops about the centroid, an outer one counter-clockwise and a hole clockwise: 24 chords to a circle and 3 to a fillet or a rounded corner, each point on the true arc. |
+| `rhs_warping(b, h, t)` | mm⁶ | A rectangular hollow section's warping constant from Bredt's shear flow on its sharp mid-line, `bm = b − t`, `hm = h − t`: `t bm² hm² (bm − hm)² / (24 (bm + hm))`. A corner radius does not enter. |
+
+`fibre_moment` and `wagner` are exact: each kind is a signed sum of rectangles and quarter discs (an
+I's root fillet is the r × r square less its quarter disc, a tube's rounded corner the same), every
+integral a closed form in the dimensions and the 51-digit π, and each value rounded once. The pole
+and the shear centre are the caller's. Every kind is symmetric about its y axis, so its shear centre
+lies on it: `z0 = 0`. The outline's polygon is for drawing and clipping; its area and second moments
+differ from the shape's by the slivers between each chord and its arc.
+
 ## The catalogue
 
 `catalogue/` holds seven families of rolled sections: HE, IPE, UB, UC and W sections, and round and
@@ -128,7 +151,10 @@ import { initSync, section_properties } from '@aethereng/sections'
 initSync({ module: readFileSync(new URL(import.meta.resolve('@aethereng/sections/aether_sections_bg.wasm'))) })
 ```
 
-A refusal is thrown as an `Error` carrying its message.
+A refusal is thrown as an `Error` carrying its message. `shape_check(shape, unit)` throws the check's
+refusal and returns nothing for a section; `fibre_moment(shape, unit, pole_y, pole_z)` returns
+`I_n`, and `wagner(shape, unit, y0, z0)` returns `[beta_y, beta_z]` as a `Float64Array`, the pole and
+the shear centre in the shape's unit.
 
 From Rust:
 
@@ -179,6 +205,15 @@ of the double; an entry the reference refuses holds its message instead. The nat
 every entry, compare every property by its bits and every refusal word for word. Each also moves
 one property of one entry by one unit in the last place and asserts that the comparison reports
 that property and no other, and does the same for one refusal.
+
+`vectors/beyond.json` holds what the reference does not compute: each shape of the parametric set
+through `check`, and where it passes, its fibre moment about the centroid and about a pole, its
+Wagner coefficients about that pole, its outline's area and point counts, and a tube's warping
+constant. This library writes it (`crates/aether-sections/tests/beyond.rs`, with
+`AETHER_SECTIONS_WRITE_BEYOND=1`), so the file proves no value: it freezes them, and the WebAssembly
+test holds the module to it bit for bit. What holds the values is the native tests beside it: each
+kind's closed forms, the fibre moment of a circle `π R⁶ / 12`, and the outline's polygon reaching
+the exact value as its chords are refined.
 
 `scripts/gen_vectors.py` checks the copies, with the reference checkout's own Python environment:
 

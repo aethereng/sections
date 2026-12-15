@@ -1,7 +1,10 @@
 /* tslint:disable */
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
+export const fibre_moment: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
 export const section_properties: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+export const shape_check: (a: number, b: number, c: number, d: number) => [number, number];
+export const wagner: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
 export const __wbindgen_externrefs: WebAssembly.Table;
 export const __wbindgen_malloc: (a: number, b: number) => number;
 export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;

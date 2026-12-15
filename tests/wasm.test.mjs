@@ -6,7 +6,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { initSync, section_properties } from '../pkg/aether_sections.js'
+import {
+  fibre_moment,
+  initSync,
+  section_properties,
+  shape_check,
+  wagner,
+} from '../pkg/aether_sections.js'
 
 const root = new URL('../', import.meta.url)
 const read = (rel) => readFileSync(new URL(rel, root))
@@ -129,4 +135,76 @@ test('a refusal is thrown with its words', () => {
   const ok = JSON.stringify({ kind: 'rhs', b: 100, h: 200, t: 10, r: 0, box: true })
   assert.equal(JSON.parse(section_properties(ok, 'mm')).kind, 'rhs')
   assert.throws(() => section_properties(ok, 'yd'), /unknown unit "yd" for a length/)
+})
+
+/** The words a call throws, or null where it returns. */
+function thrown(call) {
+  try {
+    call()
+    return null
+  } catch (err) {
+    return err.message
+  }
+}
+
+/**
+ * Every entry of vectors/beyond.json through the module: the check's words, the fibre moment about
+ * the centroid and about the entry's pole, and Wagner's coefficients about the pole, each by bits.
+ * Returns the mismatches as [id, property], the entries checked and the refusals among them.
+ */
+function compareBeyond(doc) {
+  const bad = []
+  let refusals = 0
+  for (const e of doc.entries) {
+    const shape = JSON.stringify(e.shape)
+    const words = thrown(() => shape_check(shape, e.unit))
+    if ('check' in e) {
+      refusals += 1
+      if (words !== e.check) bad.push([e.id, 'check'])
+      continue
+    }
+    if (words !== null) bad.push([e.id, 'check'])
+    const [y, z] = e.pole
+    if (bits(fibre_moment(shape, e.unit, 0, 0)) !== e.I_n) bad.push([e.id, 'I_n'])
+    if (bits(fibre_moment(shape, e.unit, y, z)) !== e.I_n_pole) bad.push([e.id, 'I_n_pole'])
+    const betas = Array.from(wagner(shape, e.unit, y, z), bits)
+    if (betas.join() !== e.beta_pole.join()) bad.push([e.id, 'beta_pole'])
+  }
+  return { bad, entries: doc.entries.length, refusals }
+}
+
+test('every property beyond the reference matches the native library bit for bit', (t) => {
+  const { bad, entries, refusals } = compareBeyond(vectors('vectors/beyond.json'))
+  t.diagnostic(`vectors/beyond.json: ${entries} entries, ${refusals} refused, ${bad.length} differ`)
+  assert.ok(entries >= 7 * 40 && refusals > 0, 'precondition: the set and a refusal in it')
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} properties differ from the native library`)
+})
+
+test('the beyond comparison sees one ulp and a refusal', () => {
+  const doc = vectors('vectors/beyond.json')
+  const at = doc.entries.findIndex((e) => 'I_n_pole' in e)
+  const refusedAt = doc.entries.findIndex((e) => 'check' in e)
+  assert.ok(at >= 0 && refusedAt >= 0, 'precondition: a built row and a refused row')
+  const moved = structuredClone(doc)
+  moved.entries[at].I_n_pole = (BigInt(`0x${doc.entries[at].I_n_pole}`) + 1n).toString(16).padStart(16, '0')
+  assert.deepEqual(compareBeyond(moved).bad, [[doc.entries[at].id, 'I_n_pole']])
+  const words = structuredClone(doc)
+  words.entries[refusedAt].check += ' '
+  assert.deepEqual(compareBeyond(words).bad, [[doc.entries[refusedAt].id, 'check']])
+})
+
+test('a shape whose dimensions make no section is refused by the check, and a section is not', () => {
+  const rect = JSON.stringify({ kind: 'rect', b: -1, h: 0.4 })
+  assert.throws(() => shape_check(rect, 'mm'), /^Error: its b is -1, and a length needs to be above 0$/)
+  // the flange is narrower than the web
+  const narrow = JSON.stringify({ kind: 'i', h: 0.2159, b: 0.01, t_w: 0.01016, t_f: 0.017399 })
+  assert.throws(
+    () => shape_check(narrow, 'mm'),
+    /^Error: its web t_w plus two radii r 0\.01016 is not below its flange width b 0\.01$/,
+  )
+  assert.throws(() => fibre_moment(narrow, 'mm', 0, 0), /its web t_w plus two radii r/)
+  assert.throws(() => wagner(rect, 'mm', 0, 0), /its b is -1/)
+  const wide = JSON.stringify({ kind: 'i', h: 0.2159, b: 0.205994, t_w: 0.01016, t_f: 0.017399 })
+  assert.equal(shape_check(wide, 'mm'), undefined)
+  assert.equal(shape_check(JSON.stringify({ kind: 'rect', b: 1, h: 0.4 }), 'mm'), undefined)
 })
