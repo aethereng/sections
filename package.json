@@ -1,6 +1,6 @@
 {
   "name": "@aethereng/sections",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Section properties of seven kinds of structural steel section, and the rolled-section catalogue they are held to, as a WebAssembly module",
   "license": "Apache-2.0",
