@@ -153,10 +153,22 @@ fn lipped_c_y(hp: &Exact, bp: &Exact, cp: &Exact, t: &Exact) -> Exact {
 /// `g − t/2`: `A_s = t·J²/K` in each direction, `J` the centreline's second moment and `K` the
 /// flow's integral, the lips included.
 pub fn cold_formed_c(h: f64, b: f64, t: f64, g: f64) -> (f64, f64) {
-    let (td, n) = (Exact::of(t), Exact::int);
+    let td = Exact::of(t);
     let (hp, bp) = (Exact::of(h) - &td, Exact::of(b) - &td);
-    let cp = Exact::of(g) - &td / n(2);
-    let a_s_y = lipped_c_y(&hp, &bp, &cp, &td);
-    let a_s_z = lipped_c_z(&hp, &bp, &cp, &td);
-    (a_s_y.to_f64(), a_s_z.to_f64())
+    let cp = Exact::of(g) - &td / Exact::int(2);
+    cold_formed_c_centreline(&hp, &bp, &cp, &td)
+}
+
+/// [`cold_formed_c`] on the notional widths `h_p`, `b_p`, `c_p` and the wall `t`, exactly as the
+/// builder holds them.
+pub(crate) fn cold_formed_c_centreline(
+    hp: &Exact,
+    bp: &Exact,
+    cp: &Exact,
+    t: &Exact,
+) -> (f64, f64) {
+    (
+        lipped_c_y(hp, bp, cp, t).to_f64(),
+        lipped_c_z(hp, bp, cp, t).to_f64(),
+    )
 }
