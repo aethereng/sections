@@ -100,43 +100,53 @@ pub fn rhs(b: f64, h: f64, t: f64) -> (f64, f64) {
     (a_s_y.to_f64(), a_s_z.to_f64())
 }
 
-/// `(J, K)` per unit wall of a lipped channel along z: the flow runs from each lip's tip along the
-/// flange to the web; `s1`, `s2` are the first moments at the lip's and the flange's end.
-fn lipped_c_z(hp: &Exact, bp: &Exact, cp: &Exact) -> (Exact, Exact) {
+/// A lipped channel's `A_s_z = t·J²/K`, `J` and `K` per unit wall. The flow runs from each lip's
+/// tip along the flange to the web; with `a = h_p/2` and `p = h_p − 2c_p`, `s1 = c_p·(h_p − c_p)/2`
+/// and `s2 = s1 + a·b_p` are the first moments at the lip's and the flange's end. `J` and `K` are
+/// taken as the polynomials `12J = h_p²·(h_p + 6b_p + 6c_p) − 12h_p·c_p² + 8c_p³` and
+/// `15K = 30·lip + 30·flange + 15·web`, with `30·lip = c_p³·(10p² + 15p·c_p + 6c_p²)/4`,
+/// `30·flange = 10b_p·(3s1² + 3s1·a·b_p + (a·b_p)²)` and `15·web = 2a·(15s2² + 10a²·s2 + 2a⁴)`,
+/// so every value is a sum of products of the dims and `A_s_z = 5t·(12J)²/(48·15K)` takes one
+/// division.
+fn lipped_c_z(hp: &Exact, bp: &Exact, cp: &Exact, t: &Exact) -> Exact {
     let n = Exact::int;
     let a = hp / n(2);
     let p = hp - n(2) * cp;
     let s1 = cp * (hp - cp) / n(2);
-    let s2 = &s1 + &a * bp;
-    let (cp2, bp2, a2) = (cp * cp, bp * bp, &a * &a);
+    let abp = &a * bp;
+    let s2 = &s1 + &abp;
+    let (cp2, a2) = (cp * cp, &a * &a);
     let cp3 = &cp2 * cp;
-    let lip = (&p * &p * &cp3 / n(3) + &p * &cp3 * cp / n(2) + &cp3 * &cp2 / n(5)) / n(4);
-    let flange = &s1 * &s1 * bp + &s1 * &a * &bp2 + &a2 * &bp2 * bp / n(3);
-    let web = n(2) * &a * &s2 * &s2 + n(4) * &a2 * &a * &s2 / n(3) + n(4) * &a2 * &a2 * &a / n(15);
-    let hp2 = hp * hp;
-    let j =
-        &hp2 * hp / n(12) + bp * &hp2 / n(2) + &hp2 * cp / n(2) - hp * &cp2 + n(2) * &cp3 / n(3);
-    (j, n(2) * lip + n(2) * flange + web)
+    let lip = &cp3 * (n(10) * (&p * &p) + n(15) * (&p * cp) + n(6) * &cp2) / n(4);
+    let flange = n(10) * bp * (n(3) * (&s1 * &s1) + n(3) * (&s1 * &abp) + &abp * &abp);
+    let web = n(2) * &a * (n(15) * (&s2 * &s2) + n(10) * (&a2 * &s2) + n(2) * (&a2 * &a2));
+    let j = hp * hp * (hp + n(6) * (bp + cp)) - n(12) * (hp * &cp2) + n(8) * &cp3;
+    n(5) * t * &j * &j / (n(48) * (lip + flange + web))
 }
 
-/// `(J, K)` per unit wall of a lipped channel along y: `yc` is the centroid's distance from the web,
-/// `e = b_p − yc` the lips' distance from the centroid and `s1 = e·c_p` the first moment at a lip's
-/// end; the web's flow runs linearly from `yc·h_p/2` to `−yc·h_p/2`.
-fn lipped_c_y(hp: &Exact, bp: &Exact, cp: &Exact) -> (Exact, Exact) {
+/// A lipped channel's `A_s_y = t·J²/K`, `J` and `K` per unit wall. With the centreline's length
+/// `λ = h_p + 2b_p + 2c_p` and `m = b_p·(b_p + 2c_p)`, the centroid lies `yc = m/λ` from the web and
+/// `e = b_p − yc = ε/λ` from the lips, `ε = b_p·λ − m`; a lip's end holds the first moment `e·c_p`,
+/// and the web's flow runs linearly from `yc·h_p/2` to `−yc·h_p/2`. `J` and `K` are taken as the
+/// polynomials `3λ·J = 2b_p²·λ·(b_p + 3c_p) − 3m²` and
+/// `60λ²·K = 40ε²·(b_p + c_p)³ − 10ε·b_p³·λ·(3b_p + 4c_p) + 6b_p⁵·λ² + 5h_p³·m²`, so every value is a
+/// sum of products of the dims and `A_s_y = 20t·(3λJ)²/(3·60λ²K)` takes one division. At `λ = 0`,
+/// `h_p = −2(b_p + c_p)` makes `60λ²·K` zero as well, and the area is NaN.
+fn lipped_c_y(hp: &Exact, bp: &Exact, cp: &Exact, t: &Exact) -> Exact {
     let n = Exact::int;
-    let lam = hp + n(2) * bp + n(2) * cp;
-    let yc = bp * (bp + n(2) * cp) / &lam;
-    let e = bp - &yc;
-    let s1 = &e * cp;
-    let (bp2, e2, yc2) = (bp * bp, &e * &e, &yc * &yc);
+    let bc = bp + cp;
+    let lam = hp + n(2) * &bc;
+    let m = bp * (&bc + cp);
+    let e = bp * &lam - &m;
+    let bp2 = bp * bp;
     let bp3 = &bp2 * bp;
-    let lip = &e2 * cp * cp * cp / n(3);
-    let flange = &s1 * &s1 * bp + &s1 * &e * &bp2 - &s1 * &bp3 / n(3) + &e2 * &bp3 / n(3)
-        - &e * &bp3 * bp / n(4)
-        + &bp3 * &bp2 / n(20);
-    let web = hp * hp * hp * &yc2 / n(12);
-    let j = n(2) * &bp3 / n(3) + n(2) * cp * &bp2 - &lam * &yc2;
-    (j, n(2) * lip + n(2) * flange + web)
+    let m2 = &m * &m;
+    let k = n(40) * (&e * &e) * (&bc * &bc * &bc)
+        - n(10) * (&e * &bp3 * &lam) * (n(3) * bp + n(4) * cp)
+        + n(6) * (&bp3 * &bp2) * (&lam * &lam)
+        + n(5) * (hp * hp * hp) * &m2;
+    let j = n(2) * (&bp2 * &lam) * (bp + n(3) * cp) - n(3) * &m2;
+    n(20) * t * &j * &j / (n(3) * k)
 }
 
 /// A cold-formed lipped channel, wall `t`, on the builder's notional widths `h − t`, `b − t` and
@@ -146,9 +156,7 @@ pub fn cold_formed_c(h: f64, b: f64, t: f64, g: f64) -> (f64, f64) {
     let (td, n) = (Exact::of(t), Exact::int);
     let (hp, bp) = (Exact::of(h) - &td, Exact::of(b) - &td);
     let cp = Exact::of(g) - &td / n(2);
-    let (jy, ky) = lipped_c_y(&hp, &bp, &cp);
-    let (jz, kz) = lipped_c_z(&hp, &bp, &cp);
-    let a_s_y = &td * &jy * &jy / ky;
-    let a_s_z = &td * &jz * &jz / kz;
+    let a_s_y = lipped_c_y(&hp, &bp, &cp, &td);
+    let a_s_z = lipped_c_z(&hp, &bp, &cp, &td);
     (a_s_y.to_f64(), a_s_z.to_f64())
 }
