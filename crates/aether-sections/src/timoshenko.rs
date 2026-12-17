@@ -26,13 +26,16 @@ use crate::exact::Exact;
 /// A web of length `d` and area `w` along the shear force, with walls of total area `f` across it
 /// at its two ends, each of length `l` from its free end (or from the symmetry axis) to the web:
 /// `I = d²·(w + 3f)/12` and `A_s = I² / ∫S²/t ds`, `S` the first moment from the free end, is
-/// `5·w·(w + 3f)²·d² / (d²·(6w² + 30fw + 45f²) + 60fw·l²)`.
+/// `5·w·(w + 3f)²·d² / (d²·(6w² + 30fw + 45f²) + 60fw·l²)`, its quadratic taken as
+/// `6·(w + 3f)² − 3f·(2w + 3f)` so that `(w + 3f)²` is formed once.
 fn web_and_flanges(d: &Exact, w: &Exact, f: &Exact, l: &Exact) -> Exact {
     let n = Exact::int;
-    let (dd, fw) = (d * d, f * w);
-    let w3f = w + n(3) * f;
-    let num = n(5) * w * &w3f * &w3f * &dd;
-    let den = &dd * (n(6) * w * w + n(30) * &fw + n(45) * f * f) + n(60) * &fw * l * l;
+    let (dd, f3) = (d * d, n(3) * f);
+    let w3f = w + &f3;
+    let q = &w3f * &w3f;
+    let num = n(5) * w * &q * &dd;
+    let quadratic = n(6) * &q - &f3 * (w + &w3f);
+    let den = &dd * quadratic + n(60) * f * w * l * l;
     num / den
 }
 
