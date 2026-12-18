@@ -50,7 +50,7 @@ fn saint_venant_constants() -> &'static (Exact, Exact) {
 /// (FPL-GTR-282, eq. 9-11), `I_T = (s³ l / 3) [1 − (192 / π⁵) (s / l) (λ(5) − C)]`: the sum of
 /// `tanh(n π l / 2s) / n⁵` over odd n taken as `λ(5)` less the exponential sum `C` of
 /// [`tanh_tail`], as `1 − tanh x = 2 e^(-2x) / (1 + e^(-2x))`. b and h are read either way round.
-fn rectangle_torsion(b: f64, h: f64) -> Exact {
+fn rectangle_torsion_exact(b: f64, h: f64) -> Exact {
     let (s, l) = if b <= h { (b, h) } else { (h, b) };
     let (sd, ld, n) = (Exact::of(s), Exact::of(l), Exact::int);
     let (k, lambda5) = saint_venant_constants();
@@ -197,6 +197,15 @@ fn moduli_section(
 /// constant ([`rectangle_torsion`], which the reference keeps beside its bag) and no EN 1993-1-1
 /// shear area or warping constant. Exact and rounded once per property.
 pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
+    Section {
+        i_t: Some(rectangle_torsion(b, h)),
+        ..build_rectangle_without_torsion(id, b, h)
+    }
+}
+
+/// [`build_rectangle`] with no torsion constant: every other property the same, bit for bit, for a
+/// caller that does not read `i_t` and need not take the exponential sum.
+pub fn build_rectangle_without_torsion(id: &str, b: f64, h: f64) -> Section {
     let (bd, hd, n) = (Exact::of(b), Exact::of(h), Exact::int);
     let a = &bd * &hd;
     // b·h² and h·b², each formed once
@@ -211,25 +220,45 @@ pub fn build_rectangle(id: &str, b: f64, h: f64) -> Section {
         &hbb / n(4),
     ];
     let a_s = timoshenko::rectangle(&m[0]);
-    let i_t = Some(rectangle_torsion(b, h));
-    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, i_t, a_s)
+    moduli_section(id, GeometryType::Solid, Shape::Rect { b, h }, m, None, a_s)
+}
+
+/// A solid b×h rectangle's Saint-Venant torsion constant, the `i_t` of [`build_rectangle`]: exact
+/// to within the exponential sum's `2^-238` and rounded once. b and h are read either way round.
+pub fn rectangle_torsion(b: f64, h: f64) -> f64 {
+    rectangle_torsion_exact(b, h).to_f64()
 }
 
 /// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi, and
 /// its torsion constant, the polar moment `π d⁴ / 32` (`torsion_constant_circle`, which the
 /// reference keeps beside its bag). Exact and rounded once per property, `W_pl = d³/6` included.
 pub fn build_circle(id: &str, d: f64) -> Section {
+    Section {
+        i_t: Some(circle_torsion(d)),
+        ..build_circle_without_torsion(id, d)
+    }
+}
+
+/// A solid circle's torsion constant `π d⁴ / 32`, the `i_t` of [`build_circle`], with the
+/// reference's 51-digit pi: exact and rounded once.
+pub fn circle_torsion(d: f64) -> f64 {
+    let dd = Exact::of(d);
+    let d2 = &dd * &dd;
+    (pi_decimal() * &d2 * &d2 / Exact::int(32)).to_f64()
+}
+
+/// [`build_circle`] with no torsion constant: every other property the same, bit for bit.
+pub fn build_circle_without_torsion(id: &str, d: f64) -> Section {
     let (dd, n) = (Exact::of(d), Exact::int);
     let pi = pi_decimal();
     let d2 = &dd * &dd;
-    let i_t = Some(pi * &d2 * &d2 / n(32));
     let i = pi * &d2 * &d2 / n(64);
     let w_el = &i / (&dd / n(2));
     let w_pl = &d2 * &dd / n(6);
     let area = pi * &d2 / n(4);
     let a_s = timoshenko::circle(&area);
     let m = [area, i.clone(), i, w_el.clone(), w_el, w_pl.clone(), w_pl];
-    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, i_t, a_s)
+    moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None, a_s)
 }
 
 /// `build_CHS_section`: a round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall;

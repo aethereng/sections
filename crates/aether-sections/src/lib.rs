@@ -49,7 +49,9 @@ pub use outline::{
 pub use shape::{GeometryType, Section, Shape};
 pub use shape_builders::{
     RHS_BOX_RADIUS, RHS_RADIUS_BELOW_WALL, RHS_RADIUS_NO_FLAT, build_chs, build_circle,
-    build_i_section, build_rectangle, build_rhs, build_u_section, channel_warping_properties,
+    build_circle_without_torsion, build_i_section, build_rectangle,
+    build_rectangle_without_torsion, build_rhs, build_u_section, channel_warping_properties,
+    circle_torsion, rectangle_torsion,
 };
 pub use validity::check;
 pub use wagner::{rhs_warping, wagner};
