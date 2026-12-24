@@ -209,7 +209,7 @@ fn the_torsion_constant_and_the_mono_symmetry_index_are_the_producers() {
             "{h}x{b}x{t}: J {got} against {j}"
         );
         let betas = wagner(&s.shape, shear_centre(&s)).unwrap();
-        let [_, beta_v] = axes(&s).from_legs(betas);
+        let [_, beta_v] = axes(&s).turn.to_principal(betas);
         println!("{h} x {b} x {t}: J {got:.3} ({j}), index {:.3}", beta_v / t);
         match index {
             Some(index) => assert!(
@@ -250,12 +250,12 @@ fn equal_legs_turn_by_an_eighth_of_a_circle() {
         let s = angle(l, l, t, r);
         let p = axes(&s);
         assert_eq!(p.alpha, FRAC_PI_4);
-        assert_eq!(p.cos.to_bits(), p.sin.to_bits());
-        assert_eq!(p.cos, std::f64::consts::FRAC_1_SQRT_2);
+        assert_eq!(p.turn.cos.to_bits(), p.turn.sin.to_bits());
+        assert_eq!(p.turn.cos, std::f64::consts::FRAC_1_SQRT_2);
         assert_eq!(s.i_y.to_bits(), s.i_z.to_bits());
         assert!(relative(p.i_u, s.i_y - p.i_yz) < 1e-15);
         assert!(relative(p.i_v, s.i_y + p.i_yz) < 1e-15);
-        let [u0, v0] = p.from_legs(shear_centre(&s));
+        let [u0, v0] = p.turn.to_principal(shear_centre(&s));
         assert_eq!(v0, 0.0);
         assert!(u0 < 0.0, "the corner lies towards -u");
         // the tips are furthest from u, the corner's outside or the legs' inner edges from v
@@ -280,7 +280,7 @@ fn the_legs_exchanged_are_the_mirror_image() {
         ("I_yz", p.i_yz, q.i_yz),
         ("I_u", p.i_u, q.i_u),
         ("I_v", p.i_v, q.i_v),
-        ("cos", p.cos, q.sin),
+        ("cos", p.turn.cos, q.turn.sin),
         ("W_el_u", p.w_el_u, q.w_el_u),
         ("W_el_v", p.w_el_v, q.w_el_v),
         ("I_T", s.i_t.unwrap(), m.i_t.unwrap()),
@@ -308,7 +308,7 @@ fn the_turned_outline_has_no_product_of_inertia() {
         let p = axes(&s);
         let mut drawn = outline(&s.shape).unwrap();
         for at in &mut drawn.outer {
-            *at = p.from_legs(*at);
+            *at = p.turn.to_principal(*at);
         }
         let turned = drawn.properties();
         assert!(relative(turned.area, s.a) < 1e-13);
@@ -323,8 +323,8 @@ fn the_turned_outline_has_no_product_of_inertia() {
         let far = |k: usize| drawn.outer.iter().map(|q| q[k].abs()).fold(0.0, f64::max);
         assert!(relative(p.w_el_u, p.i_u / far(1)) < 1e-12);
         assert!(relative(p.w_el_v, p.i_v / far(0)) < 1e-12);
-        assert!(relative(libm::cos(p.alpha), p.cos) < 1e-15);
-        assert!(relative(libm::sin(p.alpha), p.sin) < 1e-15);
+        assert!(relative(libm::cos(p.alpha), p.turn.cos) < 1e-15);
+        assert!(relative(libm::sin(p.alpha), p.turn.sin) < 1e-15);
     }
 }
 
@@ -389,8 +389,8 @@ fn the_shear_areas_are_the_flows() {
         for (what, got, n) in [
             ("y", s.a_s_y, [1.0, 0.0]),
             ("z", s.a_s_z, [0.0, 1.0]),
-            ("u", p.a_s_u, [p.cos, p.sin]),
-            ("v", p.a_s_v, [-p.sin, p.cos]),
+            ("u", p.a_s_u, [p.turn.cos, p.turn.sin]),
+            ("v", p.a_s_v, [-p.turn.sin, p.turn.cos]),
         ] {
             let want = along(n);
             println!("{h} x {b} x {t}: A_s_{what} {got:.6} against {want:.6}");
@@ -440,11 +440,11 @@ fn the_wagner_coefficients_turn_with_the_axes() {
         let s = angle(h, b, t, 0.0);
         let p = axes(&s);
         let pole = shear_centre(&s);
-        let [beta_u, beta_v] = p.from_legs(wagner(&s.shape, pole).unwrap());
-        let [u0, v0] = p.from_legs(pole);
+        let [beta_u, beta_v] = p.turn.to_principal(wagner(&s.shape, pole).unwrap());
+        let [u0, v0] = p.turn.to_principal(pole);
         let third = |k: usize| {
             over_the_legs(&s, |at| {
-                let q = p.from_legs(at);
+                let q = p.turn.to_principal(at);
                 q[k] * (q[0] * q[0] + q[1] * q[1])
             })
         };

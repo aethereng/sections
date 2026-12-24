@@ -93,9 +93,10 @@ The lipped channel's area, second moments and elastic modulus are those of its g
 
 An angle is the one kind whose principal axes are not y and z. A beam element that takes two second
 moments and no product of inertia takes `I_u` and `I_v`, on axes turned from the legs by `alpha`;
-`I_y` and `I_z` with `I_yz` left out are another section. In Rust the principal axes are the
-section's `axes`, and `PrincipalAxes::from_legs` turns a point or a vector onto them: an outline's
-point, the shear centre `(−y_o, −z_o)`, a pair of Wagner coefficients.
+`I_y` and `I_z` with `I_yz` left out are another section. In Rust, `Section::on_principal_axes` gives a
+section of any kind so, its shear centre included; `principal_outline`, `principal_fibre_moment` and
+`principal_wagner` are the shape's calls below on those axes, and `principal_turn` the turn to them.
+Of every kind but the angle they give what the calls on its own axes give, bit for bit.
 
 * Its shear centre is the crossing of its legs' middle lines. Both lines pass through it, so on the
   centreline, where a channel's warping constant is taken, an angle does not warp and `I_w` is 0.

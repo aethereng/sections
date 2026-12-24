@@ -2,6 +2,7 @@
 //! section a builder makes of one. Lengths are in mm here; [`crate::length_to_mm`] converts the
 //! units a dimension may arrive in.
 
+use crate::principal::Turn;
 use serde::{Deserialize, Serialize};
 
 /// A section's kind and its nominal plate dimensions (mm). The `kind` tags and the field names are
@@ -162,9 +163,8 @@ pub struct PrincipalAxes {
     /// The angle from y to u, and from z to v, turning y towards z, in radians: between 0 and
     /// `π/2`, `π/4` for equal legs.
     pub alpha: f64,
-    /// The cosine and the sine of `alpha`, each rounded once from its exact value.
-    pub cos: f64,
-    pub sin: f64,
+    /// The turn by `alpha`, which takes a point of the legs' axes to the principal ones.
+    pub turn: Turn,
     /// Elastic section modulus about u: `I_u` over the distance from u to the furthest corner.
     pub w_el_u: f64,
     /// Elastic section modulus about v.
@@ -173,13 +173,6 @@ pub struct PrincipalAxes {
     pub a_s_u: f64,
     /// Timoshenko shear area for a shear force along v.
     pub a_s_v: f64,
-}
-
-impl PrincipalAxes {
-    /// The point (or vector) `[y, z]` in the principal axes, `[u, v]`.
-    pub fn from_legs(&self, [y, z]: [f64; 2]) -> [f64; 2] {
-        [self.cos * y + self.sin * z, self.cos * z - self.sin * y]
-    }
 }
 
 /// A section's properties, in mm, mm², mm³, mm⁴ and mm⁶. `None`: the kind does not have the

@@ -12,6 +12,7 @@
 //! - `wagner`: Wagner's coefficients about a stated shear centre ([`wagner`]) and a rectangular
 //!   hollow section's warping constant ([`rhs_warping`]).
 //! - `outline`: the closed loops a host draws a section from ([`outline()`]).
+//! - `principal`: a shape and its section on their principal axes, as a beam element takes them.
 //!
 //! [`check`], [`fibre_moment`], [`wagner`] and [`outline()`] each take one property from a shape
 //! and build no [`Section`]: a rolled I outside the catalogue's span, whose torsion constant
@@ -38,6 +39,7 @@ mod angle;
 mod cold_formed;
 mod fibre;
 mod outline;
+mod principal;
 mod shape_builders;
 mod validity;
 mod wagner;
@@ -51,6 +53,10 @@ pub use cold_formed::{
 pub use fibre::fibre_moment;
 pub use outline::{
     ARC_SEGMENTS, Outline, OutlineProperties, ROUND_SEGMENTS, outline, outline_with,
+};
+pub use principal::{
+    OnPrincipalAxes, Turn, principal_fibre_moment, principal_outline, principal_turn,
+    principal_wagner,
 };
 pub use shape::{GeometryType, PrincipalAxes, Section, Shape};
 pub use shape_builders::{

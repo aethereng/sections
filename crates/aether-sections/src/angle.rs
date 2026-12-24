@@ -9,6 +9,7 @@
 
 use crate::exact::Exact;
 use crate::fibre::Area;
+use crate::principal::Turn;
 use crate::shape::{GeometryType, PrincipalAxes, Section, Shape};
 use crate::timoshenko;
 
@@ -47,6 +48,65 @@ fn angle_torsion(h: &Exact, b: &Exact, t: &Exact, r: &Exact) -> Exact {
     walls + alpha3 * &d3_2 * &d3_2 - n(21) / n(100) * &t3 * t
 }
 
+/// An angle's integrals from the outside of its root, and its principal axes, the second moments
+/// times the area `a`: a fillet puts π in the area, so a value divided by it early grows long.
+struct Principal {
+    a: Exact,
+    /// The first moments `∫ y dA` and `∫ z dA`.
+    first: [Exact; 2],
+    /// `A·I_y`, `A·I_z` and `A·I_yz` about the centroid.
+    about_legs: [Exact; 3],
+    /// `A·(I_y − I_z)/2` and `−A·I_yz`.
+    d: Exact,
+    p: Exact,
+    /// `A·I_u` and `A·I_v`.
+    about_axes: [Exact; 2],
+    /// The cosine and the sine of the angle from y to u.
+    cos: Exact,
+    sin: Exact,
+}
+
+impl Principal {
+    fn of(area: &Area) -> Principal {
+        let n = Exact::int;
+        let about = |m, k| area.about_origin(m, k);
+        let (a, sy, sz) = (about(0, 0), about(1, 0), about(0, 1));
+        let a_iy = &a * about(0, 2) - &sz * &sz;
+        let a_iz = &a * about(2, 0) - &sy * &sy;
+        let a_iyz = &a * about(1, 1) - &sy * &sz;
+        let (mean, d) = ((&a_iy + &a_iz) / n(2), (&a_iy - &a_iz) / n(2));
+        let p = n(0) - &a_iyz;
+        let root = if d.is_zero() {
+            p.clone()
+        } else {
+            (&d * &d + &p * &p).sqrt()
+        };
+        let (cos, sin) = turn(&d, &p, &root);
+        Principal {
+            a,
+            first: [sy, sz],
+            about_legs: [a_iy, a_iz, a_iyz],
+            about_axes: [&mean + &root, &mean - &root],
+            d,
+            p,
+            cos,
+            sin,
+        }
+    }
+
+    fn turn(&self) -> Turn {
+        Turn {
+            cos: self.cos.to_f64(),
+            sin: self.sin.to_f64(),
+        }
+    }
+}
+
+/// The turn from the legs' axes of the angle `area` is of to its principal ones.
+pub(crate) fn turn_of(area: &Area) -> Turn {
+    Principal::of(area).turn()
+}
+
 /// The cosine and the sine of the angle from y to the major axis, from `d = (I_y − I_z) / 2`, the
 /// product of inertia's magnitude `p` and `root = √(d² + p²)`, the three at one scale:
 /// `cos² α = (root + d) / (2 root)` and `sin² α = (root − d) / (2 root)`, the one that would cancel
@@ -75,7 +135,7 @@ fn turn(d: &Exact, p: &Exact, root: &Exact) -> (Exact, Exact) {
 fn reach(
     corners: &[[&Exact; 2]],
     a: &Exact,
-    first: [&Exact; 2],
+    first: &[Exact; 2],
     (cos, sin): (&Exact, &Exact),
 ) -> (Exact, Exact) {
     let zero = Exact::int(0);
@@ -83,7 +143,7 @@ fn reach(
     corners
         .iter()
         .fold((zero.clone(), zero.clone()), |(v, u), p| {
-            let (y, z) = (a * p[0] - first[0], a * p[1] - first[1]);
+            let (y, z) = (a * p[0] - &first[0], a * p[1] - &first[1]);
             (
                 v.greatest(&size(cos * &z - sin * &y)),
                 u.greatest(&size(cos * &y + sin * &z)),
@@ -103,26 +163,11 @@ fn reach(
 pub fn build_l_section(id: &str, h: f64, b: f64, t: f64, r: f64) -> Section {
     let n = Exact::int;
     let shape = Shape::L { h, b, t, r };
-    let area = Area::of(&shape);
+    let axes = Principal::of(&Area::of(&shape));
     let (hd, bd, td, rd) = (Exact::of(h), Exact::of(b), Exact::of(t), Exact::of(r));
-    let about = |m, k| area.about_origin(m, k);
-    let (a, sy, sz) = (about(0, 0), about(1, 0), about(0, 1));
-    // each second moment about the centroid times A, a sum of products: a fillet puts π in the area,
-    // so a value divided by it early grows long
-    let a_iy = &a * about(0, 2) - &sz * &sz;
-    let a_iz = &a * about(2, 0) - &sy * &sy;
-    let a_iyz = &a * about(1, 1) - &sy * &sz;
-
-    // the principal axes, still times A
-    let (mean, d) = ((&a_iy + &a_iz) / n(2), (&a_iy - &a_iz) / n(2));
-    let p = n(0) - &a_iyz;
-    let root = if d.is_zero() {
-        p.clone()
-    } else {
-        (&d * &d + &p * &p).sqrt()
-    };
-    let (a_iu, a_iv) = (&mean + &root, &mean - &root);
-    let (cos, sin) = turn(&d, &p, &root);
+    let ([sy, sz], [a_iy, a_iz, a_iyz]) = (&axes.first, &axes.about_legs);
+    let [a_iu, a_iv] = &axes.about_axes;
+    let (a, cos, sin) = (&axes.a, &axes.cos, &axes.sin);
     let zero = n(0);
     let corners = [
         [&zero, &zero],
@@ -131,17 +176,17 @@ pub fn build_l_section(id: &str, h: f64, b: f64, t: f64, r: f64) -> Section {
         [&td, &hd],
         [&zero, &hd],
     ];
-    let (from_u, from_v) = reach(&corners, &a, [&sy, &sz], (&cos, &sin));
-    let shear = timoshenko::angle(h, b, t, &cos, &sin);
-    let per_area = |x: &Exact| (x / &a).to_f64();
+    let (from_u, from_v) = reach(&corners, a, &axes.first, (cos, sin));
+    let shear = timoshenko::angle(h, b, t, cos, sin);
+    let per_area = |x: &Exact| (x / a).to_f64();
     let half = &td / n(2);
     Section {
         id: id.to_string(),
         geometry_type: GeometryType::Angle,
         shape,
         a: a.to_f64(),
-        i_y: per_area(&a_iy),
-        i_z: per_area(&a_iz),
+        i_y: per_area(a_iy),
+        i_z: per_area(a_iz),
         w_el_y: 0.0,
         w_el_z: 0.0,
         w_pl_y: 0.0,
@@ -151,15 +196,14 @@ pub fn build_l_section(id: &str, h: f64, b: f64, t: f64, r: f64) -> Section {
         a_vz: None,
         a_vy: None,
         a_w: None,
-        y_o: Some((&sy / &a - &half).to_f64()),
-        z_o: Some((&sz / &a - &half).to_f64()),
+        y_o: Some((sy / a - &half).to_f64()),
+        z_o: Some((sz / a - &half).to_f64()),
         axes: Some(PrincipalAxes {
-            i_yz: per_area(&a_iyz),
-            i_u: per_area(&a_iu),
-            i_v: per_area(&a_iv),
-            alpha: libm::atan2(per_area(&p), per_area(&d)) / 2.0,
-            cos: cos.to_f64(),
-            sin: sin.to_f64(),
+            i_yz: per_area(a_iyz),
+            i_u: per_area(a_iu),
+            i_v: per_area(a_iv),
+            alpha: libm::atan2(per_area(&axes.p), per_area(&axes.d)) / 2.0,
+            turn: axes.turn(),
             w_el_u: (a_iu / from_u).to_f64(),
             w_el_v: (a_iv / from_v).to_f64(),
             a_s_u: shear.a_s_u,

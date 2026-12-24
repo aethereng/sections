@@ -19,7 +19,7 @@ use crate::validity::check;
 /// An angle has a product of inertia `I_yz`, so a moment about one of these axes stresses it along
 /// both, and its coefficients are the vector `J⁻¹ ∫ (y, z) (y² + z²) dA − 2 (y0, z0)`,
 /// `J = ∫ (y, z) ⊗ (y, z) dA`: the form above on any axes where `I_yz` is 0. A vector turns with the
-/// axes, so [`crate::PrincipalAxes::from_legs`] gives the pair about the principal axes, where each
+/// axes, so [`crate::principal_wagner`] gives the pair about the principal axes, where each
 /// is the form above.
 pub fn wagner(shape: &Shape, shear_centre: [f64; 2]) -> Result<[f64; 2], String> {
     check(shape)?;
