@@ -195,6 +195,54 @@ fn odd(next: &mut impl FnMut() -> u64, limbs: usize, cut: u32) -> Nat {
     v.add(&Nat::from_u64(1 - (v.limbs()[0] & 1)))
 }
 
+/// The square root squared is its argument to within `2^-250`, over magnitudes, odd and even powers
+/// of two and denominators; √2 is its 50 decimals; the root of a square rounds to the double it is,
+/// and of a double to the one IEEE's square root gives.
+#[test]
+fn a_square_root_squares_back() {
+    let bound = Exact::of(2.0f64.powi(-250));
+    let (seventh, wide) = (Exact::int(1) / Exact::int(7), x(0.1) / x(12.7) / x(0.3));
+    for v in [
+        x(2.0),
+        x(3.0),
+        x(0.1),
+        x(1e300),
+        x(2.5e-300),
+        x(5e-324),
+        x(f64::MAX),
+        seventh.clone(),
+        wide,
+        x(1.0) + x(2.0f64.powi(-60)),
+    ] {
+        let root = v.sqrt();
+        let off = (&root * &root - &v) / &v;
+        let size = off.greatest(&(Exact::int(0) - &off));
+        assert_eq!(
+            size.partial_cmp(&bound),
+            Some(Ordering::Less),
+            "{:e}: off by {:e}",
+            v.to_f64(),
+            size.to_f64()
+        );
+    }
+    let digits = "141421356237309504880168872420969807856967187537694";
+    let (mut num, mut den) = (Exact::int(0), Exact::int(1));
+    for (k, c) in digits.chars().enumerate() {
+        num = num * Exact::int(10) + Exact::int(i64::from(c.to_digit(10).expect("a digit")));
+        if k > 0 {
+            den = den * Exact::int(10);
+        }
+    }
+    let off = Exact::int(2).sqrt() - num / den;
+    assert!(off.to_f64().abs() < 1e-50, "{:e}", off.to_f64());
+    for v in [0.0, 1.0, 0.5, 3.0, 7.1, 1e150, 2.0f64.powi(-300)] {
+        assert_eq!((x(v) * x(v)).sqrt().to_f64().to_bits(), v.to_bits());
+        assert_eq!(x(v).sqrt().to_f64().to_bits(), v.sqrt().to_bits(), "{v:e}");
+    }
+    assert!(x(-1.0).sqrt().to_f64().is_nan());
+    assert!((&seventh / Exact::int(0)).sqrt().to_f64().is_nan());
+}
+
 /// Each path of the rounding's quotient (a denominator of one, one limb, or more; scaled up or
 /// down) equals long division's on odd numerators and denominators, where the value is
 /// `num * 2^s / den`.

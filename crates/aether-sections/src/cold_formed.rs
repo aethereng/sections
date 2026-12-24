@@ -225,6 +225,8 @@ pub fn build_cold_formed_c(id: &str, h: f64, b: f64, t: f64, g: f64) -> Section 
         a_vy: None,
         a_w: None,
         y_o: Some((x_c + e_sc).to_f64()),
+        z_o: None,
+        axes: None,
         a_s_y,
         a_s_z,
     }

@@ -8,7 +8,7 @@ held to. This script, run with that checkout's own Python environment, writes:
                                                             byte for byte, as the commit holds them
     catalogue/SOURCE.json     the etere commit and the sha256 of each copied file
     vectors/catalogue.json    every catalogue section, built by the reference builder
-    vectors/parametric.json   a seeded set of each of the seven kinds, built by the reference builder
+    vectors/parametric.json   a seeded set of each of its seven kinds, built by the reference builder
 
 A vector entry is the shape in this package's vocabulary, the unit its lengths are in, and every
 property the reference builder writes (its aliases left out), then a rectangle's or a circle's

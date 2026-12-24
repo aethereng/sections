@@ -17,6 +17,12 @@ fn a_kind_reads_the_names_written_in_a_file_and_refuses_another() {
         serde_json::to_string(&i).unwrap(),
         r#"{"kind":"i","h":0.3,"b":0.15,"t_w":0.0071,"t_f":0.0107,"r":0.015}"#
     );
+    let l = read(r#"{"kind":"l","h":0.1,"b":0.07,"t":0.01}"#).unwrap();
+    assert_eq!(l.kind(), "l");
+    assert_eq!(
+        serde_json::to_string(&l).unwrap(),
+        r#"{"kind":"l","h":0.1,"b":0.07,"t":0.01,"r":0.0}"#
+    );
     for (text, why) in [
         (r#"{"kind":"z","h":0.3}"#, "unknown variant"),
         (
@@ -62,6 +68,12 @@ fn a_scale_reaches_every_length() {
             b: 2.4,
             t: 0.05,
             g: 0.5,
+        },
+        Shape::L {
+            h: 4.0,
+            b: 3.0,
+            t: 0.4,
+            r: 0.38,
         },
     ];
     for shape in cases {

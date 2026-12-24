@@ -1,6 +1,6 @@
 [package]
 name = "aether-sections"
-description = "Section properties of seven kinds of structural steel section, evaluated exactly and rounded once"
+description = "Section properties of eight kinds of structural steel section, evaluated exactly and rounded once"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

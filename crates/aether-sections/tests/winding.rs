@@ -44,6 +44,12 @@ fn an_outer_loop_runs_counter_clockwise_and_a_hole_clockwise() {
             t: 0.0012,
             g: 0.012,
         },
+        Shape::L {
+            h: 0.1,
+            b: 0.07,
+            t: 0.01,
+            r: 0.01,
+        },
     ];
     let mut holes = 0;
     for k in &kinds {

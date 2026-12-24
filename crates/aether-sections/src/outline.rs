@@ -1,6 +1,7 @@
 //! A shape's outline: closed loops of points in the section's plane, y to the right along the flange
 //! width `b` and z up along the depth `h`, with the area's centroid at the origin. A host draws a
-//! section from it, and clips a polygon by it.
+//! section from it, and clips a polygon by it. An angle's is on the axes along its legs, turned from
+//! its principal axes by the angle its builder gives ([`crate::PrincipalAxes`]).
 //!
 //! An outer loop runs counter-clockwise, a hole clockwise, so [`Outline::properties`] sums the loops
 //! with no case for a hole. An arc is a polyline whose points lie on the true arc, and a round loop a
@@ -9,6 +10,7 @@
 //! and the builders'. A point's sine and cosine are rust-lang's `libm`, at the version this crate's
 //! `Cargo.toml` pins, so every platform and the WebAssembly build give the same bits.
 
+use crate::fibre::Area;
 use crate::shape::Shape;
 use crate::validity::check;
 use std::f64::consts::{FRAC_PI_2, TAU};
@@ -114,6 +116,20 @@ pub fn outline_with(shape: &Shape, round: usize, arc: usize) -> Result<Outline, 
             outer: c_loop(h, b, t, g),
             holes: vec![],
         }),
+        Shape::L { h, b, t, r } => {
+            // the true shape's centroid, so a point on the fillet's arc is on the true arc: the
+            // polygon's own lies off it by what the chords cut off
+            let area = Area::of(shape);
+            let [yc, zc] = area.centroid().each_ref().map(|c| c.to_f64());
+            let mut outer = l_loop(h, b, t, r, arc);
+            for p in &mut outer {
+                *p = [p[0] - yc, p[1] - zc];
+            }
+            Outline {
+                outer,
+                holes: vec![],
+            }
+        }
     })
 }
 
@@ -225,6 +241,15 @@ fn c_loop(h: f64, b: f64, t: f64, g: f64) -> Vec<[f64; 2]> {
         [b, face],
         [0.0, face],
     ]
+}
+
+/// A plain angle, its corner's outside on the origin, counter-clockwise: the leg `b` along y, the
+/// leg `h` along z, and the root fillet between them.
+fn l_loop(h: f64, b: f64, t: f64, r: f64, arc: usize) -> Vec<[f64; 2]> {
+    let mut out = vec![[0.0, 0.0], [b, 0.0], [b, t]];
+    corner(&mut out, [t, t], MINUS_Y, PLUS_Z, r, arc);
+    out.extend([[t, h], [0.0, h]]);
+    out
 }
 
 /// `shape` moved along y to put its polygon's centroid on the origin. A channel is symmetric about

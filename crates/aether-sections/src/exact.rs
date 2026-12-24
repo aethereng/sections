@@ -23,6 +23,7 @@ use std::borrow::Cow;
 use std::cmp::Ordering;
 
 mod nat;
+mod root;
 mod saint_venant;
 
 use nat::Nat;

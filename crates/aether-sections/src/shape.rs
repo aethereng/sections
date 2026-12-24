@@ -1,4 +1,4 @@
-//! The shape vocabulary: the seven kinds of section, each with its plate dimensions, and the
+//! The shape vocabulary: the eight kinds of section, each with its plate dimensions, and the
 //! section a builder makes of one. Lengths are in mm here; [`crate::length_to_mm`] converts the
 //! units a dimension may arrive in.
 
@@ -42,10 +42,20 @@ pub enum Shape {
     /// A cold-formed lipped channel, symmetric top and bottom: depth `h`, flange width `b`, wall
     /// `t`, lip length `g`.
     C { h: f64, b: f64, t: f64, g: f64 },
+    /// A plain angle: the leg `h` along z and the leg `b` along y, each measured over the corner,
+    /// both of thickness `t`, and the root radius `r` between them (0 for a sharp one). The corner
+    /// is at the lower left. The toes are square: a rolled angle's toe radius is no dimension here.
+    L {
+        h: f64,
+        b: f64,
+        t: f64,
+        #[serde(default)]
+        r: f64,
+    },
 }
 
 impl Shape {
-    /// The kind's tag: `i`, `rect`, `circle`, `chs`, `rhs`, `u` or `c`.
+    /// The kind's tag: `i`, `rect`, `circle`, `chs`, `rhs`, `u`, `c` or `l`.
     pub fn kind(&self) -> &'static str {
         match self {
             Shape::I { .. } => "i",
@@ -55,6 +65,7 @@ impl Shape {
             Shape::Rhs { .. } => "rhs",
             Shape::U { .. } => "u",
             Shape::C { .. } => "c",
+            Shape::L { .. } => "l",
         }
     }
 
@@ -96,6 +107,12 @@ impl Shape {
                 t: t * k,
                 g: g * k,
             },
+            Shape::L { h, b, t, r } => Shape::L {
+                h: h * k,
+                b: b * k,
+                t: t * k,
+                r: r * k,
+            },
         }
     }
 }
@@ -113,6 +130,9 @@ pub enum GeometryType {
     Channel,
     /// A cold-formed lipped channel.
     ColdFormedC,
+    /// A plain angle: its principal axes lie turned from its legs, and its shear centre off its
+    /// centroid along both.
+    Angle,
 }
 
 impl GeometryType {
@@ -123,13 +143,50 @@ impl GeometryType {
             GeometryType::Solid => "solid",
             GeometryType::Channel => "channel",
             GeometryType::ColdFormedC => "cold_formed_c",
+            GeometryType::Angle => "angle",
         }
+    }
+}
+
+/// What an angle has beside the axes along its legs: the product of inertia about them, and its
+/// properties about its principal axes `u` (major) and `v` (minor). Every other kind is symmetric
+/// about y or z, so y and z are its principal axes and it has none of these.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct PrincipalAxes {
+    /// The product of inertia `∫ y z dA` about the centroid, below 0 for a corner at the lower left.
+    pub i_yz: f64,
+    /// Second moment of area about the major axis u.
+    pub i_u: f64,
+    /// Second moment of area about the minor axis v.
+    pub i_v: f64,
+    /// The angle from y to u, and from z to v, turning y towards z, in radians: between 0 and
+    /// `π/2`, `π/4` for equal legs.
+    pub alpha: f64,
+    /// The cosine and the sine of `alpha`, each rounded once from its exact value.
+    pub cos: f64,
+    pub sin: f64,
+    /// Elastic section modulus about u: `I_u` over the distance from u to the furthest corner.
+    pub w_el_u: f64,
+    /// Elastic section modulus about v.
+    pub w_el_v: f64,
+    /// Timoshenko shear area for a shear force along u.
+    pub a_s_u: f64,
+    /// Timoshenko shear area for a shear force along v.
+    pub a_s_v: f64,
+}
+
+impl PrincipalAxes {
+    /// The point (or vector) `[y, z]` in the principal axes, `[u, v]`.
+    pub fn from_legs(&self, [y, z]: [f64; 2]) -> [f64; 2] {
+        [self.cos * y + self.sin * z, self.cos * z - self.sin * y]
     }
 }
 
 /// A section's properties, in mm, mm², mm³, mm⁴ and mm⁶. `None`: the kind does not have the
 /// property. The cold-formed C holds its gross A, I_y, I_z and W_el_y in `a`, `i_y`, `i_z` and
-/// `w_el_y`, and 0.0 in the three moduli it does not compute.
+/// `w_el_y`, and 0.0 in the three moduli it does not compute. An angle's `i_y` and `i_z` are about
+/// axes along its legs, which are not its principal axes: those are in `axes`. It holds 0.0 in the
+/// four moduli about y and z, which it does not compute.
 #[derive(Clone, Debug)]
 pub struct Section {
     pub id: String,
@@ -144,7 +201,7 @@ pub struct Section {
     pub w_pl_z: f64,
     /// St-Venant torsion constant.
     pub i_t: Option<f64>,
-    /// Warping constant (I, channel, cold-formed C).
+    /// Warping constant (I, channel, cold-formed C; an angle's is 0).
     pub i_w: Option<f64>,
     /// Web shear area h_w·t_w (I, channel).
     pub a_vz: Option<f64>,
@@ -152,8 +209,14 @@ pub struct Section {
     pub a_vy: Option<f64>,
     /// Web area by the overall depth, h·t_w (I, channel).
     pub a_w: Option<f64>,
-    /// Distance from the centroid to the shear centre (channel, cold-formed C).
+    /// Distance from the centroid to the shear centre along y, the shear centre towards −y
+    /// (channel, cold-formed C, angle).
     pub y_o: Option<f64>,
+    /// Distance from the centroid to the shear centre along z, the shear centre towards −z
+    /// (angle). Every other kind is symmetric about y, and its shear centre lies on it.
+    pub z_o: Option<f64>,
+    /// The product of inertia and the properties about the principal axes (angle).
+    pub axes: Option<PrincipalAxes>,
     /// Timoshenko shear area for a shear force along y, the area a beam element's shear
     /// deformation takes (shear stiffness `G·A_s_y`); every kind ([`crate::timoshenko`]). Distinct
     /// from EN 1993-1-1 6.2.6(3)'s `a_vy`, which a check's shear resistance reads.
@@ -165,18 +228,28 @@ pub struct Section {
 
 impl Section {
     /// The properties this kind has, by the names the reference writes them under, in its order,
-    /// then the Timoshenko shear areas `A_s_y` and `A_s_z`, which every kind has.
+    /// then the Timoshenko shear areas `A_s_y` and `A_s_z`, which every kind has. An angle, which
+    /// the reference has none of, writes its properties about its principal axes among them.
     pub fn named(&self) -> Vec<(&'static str, f64)> {
-        let cold = self.geometry_type == GeometryType::ColdFormedC;
-        let mut out = if cold {
-            vec![
+        let mut out = match (self.geometry_type, &self.axes) {
+            (GeometryType::ColdFormedC, _) => vec![
                 ("A_gross", self.a),
                 ("I_y_gross", self.i_y),
                 ("I_z_gross", self.i_z),
                 ("W_el_y_gross", self.w_el_y),
-            ]
-        } else {
-            vec![
+            ],
+            (_, Some(p)) => vec![
+                ("A", self.a),
+                ("I_y", self.i_y),
+                ("I_z", self.i_z),
+                ("I_yz", p.i_yz),
+                ("I_u", p.i_u),
+                ("I_v", p.i_v),
+                ("alpha", p.alpha),
+                ("W_el_u", p.w_el_u),
+                ("W_el_v", p.w_el_v),
+            ],
+            _ => vec![
                 ("A", self.a),
                 ("I_y", self.i_y),
                 ("I_z", self.i_z),
@@ -184,7 +257,7 @@ impl Section {
                 ("W_el_z", self.w_el_z),
                 ("W_pl_y", self.w_pl_y),
                 ("W_pl_z", self.w_pl_z),
-            ]
+            ],
         };
         let optional = [
             ("I_T", self.i_t),
@@ -193,9 +266,13 @@ impl Section {
             ("A_vy", self.a_vy),
             ("A_w", self.a_w),
             ("y_o", self.y_o),
+            ("z_o", self.z_o),
         ];
         out.extend(optional.into_iter().filter_map(|(k, v)| v.map(|v| (k, v))));
         out.extend([("A_s_y", self.a_s_y), ("A_s_z", self.a_s_z)]);
+        if let Some(p) = &self.axes {
+            out.extend([("A_s_u", p.a_s_u), ("A_s_v", p.a_s_v)]);
+        }
         out
     }
 }

@@ -294,6 +294,44 @@ fn a_lipped_channel_measures_its_lip_from_the_flange_outer_face() {
     assert!(relative(o.properties().area, below_the_flange) > 1e-3);
 }
 
+/// An angle's points lie about its true centroid, the fillet's on the true arc, so at the drawn chords
+/// the polygon's own centroid is off the origin by what the chords cut off, and at fine ones on it.
+/// The polygon stands outside the arc, which is concave, so its area is larger by the slivers.
+#[test]
+fn an_angle_stands_about_its_true_centroid() {
+    let (h, b, t, r) = (0.1, 0.07, 0.01, 0.01);
+    let shape = Shape::L { h, b, t, r };
+    // the legs and the fillet, from the outside of the corner
+    let (fillet, first, _) = corner_region(r);
+    let area = t * (h + b - t) + fillet;
+    let y = (b * t * b / 2.0 + t * (h - t) * t / 2.0 + fillet * t + first) / area;
+    let z = (t * h * h / 2.0 + (b - t) * t * t / 2.0 + fillet * t + first) / area;
+    for arc in [ARC_SEGMENTS, 64] {
+        let o = outline_with(&shape, ROUND_SEGMENTS, arc).unwrap();
+        assert_eq!((o.outer.len(), o.holes.len()), (6 + arc, 0));
+        let p = o.properties();
+        let lost = sliver(r, arc);
+        assert!(relative(p.area, area + lost) < ROUNDING, "{}", p.area);
+        let bound = lost * h / area + ROUNDING;
+        assert!(p.centroid.iter().all(|c| c.abs() < bound), "{p:?}");
+        // the outside of the corner, the two tips, and the arc about its centre
+        let corner = o.outer[0];
+        assert!((corner[0] + y).abs() < ROUNDING && (corner[1] + z).abs() < ROUNDING);
+        let far = |k: usize| o.outer.iter().map(|q| q[k]).fold(f64::MIN, f64::max);
+        assert!((far(0) - (b - y)).abs() < ROUNDING && (far(1) - (h - z)).abs() < ROUNDING);
+        for q in &o.outer[3..=3 + arc] {
+            let (dy, dz) = (q[0] - (t + r - y), q[1] - (t + r - z));
+            assert!(((dy * dy + dz * dz).sqrt() - r).abs() < ROUNDING, "{q:?}");
+        }
+    }
+    // with a sharp root the polygon is the shape
+    let sharp = outline(&Shape::L { h, b, t, r: 0.0 }).unwrap();
+    assert_eq!(sharp.outer.len(), 6);
+    let p = sharp.properties();
+    assert!(relative(p.area, t * (h + b - t)) < ROUNDING);
+    assert!(p.centroid.iter().all(|c| c.abs() < ROUNDING), "{p:?}");
+}
+
 #[test]
 fn an_arc_is_held_to_its_chords_and_closes_at_fine_chords() {
     i_arm(

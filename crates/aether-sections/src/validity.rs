@@ -50,6 +50,12 @@ pub fn check(shape: &Shape) -> Result<(), String> {
             below("its wall t", t, "its lip g", g)?;
             below("two lips g", 2.0 * g, "its depth h", h)
         }
+        Shape::L { h, b, t, r } => {
+            above_zero(&[("h", h), ("b", b), ("t", t)])?;
+            radius(r)?;
+            below("its thickness t plus its radius r", t + r, "its leg h", h)?;
+            below("its thickness t plus its radius r", t + r, "its leg b", b)
+        }
     }
 }
 

@@ -1,5 +1,5 @@
 //! The golden vectors: every property of every catalogue section and of a seeded parametric set
-//! of the seven kinds, as the reference builder computes it, held bit for bit.
+//! of the reference's seven kinds, as its builder computes it, held bit for bit.
 //!
 //! `vectors/*.json` are written by `scripts/gen_vectors.py` from an etere checkout at the commit
 //! each file names. Each entry is built through `build_in`, the unit conversion included, and every

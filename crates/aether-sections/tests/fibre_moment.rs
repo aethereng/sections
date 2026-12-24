@@ -1,7 +1,7 @@
 //! A shape's `I_n = ∫ r⁴ dA − I_p² / A` about its shear centre ([`fibre_moment`]): against an I summed
 //! rectangle by rectangle in doubles. Also against the stand-in `I_p² / A` about the centroid, which a
-//! nonlinear solve uses where a section gives no shape and no `i_n`: `I_n` is below it on the shapes
-//! here.
+//! nonlinear solve uses where a section gives no shape and no `i_n`: `I_n` is below it on every kind
+//! here but the angle, whose `I_n` is about twice it.
 
 use aether_sections::{Outline, Shape, fibre_moment, outline};
 
@@ -71,7 +71,8 @@ fn lipped_channel_behind(h: f64, b: f64, t: f64, g: f64) -> f64 {
 /// The shear centre from the centroid: the centroid for a kind symmetric about both axes, and for a
 /// channel and a lipped channel the thin-walled closed form on the mid-line, behind the web's
 /// mid-line (Timoshenko and Gere's for the channel, the cold-formed design form for the lipped
-/// channel), with the web's back read from the outline.
+/// channel), with the web's back read from the outline; for an angle, the crossing of its legs'
+/// mid-lines.
 fn shear_centre(shape: &Shape) -> [f64; 2] {
     let back = outline(shape)
         .unwrap()
@@ -86,12 +87,17 @@ fn shear_centre(shape: &Shape) -> [f64; 2] {
             [back + t_w / 2.0 - behind, 0.0]
         }
         Shape::C { h, b, t, g } => [back + t / 2.0 - lipped_channel_behind(h, b, t, g), 0.0],
+        Shape::L { t, .. } => {
+            let points = outline(shape).unwrap().outer;
+            let foot = points.iter().map(|p| p[1]).fold(f64::INFINITY, f64::min);
+            [back + t / 2.0, foot + t / 2.0]
+        }
         _ => [0.0, 0.0],
     }
 }
 
 #[test]
-fn the_stand_in_bounds_the_fibre_moment_of_every_shape_the_crate_reads() {
+fn the_stand_in_bounds_the_fibre_moment_of_every_shape_but_an_angle() {
     let shapes = [
         Shape::I {
             h: 0.2,
@@ -145,5 +151,48 @@ fn the_stand_in_bounds_the_fibre_moment_of_every_shape_the_crate_reads() {
             got > 0.0 && got < bound,
             "{shape:?} about {pole:?}: I_n {got} against the stand-in {bound}"
         );
+    }
+}
+
+/// An angle's shear centre lies so far from its centroid that its fibre moment is about twice the
+/// stand-in: of equal thin legs `l` long on their mid-lines, `8/45 t l⁵` against `25/288 t l⁵`.
+#[test]
+fn an_angles_fibre_moment_is_above_the_stand_in() {
+    let (leg, t) = (0.1, 0.001);
+    let thin = |r| Shape::L {
+        h: leg,
+        b: leg,
+        t,
+        r,
+    };
+    let shape = thin(0.0);
+    let l = leg - t / 2.0;
+    let got = fibre_moment(&shape, shear_centre(&shape)).unwrap();
+    let want = 8.0 / 45.0 * t * pow(l, 5);
+    assert!(((got - want) / want).abs() < 0.03, "{got} against {want}");
+    let bound = stand_in(&outline(&shape).unwrap());
+    let want = 25.0 / 288.0 * t * pow(l, 5);
+    assert!(
+        ((bound - want) / want).abs() < 0.03,
+        "{bound} against {want}"
+    );
+    for shape in [
+        thin(0.002),
+        Shape::L {
+            h: 0.1,
+            b: 0.1,
+            t: 0.01,
+            r: 0.012,
+        },
+        Shape::L {
+            h: 0.2,
+            b: 0.1,
+            t: 0.01,
+            r: 0.0,
+        },
+    ] {
+        let got = fibre_moment(&shape, shear_centre(&shape)).unwrap();
+        let bound = stand_in(&outline(&shape).unwrap());
+        assert!(got > 1.5 * bound, "{shape:?}: {got} against {bound}");
     }
 }

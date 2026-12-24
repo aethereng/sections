@@ -1,9 +1,10 @@
-//! Section properties from a section's nominal plate dimensions, for seven kinds of section.
+//! Section properties from a section's nominal plate dimensions, for eight kinds of section.
 //!
-//! - [`shape`]: the shape vocabulary ([`Shape`], seven kinds) and the [`Section`] a builder makes.
+//! - [`shape`]: the shape vocabulary ([`Shape`], eight kinds) and the [`Section`] a builder makes.
 //! - [`exact`]: exact rational arithmetic on `f64` inputs, rounded once to the nearest double.
 //! - `shape_builders`: the I, rectangle, circle, CHS, RHS and channel builders.
 //! - `cold_formed`: the thin-line segments, their composite section and the cold-formed C builder.
+//! - `angle`: the plain angle's builder, with its principal axes ([`PrincipalAxes`]).
 //! - [`timoshenko`]: the Timoshenko shear areas `A_s_y` and `A_s_z` of each kind, which every
 //!   builder fills.
 //! - `validity`: whether a shape's dimensions make a section ([`check`]).
@@ -18,10 +19,13 @@
 //!
 //! Every builder evaluates each property exactly from the binary values of the dimensions and
 //! rounds it to a double once, so the result does not depend on the order of the arithmetic or on
-//! the platform. The one term no rational holds, the exponential sum in a solid rectangle's torsion
-//! constant, is taken in fixed point to within `2^-238` before that rounding. The reference implementation is the Python section builder of etere
-//! (`etere/core/properties_parts/`), which evaluates in 60-digit decimal; `tests/golden.rs` holds
-//! every property of every catalogue section and of a parametric set to it, bit for bit.
+//! the platform. Two terms no rational holds are taken in fixed point before that rounding: the
+//! exponential sum in a solid rectangle's torsion constant to within `2^-238`, and the square roots
+//! of an angle's principal axes and inscribed circle to within `2^-250`. The angle between its legs
+//! and those axes is `libm`'s arctangent of two values so rounded. The reference implementation is
+//! the Python section builder of etere (`etere/core/properties_parts/`), which evaluates in 60-digit
+//! decimal; `tests/golden.rs` holds every property of every catalogue section and of a parametric
+//! set to it, bit for bit. The reference has no angle: `tests/angle.rs` holds its values.
 
 // `!(a < b)` is true when either side is NaN: these comparisons refuse a NaN with the bound.
 #![allow(clippy::neg_cmp_op_on_partial_ord)]
@@ -30,6 +34,7 @@ pub mod exact;
 pub mod shape;
 pub mod timoshenko;
 
+mod angle;
 mod cold_formed;
 mod fibre;
 mod outline;
@@ -37,6 +42,7 @@ mod shape_builders;
 mod validity;
 mod wagner;
 
+pub use angle::{ANGLE_R_OUT_OF_SPAN, ANGLE_R_OVER_T, build_l_section};
 pub use cold_formed::{
     build_cold_formed_c, build_cold_formed_c_gross_segments, build_cold_formed_c_x_segments,
     cold_formed_c_notional_widths, cold_formed_c_warping_properties, composite_section,
@@ -46,7 +52,7 @@ pub use fibre::fibre_moment;
 pub use outline::{
     ARC_SEGMENTS, Outline, OutlineProperties, ROUND_SEGMENTS, outline, outline_with,
 };
-pub use shape::{GeometryType, Section, Shape};
+pub use shape::{GeometryType, PrincipalAxes, Section, Shape};
 pub use shape_builders::{
     RHS_BOX_RADIUS, RHS_RADIUS_BELOW_WALL, RHS_RADIUS_NO_FLAT, build_chs, build_circle,
     build_circle_without_torsion, build_i_section, build_rectangle,
@@ -97,7 +103,8 @@ pub fn length_to_mm(unit: &str) -> Result<f64, String> {
 
 /// The section `shape` describes, its dimensions in mm, named `id`. Refuses, in the reference's
 /// words, a rolled I outside the catalogue's span, a tube radius the tube cannot take and a
-/// cold-formed C with no web.
+/// cold-formed C with no web; and an angle's root radius above the span of its torsion constant
+/// ([`ANGLE_R_OVER_T`]).
 pub fn build(id: &str, shape: &Shape) -> Result<Section, String> {
     Ok(match *shape {
         Shape::I { h, b, t_w, t_f, r } => {
@@ -123,6 +130,12 @@ pub fn build(id: &str, shape: &Shape) -> Result<Section, String> {
                 return Err(COLD_FORMED_C_NO_WEB.to_string());
             }
             build_cold_formed_c(id, h, b, t, g)
+        }
+        Shape::L { h, b, t, r } => {
+            if r != 0.0 && !(r / t <= ANGLE_R_OVER_T) {
+                return Err(ANGLE_R_OUT_OF_SPAN.to_string());
+            }
+            build_l_section(id, h, b, t, r)
         }
     })
 }

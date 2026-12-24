@@ -154,6 +154,8 @@ pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> 
         a_vy: Some(a_vy.to_f64()),
         a_w: Some(h * t_w), // AISC G2.1 web area: overall depth × web thickness
         y_o: None,
+        z_o: None,
+        axes: None,
         a_s_y,
         a_s_z,
     }
@@ -188,6 +190,8 @@ fn moduli_section(
         a_vy: None,
         a_w: None,
         y_o: None,
+        z_o: None,
+        axes: None,
         a_s_y,
         a_s_z,
     }
@@ -485,6 +489,8 @@ pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section 
         a_vy: Some((n(2) * &bd * &tfd).to_f64()),
         a_w: Some(h * t_w), // AISC web shear area d·t_w, same convention as build_i_section
         y_o: Some(y_o),
+        z_o: None,
+        axes: None,
         a_s_y,
         a_s_z,
     }

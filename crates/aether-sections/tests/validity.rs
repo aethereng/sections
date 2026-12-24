@@ -14,7 +14,15 @@ fn a_shape_with_no_section_in_it_is_refused_by_its_dimensions() {
         r,
         built_up: false,
     };
-    let refused: [(Shape, &str); 13] = [
+    let l = |h, b, t, r| Shape::L { h, b, t, r };
+    let refused: [(Shape, &str); 17] = [
+        (l(0.1, 0.1, 0.1, 0.0), "its thickness t plus its radius r"),
+        (
+            l(0.1, 0.07, 0.03, 0.04),
+            "its thickness t plus its radius r 0.07 is not below its leg b 0.07",
+        ),
+        (l(0.1, 0.07, 0.01, -0.01), "its r is -0.01"),
+        (l(0.1, 0.07, 0.0, 0.0), "its t is 0"),
         (Shape::Rect { b: 0.0, h: 0.4 }, "its b is 0"),
         (Shape::Circle { d: -1.0 }, "its d is -1"),
         (
@@ -85,6 +93,8 @@ fn a_shape_with_no_section_in_it_is_refused_by_its_dimensions() {
             t: 0.0012,
             g: 0.0013,
         },
+        l(0.1, 0.07, 0.0699, 0.0),
+        l(0.1, 0.07, 0.03, 0.0399),
     ] {
         check(&shape).unwrap_or_else(|why| panic!("{shape:?} is refused: {why}"));
         outline(&shape).unwrap_or_else(|why| panic!("{shape:?} is refused: {why}"));

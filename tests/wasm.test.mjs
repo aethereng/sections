@@ -149,12 +149,14 @@ function thrown(call) {
 
 /**
  * Every entry of vectors/beyond.json through the module: the check's words, the fibre moment about
- * the centroid and about the entry's pole, and Wagner's coefficients about the pole, each by bits.
- * Returns the mismatches as [id, property], the entries checked and the refusals among them.
+ * the centroid and about the entry's pole, and Wagner's coefficients about the pole, each by bits;
+ * and an angle's every property by its bits, or the words it is not built in. Returns the mismatches
+ * as [id, property], the entries, those the check refuses, and the angles built.
  */
 function compareBeyond(doc) {
   const bad = []
   let refusals = 0
+  let built = 0
   for (const e of doc.entries) {
     const shape = JSON.stringify(e.shape)
     const words = thrown(() => shape_check(shape, e.unit))
@@ -169,14 +171,24 @@ function compareBeyond(doc) {
     if (bits(fibre_moment(shape, e.unit, y, z)) !== e.I_n_pole) bad.push([e.id, 'I_n_pole'])
     const betas = Array.from(wagner(shape, e.unit, y, z), bits)
     if (betas.join() !== e.beta_pole.join()) bad.push([e.id, 'beta_pole'])
+    if ('refusal' in e && refusal(e) !== e.refusal) bad.push([e.id, 'refusal'])
+    if (!('properties' in e)) continue
+    // an angle, which the reference has none of: every property the module writes
+    built += 1
+    const { properties } = computed(e)
+    for (const name of new Set([...Object.keys(e.properties), ...Object.keys(properties)])) {
+      const both = name in e.properties && name in properties
+      if (!both || bits(properties[name]) !== e.properties[name]) bad.push([e.id, name])
+    }
   }
-  return { bad, entries: doc.entries.length, refusals }
+  return { bad, entries: doc.entries.length, refusals, built }
 }
 
 test('every property beyond the reference matches the native library bit for bit', (t) => {
-  const { bad, entries, refusals } = compareBeyond(vectors('vectors/beyond.json'))
-  t.diagnostic(`vectors/beyond.json: ${entries} entries, ${refusals} refused, ${bad.length} differ`)
-  assert.ok(entries >= 7 * 40 && refusals > 0, 'precondition: the set and a refusal in it')
+  const { bad, entries, refusals, built } = compareBeyond(vectors('vectors/beyond.json'))
+  t.diagnostic(`vectors/beyond.json: ${entries} entries, ${refusals} refused, ${built} angles built, ${bad.length} differ`)
+  assert.ok(entries >= 8 * 40 && refusals > 0, 'precondition: the set and a refusal in it')
+  assert.equal(built, 40, 'precondition: the angles')
   assert.deepEqual(bad.slice(0, 5), [], `${bad.length} properties differ from the native library`)
 })
 
@@ -188,6 +200,12 @@ test('the beyond comparison sees one ulp and a refusal', () => {
   const moved = structuredClone(doc)
   moved.entries[at].I_n_pole = (BigInt(`0x${doc.entries[at].I_n_pole}`) + 1n).toString(16).padStart(16, '0')
   assert.deepEqual(compareBeyond(moved).bad, [[doc.entries[at].id, 'I_n_pole']])
+  const angleAt = doc.entries.findIndex((e) => 'properties' in e)
+  assert.ok(angleAt >= 0, 'precondition: an angle')
+  const turned = structuredClone(doc)
+  const props = turned.entries[angleAt].properties
+  props.alpha = (BigInt(`0x${props.alpha}`) + 1n).toString(16).padStart(16, '0')
+  assert.deepEqual(compareBeyond(turned).bad, [[doc.entries[angleAt].id, 'alpha']])
   const words = structuredClone(doc)
   words.entries[refusedAt].check += ' '
   assert.deepEqual(compareBeyond(words).bad, [[doc.entries[refusedAt].id, 'check']])

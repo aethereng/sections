@@ -6,7 +6,8 @@
 //! closed form in its dimensions and π, π taken as the reference's 51-digit decimal
 //! ([`crate::shape_builders`]), so every integral is exact and a property is rounded to a double
 //! once, as the builders round theirs. A root fillet is the r × r square at the web-flange junction
-//! less its quarter disc; a rounded corner of a tube is a square corner less the same.
+//! (an angle's between its legs) less its quarter disc; a rounded corner of a tube is a square corner
+//! less the same.
 
 use crate::exact::Exact;
 use crate::shape::Shape;
@@ -82,6 +83,11 @@ impl Moment {
     /// `SCALE` times the value: a ratio of two of these is the ratio of the values.
     pub(crate) fn scaled(&self) -> Exact {
         &self.rational + &self.pi * pi_decimal()
+    }
+
+    /// The value itself.
+    pub(crate) fn value(&self) -> Exact {
+        self.scaled() / n(SCALE)
     }
 }
 
@@ -262,6 +268,28 @@ fn i_pieces(out: &mut Vec<(bool, Piece)>, [h, b, t_w, t_f, r]: [Exact; 5]) {
     }
 }
 
+/// An angle's two legs from the outside of its corner, and its root fillet: the r × r square in the
+/// corner between them less the quarter disc of radius r beyond it.
+fn l_pieces(out: &mut Vec<(bool, Piece)>, [h, b, t, r]: [Exact; 4]) {
+    rects(
+        out,
+        vec![[n(0), b, n(0), t.clone()], [n(0), t.clone(), t.clone(), h]],
+    );
+    if r.is_zero() {
+        return;
+    }
+    let reach = &t + &r;
+    rects(out, vec![[t.clone(), reach.clone(), t, reach.clone()]]);
+    out.push((
+        false,
+        Piece::Quarter {
+            c: [reach.clone(), reach],
+            r,
+            side: [-1, -1],
+        },
+    ));
+}
+
 /// Rectangles `[y0, y1] × [z0, z1]`, each added.
 fn rects(out: &mut Vec<(bool, Piece)>, list: Vec<[Exact; 4]>) {
     for [y0, y1, z0, z1] in list {
@@ -278,7 +306,8 @@ fn rects(out: &mut Vec<(bool, Piece)>, list: Vec<[Exact; 4]>) {
 impl Area {
     /// `shape`'s pieces. A rectangle, a round section, an I and a tube lie about their centre; a
     /// channel and a lipped channel stand with the web's back on y = 0 and are symmetric about
-    /// z = 0. The shape is not checked here: [`check`] it first.
+    /// z = 0; an angle stands with its corner's outside on the origin. The shape is not checked
+    /// here: [`check`] it first.
     pub(crate) fn of(shape: &Shape) -> Area {
         let e = Exact::of;
         let mut p = Vec::new();
@@ -324,6 +353,7 @@ impl Area {
                     ],
                 );
             }
+            Shape::L { h, b, t, r } => l_pieces(&mut p, [h, b, t, r].map(e)),
         }
         let origin = [n(0), n(0)];
         let sum = |m, k| signed_sum(&p, &origin, m, k).scaled();
@@ -335,6 +365,11 @@ impl Area {
         }
     }
 
+    /// The centroid, from the origin [`Area::of`] lays the pieces about.
+    pub(crate) fn centroid(&self) -> &[Exact; 2] {
+        &self.centroid
+    }
+
     /// `∫ y^m z^n dA` about the point `offset` from the centroid.
     pub(crate) fn about(&self, offset: &[Exact; 2], m: u32, k: u32) -> Moment {
         let at = [
@@ -342,6 +377,56 @@ impl Area {
             &self.centroid[1] + &offset[1],
         ];
         signed_sum(&self.pieces, &at, m, k)
+    }
+
+    /// `∫ y^m z^n dA` about the origin [`Area::of`] lays the pieces about, itself.
+    pub(crate) fn about_origin(&self, m: u32, k: u32) -> Exact {
+        signed_sum(&self.pieces, &[n(0), n(0)], m, k).value()
+    }
+
+    /// The integrals about the point `offset` from the centroid up to `degree`, held as [`Raised`]
+    /// states.
+    pub(crate) fn raised(&self, offset: &[Exact; 2], degree: u32) -> Raised {
+        let raw: Vec<Vec<Exact>> = (0..=degree)
+            .map(|m| (0..=degree - m).map(|k| self.about_origin(m, k)).collect())
+            .collect();
+        let area = raw[0][0].clone();
+        let at = [
+            neg(&(&raw[1][0] + &area * &offset[0])),
+            neg(&(&raw[0][1] + &area * &offset[1])),
+        ];
+        Raised { area, at, raw }
+    }
+}
+
+/// A shape's integrals about a point, each times a power of its area `A`: `A^(m+n) ∫ y^m z^n dA`.
+/// The centroid is the first moments over the area, and a fillet puts π in both, so an integral about
+/// it holds a denominator that grows with each power. Times `A^(m+n)` it is a sum of products of the
+/// integrals about the origin, and a property takes one division at its end. An angle, which has a
+/// fillet and a centroid off the origin, is read so.
+pub(crate) struct Raised {
+    pub(crate) area: Exact,
+    /// The point, from the origin, times `-A`.
+    at: [Exact; 2],
+    /// `∫ y^m z^n dA` about the origin, by `m` and `n`.
+    raw: Vec<Vec<Exact>>,
+}
+
+impl Raised {
+    /// `A^(m+n) ∫ y^m z^n dA` about the point.
+    pub(crate) fn times_area(&self, m: u32, k: u32) -> Exact {
+        let mut sum = n(0);
+        for i in 0..=m {
+            for j in 0..=k {
+                let term = n(choose(m, i) * choose(k, j))
+                    * pow(&self.at[0], m - i)
+                    * pow(&self.at[1], k - j)
+                    * pow(&self.area, i + j)
+                    * &self.raw[i as usize][j as usize];
+                sum = sum + term;
+            }
+        }
+        sum
     }
 }
 
@@ -360,6 +445,14 @@ pub fn fibre_moment(shape: &Shape, pole: [f64; 2]) -> Result<f64, String> {
     check(shape)?;
     let area = Area::of(shape);
     let pole = pole.map(Exact::of);
+    if matches!(shape, Shape::L { .. }) {
+        let i = area.raised(&pole, 4);
+        let r4 = i.times_area(4, 0) + n(2) * i.times_area(2, 2) + i.times_area(0, 4);
+        let polar = i.times_area(2, 0) + i.times_area(0, 2);
+        // r4 is held times A⁴ and polar times A²
+        let value = (&i.area * r4 - &polar * &polar) / pow(&i.area, 5);
+        return Ok(value.to_f64());
+    }
     let i = |m, k| area.about(&pole, m, k);
     let polar = i(2, 0).plus(1, &i(0, 2)).scaled();
     let r4 = i(4, 0).plus(2, &i(2, 2)).plus(1, &i(0, 4)).scaled();

@@ -15,7 +15,9 @@
 //!
 //! The reference is etere's `etere/core/properties_parts/timoshenko_shear.py`, whose docstring
 //! states each kind's centreline and form. Each area is evaluated exactly from the dims' binary
-//! values ([`Exact`]) and rounded to a double once. Each function returns `(A_s_y, A_s_z)`.
+//! values ([`Exact`]) and rounded to a double once. Each function returns `(A_s_y, A_s_z)`. The
+//! reference has no angle: its form is this module's, and it gives the areas along the principal
+//! axes as well.
 //!
 //! The rectangle, the circle and the CHS take a fraction of the exact area `A` their builder has
 //! formed (the circle's and the CHS's with the reference's 51-digit pi), rounded once. The CHS's
@@ -101,6 +103,63 @@ pub fn rhs(b: f64, h: f64, t: f64) -> (f64, f64) {
     let a_s_y = web_and_flanges(&bc, &bw, &hw, &(&hc / n(2)));
     let a_s_z = web_and_flanges(&hc, &hw, &bw, &(&bc / n(2)));
     (a_s_y.to_f64(), a_s_z.to_f64())
+}
+
+/// A plain angle's shear areas: along its legs, `y` and `z`, and along its principal axes, `u` and
+/// `v`, turned from them by the angle of cosine `cos` and sine `sin`.
+pub(crate) struct AngleShearAreas {
+    pub a_s_y: f64,
+    pub a_s_z: f64,
+    pub a_s_u: f64,
+    pub a_s_v: f64,
+}
+
+/// A plain angle on its centreline, two walls `b − t/2` and `h − t/2` long from the crossing of
+/// their middle lines. With the first moments `S = ∫ (y, z) ds` from a leg's free end, per unit
+/// wall, `J = ∫ (y, z) ⊗ (y, z) ds` and `M = ∫ S ⊗ S ds`, a shear force `Q` drives the flow
+/// `q = S · J⁻¹ Q`, its bending unsymmetric, and `∫q²/t ds = Q · F Q / t` with `F = J⁻¹ M J⁻¹`. So
+/// `A_s = t / F_nn` for a force along the unit vector `n`. On the principal axes of an angle of
+/// unequal legs `F` keeps an off-diagonal term, which a beam's two shear areas do not hold; of equal
+/// legs it has none there. `J` is held times the legs' total length `λ` and `M` times `λ²`, which the
+/// centroid divides by, so every value is a sum of products of the dims and an area takes one
+/// division.
+pub(crate) fn angle(h: f64, b: f64, t: f64, cos: &Exact, sin: &Exact) -> AngleShearAreas {
+    let (td, n) = (Exact::of(t), Exact::int);
+    let half = &td / n(2);
+    let (lb, lh) = (Exact::of(b) - &half, Exact::of(h) - &half);
+    let total = &lb + &lh;
+    // times λ: the centroid from the crossing, a leg's length, its free end from the centroid
+    let (yc, zc) = (&lb * &lb / n(2), &lh * &lh / n(2));
+    let (tb, th) = (&total * &lb, &total * &lh);
+    let (ey, ez) = (&tb - &yc, &th - &zc);
+    // l³/3 of each leg
+    let (b3, h3) = (&lb * &lb * &lb / n(3), &lh * &lh * &lh / n(3));
+    let (jy, jz, jyz) = (
+        &total * &b3 - &yc * &yc,
+        &total * &h3 - &zc * &zc,
+        n(0) - &yc * &zc,
+    );
+    // ∫ (e s − s²/2)² ds and ∫ (e s − s²/2) s ds along a leg of length l, times λ² and λ
+    let squared = |e: &Exact, l: &Exact, l3: &Exact| {
+        l3 * (e * e - n(3) * e * l / n(4) + n(3) * l * l / n(20))
+    };
+    let first = |e: &Exact, l: &Exact, l3: &Exact| l3 * (e - n(3) * l / n(8));
+    let my = squared(&ey, &tb, &b3) + &yc * &yc * &h3;
+    let mz = squared(&ez, &th, &h3) + &zc * &zc * &b3;
+    let myz = n(0) - &zc * first(&ey, &tb, &b3) - &yc * first(&ez, &th, &h3);
+    let det = &jy * &jz - &jyz * &jyz;
+    // the area for a force along (p, q): g = J⁻¹ n · det, and t · det² / (g · M g), λ⁴ over λ⁴
+    let along = |p: &Exact, q: &Exact| {
+        let (gy, gz) = (&jz * p - &jyz * q, &jy * q - &jyz * p);
+        let energy = &my * &gy * &gy + n(2) * &myz * &gy * &gz + &mz * &gz * &gz;
+        (&td * &det * &det / energy).to_f64()
+    };
+    AngleShearAreas {
+        a_s_y: along(&n(1), &n(0)),
+        a_s_z: along(&n(0), &n(1)),
+        a_s_u: along(cos, sin),
+        a_s_v: along(&(n(0) - sin), cos),
+    }
 }
 
 /// A lipped channel's `A_s_z = t·J²/K`, `J` and `K` per unit wall. The flow runs from each lip's

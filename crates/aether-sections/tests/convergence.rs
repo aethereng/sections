@@ -1,5 +1,5 @@
 //! The exact integrals against the outline's polygon as its chords are refined: on every kind with
-//! an arc (a filleted I, a round bar, a round tube, a tube with rounded corners), the polygon's area,
+//! an arc (a filleted I or angle, a round bar, a round tube, a tube with rounded corners), its area,
 //! second moments and fibre moment at fine chords reach the exact values, and at the drawn chords
 //! they stand off by the slivers between chord and arc. On a kind with no arc the polygon is the
 //! shape, and the two agree to rounding: the fibre moment and Wagner's coefficients.
@@ -84,6 +84,16 @@ fn arcs() -> Vec<(&'static str, Shape, [f64; 2])> {
                 built_up: false,
             },
             [0.0, 0.0],
+        ),
+        (
+            "angle about its shear centre",
+            Shape::L {
+                h: 100.0,
+                b: 75.0,
+                t: 10.0,
+                r: 10.0,
+            },
+            [-14.68, -27.02],
         ),
     ]
 }
