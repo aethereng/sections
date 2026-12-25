@@ -1,7 +1,7 @@
 {
  "format": "aether-sections.golden/1",
  "reference": "etere",
- "etere_commit": "9d49ff9718a7ad45eee255415c2600b04b2d58d8",
+ "etere_commit": "185e4d92c713ae4ac22e802eff4b15e616f83f33",
  "python": "3.13.1",
  "entries": [
   {"id":"i-00","unit":"mm","shape":{"kind":"i","h":183.0,"b":170.0,"t_w":22.0,"t_f":13.0,"r":29.0},"refusal":"a rolled I's t_w/t_f is outside 0.516 to 0.905, the span of the rolled I sections in the section catalogue, over which its torsion constant is taken"},

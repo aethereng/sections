@@ -1,7 +1,8 @@
 # The UB family's nominal dimensions, the authored input to `registry/catalogue/ub.json`.
 #
-# Each row is one section as the document named in `source` prints it: its designation, then
-# h, b, t_w, t_f and the root radius r, in mm, at the document's own precision. Every property in
+# Each row is one section as the document named in `source` prints it, but for the web of
+# UB 406x260x132 (below): its designation, then h, b, t_w, t_f and the root radius r, in mm, at the
+# document's own precision. Every property in
 # ub.json is computed by etere from these five numbers; no published property is carried here.
 # The designation is written as the registry writes it, "UB 533x210x82" for the document's
 # "533 x 210 x 82". For the 406 x 260 series the document's dimensions page prints "406 x 260" and
@@ -14,6 +15,13 @@
 # UB 914x305x381 (310.3 against 310.0). Each of those rows prints a clear depth d = h - 2 t_f - 2 r
 # and ratios B/2T and d/t that follow its own dimensions, so the rows carry the document's figures.
 # EN 10365 is not the source for r: its clause 5 leaves the radii of fillets to the manufacturer.
+#
+# UB 406x260x132 carries a web of 13.3 mm, where the document prints 16.3. The document contradicts
+# itself there: it prints 132.52 kg/m, which a web of 13.3 mm gives (132.5) and one of 16.3 mm does not
+# (141.5), and 16.3 mm would be thicker than the web of the heavier UB 406x260x149, 14.9. The same beam is
+# W16X89 in the AISC Shapes Database v16.0, the source of w.dims.yaml, with a web of 0.525 in, 13.3 mm; the
+# webs of the other three of the series agree there to 0.1 mm (W16X67, W16X77 and W16X100). The document's
+# area, d/t and other properties of this section follow from 16.3 mm, so the ones computed here differ from them.
 #
 # Edit a row, then run `python scripts/gen_section_catalogue.py --write`.
 family: UB
@@ -58,7 +66,7 @@ sections:
   - ["UB 406x178x85", 417.2, 181.9, 10.9, 18.2, 12.7]
   - ["UB 406x260x100", 415.0, 260.0, 10.0, 16.9, 12.7]
   - ["UB 406x260x114", 420.0, 261.0, 11.6, 19.3, 12.7]
-  - ["UB 406x260x132", 425.0, 263.0, 16.3, 22.2, 12.7]
+  - ["UB 406x260x132", 425.0, 263.0, 13.3, 22.2, 12.7]
   - ["UB 406x260x149", 431.0, 265.0, 14.9, 25.0, 12.7]
   - ["UB 457x152x52", 449.8, 152.4, 7.6, 10.9, 12.7]
   - ["UB 457x152x60", 454.6, 152.9, 8.1, 13.3, 12.7]
