@@ -1,6 +1,6 @@
 {
   "name": "@aethereng/sections",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Section properties of eight kinds of structural steel section, and the rolled-section catalogue they are held to, as a WebAssembly module",
   "license": "Apache-2.0",
@@ -26,16 +26,21 @@
     "pkg/aether_sections_bg.wasm",
     "pkg/aether_sections_bg.wasm.d.ts",
     "catalogue",
-    "vectors"
+    "vectors",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build:wasm": "node scripts/build-wasm.mjs",
+    "notices": "node scripts/notices.mjs",
     "test:rust": "cargo test --workspace",
     "test:wasm": "node --test tests/wasm.test.mjs",
     "test": "npm run test:rust && npm run test:wasm",
     "check:fmt": "cargo fmt --all --check",
     "check:clippy": "cargo clippy --workspace --all-targets -- -D warnings",
     "check:size": "node scripts/check-size.mjs",
+    "check:notices": "node scripts/notices.mjs --check",
     "check:pkg": "node scripts/check-pkg.mjs",
     "check": "node scripts/check.mjs"
   },
