@@ -1,7 +1,8 @@
-//! Shapes whose dimensions make no section, refused by [`check`] and by [`outline`] in the same words,
-//! which name the dimension; and shapes just inside a limit, which both take.
+//! Shapes whose dimensions make no section, refused by [`check`] and by [`outline`] in the same
+//! words, which name the dimension, and by [`build`]; and shapes just inside a limit, which all
+//! three take.
 
-use aether_sections::{Shape, check, outline};
+use aether_sections::{Shape, build, check, outline};
 
 /// Shapes at or past a limit are refused by the named dimension; shapes just inside some limits draw.
 #[test]
@@ -74,6 +75,7 @@ fn a_shape_with_no_section_in_it_is_refused_by_its_dimensions() {
         };
         assert!(why.contains(words), "{shape:?}: {why}");
         assert_eq!(check(shape), Err(why), "{shape:?}");
+        assert!(build("s", shape).is_err(), "{shape:?} was built");
     }
     // just inside a limit
     for shape in [

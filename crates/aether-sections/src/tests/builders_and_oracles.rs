@@ -2,7 +2,7 @@ use super::*;
 
 const IN: f64 = 25.4;
 
-/// The welded I-400 anchor: etere tests/test_properties.py::test_synthetic_properties_exact.
+/// A welded I of round dimensions, worked by hand.
 #[test]
 fn synthetic_i400_exact() {
     let s = build_i_section("I-400", 400.0, 180.0, 10.0, 14.0, 0.0);
@@ -16,8 +16,7 @@ fn synthetic_i400_exact() {
 }
 
 /// The rolled-fillet anchors: IPE 300 (r=15) matches the published catalogue to <0.3%, and its
-/// fillet-included W_pl_z of 125219 mm³ is above the r=0 plates' 123886 mm³ (etere
-/// test_properties.py::test_rolled_fillets_close_the_gap_IPE300).
+/// fillet-included W_pl_z of 125219 mm³ is above the r=0 plates' 123886 mm³.
 #[test]
 fn ipe300_rolled_fillets() {
     let s = build_i_section("IPE 300", 300.0, 150.0, 7.1, 10.7, 15.0);
@@ -42,8 +41,7 @@ fn ipe300_rolled_fillets() {
     );
 }
 
-/// HEB 200 (r=20) vs British Steel's printed HE 200 B, CEHSD:ENG:072026 (etere
-/// test_properties.py::test_rolled_fillets_close_the_gap_HEB200).
+/// HEB 200 (r=20) vs British Steel's printed HE 200 B, CEHSD:ENG:072026.
 #[test]
 fn heb200_rolled_fillets() {
     let s = build_i_section("HEB 200", 200.0, 200.0, 9.0, 15.0, 20.0);
@@ -56,8 +54,7 @@ fn heb200_rolled_fillets() {
     );
 }
 
-/// Inch-unit canonicalisation: the W18x50 dims in inches equal the same build in mm
-/// (etere test_properties.py::test_section_input_unit_inches_matches_mm's discipline).
+/// The W18x50 dims in inches build the same section as in mm.
 #[test]
 fn inches_match_mm() {
     let shape = Shape::I {
@@ -78,8 +75,8 @@ fn inches_match_mm() {
     );
     assert_eq!(a.a, b.a);
     assert_eq!(a.w_pl_y, b.w_pl_y);
-    // and the magnitudes of the computed A_g and Z_x, as regression bands (the published Z_x is
-    // cited in etere's benchmarks/aisc_cross_section/case.yaml)
+    // and the magnitudes of the computed A_g and Z_x, as regression bands about the AISC Manual's
+    // 14.7 in² and 101 in³
     assert!(
         (a.a / (IN * IN) - 14.7).abs() < 0.2,
         "A_g={} in²",
@@ -92,8 +89,8 @@ fn inches_match_mm() {
     );
 }
 
-/// The CHS oracle: etere's own first-principles HSS6.625x0.500 registry entry
-/// (D=6.625 in; DESIGN wall t=0.465 in = 0.93×nominal is the documented transcription trap).
+/// A round tube worked by hand, HSS6.625x0.500 (D=6.625 in; DESIGN wall t=0.465 in = 0.93×nominal
+/// is the documented transcription trap).
 #[test]
 fn chs_hss6625_oracle() {
     let s = build_chs("HSS6.625X0.500", 6.625 * IN, 0.465 * IN);
@@ -122,8 +119,7 @@ fn chs_hss6625_oracle() {
 }
 
 /// Square RHS symmetry and the reference's values for a 200 x 200 x 10 tube with 20 mm outside
-/// corners, each the double `build_RHS_section` writes (`vectors/` holds the other tubes bit for
-/// bit).
+/// corners, each to the bit (`vectors/` holds the other tubes bit for bit).
 #[test]
 fn rhs_square_symmetry() {
     let s = build_rhs("SHS200x10", 200.0, 200.0, 10.0, 2.0 * 10.0, false);
@@ -215,10 +211,9 @@ fn a_tube_with_no_radius_has_the_boxs_section_and_no_mark() {
     assert_eq!(bits(&sharp), bits(&boxed));
 }
 
-/// The refusals of a rectangular tube's radius, in the reference's words (`RHS_*` in
-/// properties_parts/hollow.py): a radius below the wall, a radius that leaves no flat, and a box
-/// with one. The positive arms are built, including a tube with r of 0 (sharp corners) and the
-/// boundaries r = t and 2 r just under the short side.
+/// The refusals of a rectangular tube's radius, in the reference's words: a radius below the wall,
+/// a radius that leaves no flat, and a box with one. The positive arms are built, including a tube
+/// with r of 0 (sharp corners) and the boundaries r = t and 2 r just under the short side.
 #[test]
 fn a_tubes_radius_is_refused_in_the_references_words() {
     let rhs = |is_box: bool, r: f64| {
@@ -269,9 +264,8 @@ fn a_cold_formed_c_with_h_at_or_below_t_is_refused_by_name() {
     assert!(c(200.0).is_ok());
 }
 
-/// The closed forms at zero radii are the sharp box's, as the reference's
-/// `_tube_closed_forms` is (etere's tests/test_tube_corner.py): the tube formulas, evaluated exactly,
-/// give the box builder's doubles to within rounding.
+/// The closed forms at zero radii are the sharp box's: the tube formulas, evaluated exactly, give
+/// the box builder's doubles to within rounding.
 #[test]
 fn the_tube_closed_forms_at_zero_radii_are_the_sharp_box() {
     let (b, h, t, zero) = (
@@ -310,11 +304,9 @@ fn circle_shape_factor() {
 }
 
 /// Position invariance: a channel of the same h/b/t_w/t_f as an I has IDENTICAL A/I_y/W_el_y/
-/// W_pl_y/A_vz/A_vy/I_T (etere tests/test_properties.py::
-/// test_channel_position_invariant_properties_match_the_doubly_symmetric_i_exactly); I_z is
-/// position-dependent and must differ. I_w and y_o are not comparable (the channel's shear centre
-/// is off its centroid, and `channel_warping_properties` is another formula than
-/// `doubly_symmetric_I`'s I_w = I_z·(h−t_f)²/4), so they are only asserted computed;
+/// W_pl_y/A_vz/A_vy/I_T; I_z is position-dependent and must differ. I_w and y_o are not comparable
+/// (the channel's shear centre is off its centroid, and `channel_warping_properties` is another
+/// formula than `doubly_symmetric_I`'s I_w = I_z·(h−t_f)²/4), so they are only asserted computed;
 /// `channel_warping_properties_hand_calc_oracle` below is their anchor.
 #[test]
 fn channel_position_invariant_matches_i_section() {
@@ -335,11 +327,9 @@ fn channel_position_invariant_matches_i_section() {
     assert!(u.y_o.is_some(), "channel y_o is computed");
 }
 
-/// etere tests/test_channel_axial_buckling.py::test_new_section_properties_hand_calc_oracle /
-/// test_channel_warping_properties_e0_and_y_o_hand_calc_oracle /
-/// test_build_channel_section_i_w_y_o_match_the_standalone_helper: reference fixture
-/// "UZ-104T7012B" (h=104mm, b=70mm, t_w=t_f=1.2mm): I_w=2.8153e8 mm^6, y_o=47.765mm
-/// (e0=27.830mm). The Section-builder path and the standalone helper must agree exactly.
+/// A channel's shear centre and warping constant worked by hand, on "UZ-104T7012B" (h=104mm,
+/// b=70mm, t_w=t_f=1.2mm): I_w=2.8153e8 mm^6, y_o=47.765mm (e0=27.830mm). The Section-builder path
+/// and the standalone helper must agree exactly.
 #[test]
 fn channel_warping_properties_hand_calc_oracle() {
     let (e0, y_o, i_w) = channel_warping_properties(104.0, 70.0, 1.2, 1.2);
@@ -353,11 +343,9 @@ fn channel_warping_properties_hand_calc_oracle() {
 }
 
 /// AISC C15x33.9 nominal plate dims (in): h=15.0, b=3.40, t_w=0.400, t_f=0.650. The position-
-/// invariant properties match the catalogue (Ix=315in⁴, Sx=42.0in³, Zx=50.8in³ to <1%; A~10.0in²
-/// to 2%) (etere tests/test_properties.py::
-/// test_channel_matches_aisc_c15x33_9_position_invariant_to_1pct); I_z and W_pl_z run over 2% off
-/// the REAL tapered channel (asserted below): a disclosed limit of the uniform-thickness model, not
-/// a formula error.
+/// invariant properties match the catalogue (Ix=315in⁴, Sx=42.0in³, Zx=50.8in³ to <1%; A~10.0in² to
+/// 2%); I_z and W_pl_z run over 2% off the REAL tapered channel (asserted below): a disclosed limit
+/// of the uniform-thickness model, not a formula error.
 #[test]
 fn channel_c15x33_9_benchmark() {
     let s = build_u_section("C15x33.9", 15.0 * IN, 3.40 * IN, 0.400 * IN, 0.650 * IN);
@@ -403,8 +391,7 @@ fn channel_c15x33_9_benchmark() {
 }
 
 /// The equal-area PNA split leaves A/2 on each side, whether the PNA lies in the web or in the
-/// flanges only; no catalogue value is involved (etere tests/test_properties.py::
-/// test_channel_w_pl_z_pna_split_is_area_self_consistent).
+/// flanges only; no catalogue value is involved.
 #[test]
 fn channel_pna_split_is_area_self_consistent() {
     for (h, b, t_w, t_f) in [

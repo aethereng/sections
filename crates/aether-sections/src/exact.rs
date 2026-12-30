@@ -1,9 +1,8 @@
 //! Exact rational arithmetic on `f64` inputs, rounded once to the nearest double.
 //!
-//! The reference implementation (etere's `etere/core/properties.py`) builds section properties in
-//! 60-digit decimal from each plate dimension's exact binary value (`decimal.Decimal(x)`, not its
-//! shortest repr) and rounds each property to a double once; float64 rounds at every operation and
-//! can land an ulp or more away.
+//! The reference implementation builds section properties in 60-digit decimal from each plate
+//! dimension's exact binary value (`decimal.Decimal(x)`, not its shortest repr) and rounds each
+//! property to a double once; float64 rounds at every operation and can land an ulp or more away.
 //!
 //! Here every finite double is the rational `m * 2^e` and `+ - * /` are exact, so the one rounding
 //! is `Exact::to_f64`'s: to nearest, ties to even, as `float(Decimal)` rounds.
@@ -29,8 +28,7 @@ mod saint_venant;
 use nat::Nat;
 pub(crate) use saint_venant::tanh_tail;
 
-/// The 51 digits of the reference's pi (etere's properties_parts/exact_decimal.py, `_PI_D`), its
-/// point after the first.
+/// The 51 digits of π that the reference takes, the point after the first.
 pub(crate) const PI_DIGITS: &str = "314159265358979323846264338327950288419716939937510";
 
 /// A rational number held exactly, or NaN: `±(num / den) * 2^exp`, `num` odd or zero, `den` odd.

@@ -13,11 +13,9 @@
 //! and the thin tube's equal Cowper's Fig. 3 at Poisson's ratio 0. A root or corner radius does not
 //! enter.
 //!
-//! The reference is etere's `etere/core/properties_parts/timoshenko_shear.py`, whose docstring
-//! states each kind's centreline and form. Each area is evaluated exactly from the dims' binary
-//! values ([`Exact`]) and rounded to a double once. Each function returns `(A_s_y, A_s_z)`. The
-//! reference has no angle: its form is this module's, and it gives the areas along the principal
-//! axes as well.
+//! Each area is evaluated exactly from the dims' binary values ([`Exact`]) and rounded to a double
+//! once. Each function returns `(A_s_y, A_s_z)`. An angle has its areas along the principal axes as
+//! well.
 //!
 //! The rectangle, the circle and the CHS take a fraction of the exact area `A` their builder has
 //! formed (the circle's and the CHS's with the reference's 51-digit pi), rounded once. The CHS's

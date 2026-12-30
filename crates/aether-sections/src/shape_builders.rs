@@ -1,14 +1,11 @@
-//! The I, rectangle, circle, CHS, RHS and U builders, and their closed forms. The reference is
-//! etere's `etere/core/properties_parts` (i_section, solid, hollow, channel): each property is
-//! evaluated exactly from the dims' binary values and rounded to a double once, as it evaluates in
-//! 60-digit decimal.
+//! The I, rectangle, circle, CHS, RHS and U builders, and their closed forms: each property is
+//! evaluated exactly from the dims' binary values and rounded to a double once.
 
 use crate::exact::{Exact, PI_DIGITS, tanh_tail};
 use crate::shape::{GeometryType, Section, Shape};
 use crate::timoshenko;
 
-/// The 51 digits of properties_parts/exact_decimal.py's zeta(5), `_ZETA5_D`, its point after the
-/// first.
+/// The 51 digits of ζ(5) that the reference takes, the point after the first.
 const ZETA5_DIGITS: &str = "103692775514336992633136548645703416805708091950191";
 
 /// The rational a string of decimal digits is with its point after the first digit.
@@ -23,8 +20,7 @@ fn decimal(digits: &str) -> Exact {
     num / den
 }
 
-/// The pi of properties_parts/exact_decimal.py, `_PI_D`, as the rational its 51 digits over 10^50
-/// are, built once.
+/// π as the rational that its 51 digits over 10^50 are, built once.
 pub(crate) fn pi_decimal() -> &'static Exact {
     static PI_D: std::sync::OnceLock<Exact> = std::sync::OnceLock::new();
     PI_D.get_or_init(|| decimal(PI_DIGITS))
@@ -45,11 +41,11 @@ fn saint_venant_constants() -> &'static (Exact, Exact) {
     })
 }
 
-/// properties_parts/solid.py's `torsion_constant_rectangle`: Saint-Venant's torsion constant of a
-/// solid rectangle with short side `s` and long side `l`, the Wood Handbook's `K = h b³ / φ`
-/// (FPL-GTR-282, eq. 9-11), `I_T = (s³ l / 3) [1 − (192 / π⁵) (s / l) (λ(5) − C)]`: the sum of
-/// `tanh(n π l / 2s) / n⁵` over odd n taken as `λ(5)` less the exponential sum `C` of
-/// [`tanh_tail`], as `1 − tanh x = 2 e^(-2x) / (1 + e^(-2x))`. b and h are read either way round.
+/// Saint-Venant's torsion constant of a solid rectangle with short side `s` and long side `l`, the
+/// Wood Handbook's `K = h b³ / φ` (FPL-GTR-282, eq. 9-11), `I_T = (s³ l / 3) [1 − (192 / π⁵) (s /
+/// l) (λ(5) − C)]`: the sum of `tanh(n π l / 2s) / n⁵` over odd n taken as `λ(5)` less the
+/// exponential sum `C` of [`tanh_tail`], as `1 − tanh x = 2 e^(-2x) / (1 + e^(-2x))`. b and h are
+/// read either way round.
 fn rectangle_torsion_exact(b: f64, h: f64) -> Exact {
     let (s, l) = if b <= h { (b, h) } else { (h, b) };
     let (sd, ld, n) = (Exact::of(s), Exact::of(l), Exact::int);
@@ -58,10 +54,10 @@ fn rectangle_torsion_exact(b: f64, h: f64) -> Exact {
     &sd * &sd * &sd * &ld * bracket / n(3)
 }
 
-/// properties_parts/i_section.py's `_fillet_decimal` and `_fillet_own_decimal`, exactly: one rolled
-/// root fillet (the r × r corner square less its quarter-disk), its centroid `(y_c, z_c)` (mm), its
-/// area `(1 − π/4)·r²` and its second moment about its own centroidal axis, ≈ 0.00755·r⁴, the same
-/// parallel to the flange as to the web (the shape is symmetric about its diagonal).
+/// One rolled root fillet (the r × r corner square less its quarter-disk), its centroid `(y_c,
+/// z_c)` (mm), its area `(1 − π/4)·r²` and its second moment about its own centroidal axis, ≈
+/// 0.00755·r⁴, the same parallel to the flange as to the web (the shape is symmetric about its
+/// diagonal).
 fn fillet_exact(h: &Exact, t_w: &Exact, t_f: &Exact, r: &Exact) -> (Exact, Exact, Exact, Exact) {
     let n = Exact::int;
     let pi = pi_decimal();
@@ -76,14 +72,13 @@ fn fillet_exact(h: &Exact, t_w: &Exact, t_f: &Exact, r: &Exact) -> (Exact, Exact
     (y_c, z_c, area, own)
 }
 
-/// properties_parts/i_section.py's `_rolled_i_torsion_decimal`: SCI P057's St-Venant torsion
-/// constant of a ROLLED I, as the SCI Blue Book explanatory notes state it
-/// (steelforlifebluebook.co.uk, Eurocode 3 UK NA notes, section 3.2.6):
-/// `I_T = (2/3)·b·t_f³ + (1/3)·(h − 2·t_f)·t_w³ + 2·a1·D1⁴ − 0.420·t_f⁴`, with
-/// `a1 = −0.042 + 0.2204·t_w/t_f + 0.1355·r/t_f − 0.0865·r·t_w/t_f² − 0.0725·t_w²/t_f²` and
-/// `D1 = ((t_f + r)² + (r + 0.25·t_w)·t_w) / (2·r + t_f)`. Evaluated exactly and rounded once, as the
-/// reference's decimal is ([`Exact`]). Rolled sections only: at r = 0 the junction term does not
-/// vanish, so `build_i_section` calls this on its `r != 0.0` branch alone.
+/// SCI P057's St-Venant torsion constant of a ROLLED I, as the SCI Blue Book explanatory notes
+/// state it (steelforlifebluebook.co.uk, Eurocode 3 UK NA notes, section 3.2.6): `I_T =
+/// (2/3)·b·t_f³ + (1/3)·(h − 2·t_f)·t_w³ + 2·a1·D1⁴ − 0.420·t_f⁴`, with `a1 = −0.042 +
+/// 0.2204·t_w/t_f + 0.1355·r/t_f − 0.0865·r·t_w/t_f² − 0.0725·t_w²/t_f²` and `D1 = ((t_f + r)² + (r
+/// + 0.25·t_w)·t_w) / (2·r + t_f)`. Evaluated exactly and rounded once, as the reference's decimal
+/// is ([`Exact`]). Rolled sections only: at r = 0 the junction term does not vanish, so
+/// `build_i_section` calls this on its `r != 0.0` branch alone.
 fn rolled_i_torsion(h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> f64 {
     let (h, b, t_w, t_f, r) = (
         Exact::of(h),
@@ -105,8 +100,8 @@ fn rolled_i_torsion(h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> f64 {
     (thin + n(2) * &a1 * &d1_2 * &d1_2 - coef(420, 1000) * &tf2 * &tf2).to_f64()
 }
 
-/// `build_I_section`: dims in mm; r = 0 is the welded I. The reference's property bag, with the
-/// AISC `A_w = h·t_w` (the overall-depth web area, distinct from EN 1993-1-1's clear-web
+/// A doubly symmetric I, dims in mm; r = 0 is the welded I. Its properties are the reference's,
+/// with the AISC `A_w = h·t_w` (the overall-depth web area, distinct from EN 1993-1-1's clear-web
 /// `A_vz = h_w·t_w`), and the Timoshenko shear areas. Each property is exact and rounded once, the
 /// reference's pi (`pi_decimal`) included; `A_w` is one float product, as the reference's is.
 pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> Section {
@@ -131,8 +126,7 @@ pub fn build_i_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64, r: f64) -> 
     } else {
         ((n(2) * &bd * &tfd * &tfd * &tfd + &h_w * &twd * &twd * &twd) / n(3)).to_f64()
     };
-    // I_w reads the rolled i_z, fillets and their own second moments included, as
-    // properties_parts/i_section.py does: it is assigned after the fillet block in both engines.
+    // I_w reads the rolled i_z, the fillets and their own second moments included
     let i_w = &i_z * (&hd - &tfd) * (&hd - &tfd) / n(4);
     let w_el_y = &i_y / (&hd / n(2)); // fillets included, as the reference's
     let w_el_z = &i_z / (&bd / n(2));
@@ -233,9 +227,9 @@ pub fn rectangle_torsion(b: f64, h: f64) -> f64 {
     rectangle_torsion_exact(b, h).to_f64()
 }
 
-/// `build_circle_section`: a solid round bar of diameter d, with the reference's 51-digit pi, and
-/// its torsion constant, the polar moment `π d⁴ / 32` (`torsion_constant_circle`, which the
-/// reference keeps beside its bag). Exact and rounded once per property, `W_pl = d³/6` included.
+/// A solid round bar of diameter d, with the 51-digit π, and its torsion constant, the polar moment
+/// `π d⁴ / 32` (`torsion_constant_circle`, which the reference keeps beside its bag). Exact and
+/// rounded once per property, `W_pl = d³/6` included.
 pub fn build_circle(id: &str, d: f64) -> Section {
     Section {
         i_t: Some(circle_torsion(d)),
@@ -265,9 +259,9 @@ pub fn build_circle_without_torsion(id: &str, d: f64) -> Section {
     moduli_section(id, GeometryType::Solid, Shape::Circle { d }, m, None, a_s)
 }
 
-/// `build_CHS_section`: a round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall;
-/// `I_T = 2·I` (the polar moment is the exact torsion constant of a solid of revolution). The
-/// shear area of EN 1993-1-1 §6.2.6(3)(g) is not part of the reference's bag.
+/// A round tube, outer D, wall t, Di = D − 2t. Exact for a uniform wall; `I_T = 2·I` (the polar
+/// moment is the exact torsion constant of a solid of revolution). The shear area of EN 1993-1-1
+/// §6.2.6(3)(g) is not part of the reference's bag.
 pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
     let (dd, td, n) = (Exact::of(d), Exact::of(t), Exact::int);
     let pi = pi_decimal();
@@ -284,8 +278,7 @@ pub fn build_chs(id: &str, d: f64, t: f64) -> Section {
     moduli_section(id, GeometryType::ClosedHollow, shape, m, Some(i_t), a_s)
 }
 
-/// The words a rectangular hollow section is refused in, the reference's `RHS_BOX_RADIUS`,
-/// `RHS_RADIUS_BELOW_WALL` and `RHS_RADIUS_NO_FLAT` (properties_parts/hollow.py), word for word.
+/// The words a rectangular hollow section is refused in, the reference's word for word.
 pub const RHS_BOX_RADIUS: &str = "a box section is built up of plates and takes no corner radius r";
 
 pub const RHS_RADIUS_BELOW_WALL: &str = "the outside corner radius r is below the wall t, which leaves the inside corner a negative radius r - t";
@@ -293,10 +286,10 @@ pub const RHS_RADIUS_BELOW_WALL: &str = "the outside corner radius r is below th
 pub const RHS_RADIUS_NO_FLAT: &str =
     "the outside corner radius r leaves no flat on a wall: 2*r must be below both B and H";
 
-/// The reference's `_rounded_rect_moments`: A, I about the width axis (strong, along the depth h),
-/// I about the depth axis, and the first moments of the half above each centroidal axis, of a
-/// b x h rectangle with a corner radius r on all four corners, evaluated exactly. The corner is the
-/// square r x r less its quarter disc; the rectangle loses four of them.
+/// A, I about the width axis (strong, along the depth h), I about the depth axis, and the first
+/// moments of the half above each centroidal axis, of a b x h rectangle with a corner radius r on
+/// all four corners, evaluated exactly. The corner is the square r x r less its quarter disc; the
+/// rectangle loses four of them.
 fn rounded_rect_moments(b: &Exact, h: &Exact, r: &Exact) -> (Exact, Exact, Exact, Exact, Exact) {
     let n = Exact::int;
     let area = b * h;
@@ -335,10 +328,10 @@ fn rounded_rect_moments(b: &Exact, h: &Exact, r: &Exact) -> (Exact, Exact, Exact
     )
 }
 
-/// The reference's `_tube_closed_forms`: A, I_y, I_z, W_el_y, W_el_z, W_pl_y, W_pl_z and I_T of a
-/// rectangular tube for outer corners of radius `r_out`, inner corners of `r_in` and a midline
-/// corner of `r_mid`, each evaluated exactly. The area and moments are the rounded outer rectangle
-/// less the rounded inner one; I_T is Bredt's 4 A_m^2 t / p_m on the midline contour.
+/// A, I_y, I_z, W_el_y, W_el_z, W_pl_y, W_pl_z and I_T of a rectangular tube for outer corners of
+/// radius `r_out`, inner corners of `r_in` and a midline corner of `r_mid`, each evaluated exactly.
+/// The area and moments are the rounded outer rectangle less the rounded inner one; I_T is Bredt's
+/// 4 A_m^2 t / p_m on the midline contour.
 pub(super) fn tube_closed_forms(
     b: &Exact,
     h: &Exact,
@@ -369,15 +362,15 @@ pub(super) fn tube_closed_forms(
     ]
 }
 
-/// `build_RHS_section`: a rectangular/square hollow section, outer B (width) x H (depth), uniform
-/// wall t. A tube's outside corner radius `r` is at least the wall and short of the flat on each
-/// wall, or 0 for sharp corners; a box section (`built_up`) has sharp corners and takes `r` 0. A
-/// tube is the rounded outer rectangle less the rounded inner one (inner radius r - t), exact and
-/// rounded once per property ([`Exact`]); I_T is Bredt on the midline contour (radius r - t/2).
-/// A box, and a tube with no radius, is the same closed forms at zero radii: the sharp
-/// solid-minus-void box, with Bredt torsion `2 t Bm^2 Hm^2 / (Bm + Hm)`. Shear areas per
-/// EN 1993-1-1 6.2.6(3)(f) are not part of the reference's bag. [`crate::build`] refuses a radius
-/// the shape cannot take before this runs.
+/// A rectangular or square hollow section, outer B (width) x H (depth), uniform wall t. A tube's
+/// outside corner radius `r` is at least the wall and short of the flat on each wall, or 0 for
+/// sharp corners; a box section (`built_up`) has sharp corners and takes `r` 0. A tube is the
+/// rounded outer rectangle less the rounded inner one (inner radius r - t), exact and rounded once
+/// per property ([`Exact`]); I_T is Bredt on the midline contour (radius r - t/2). A box, and a
+/// tube with no radius, is the same closed forms at zero radii: the sharp solid-minus-void box,
+/// with Bredt torsion `2 t Bm^2 Hm^2 / (Bm + Hm)`. Shear areas per EN 1993-1-1 6.2.6(3)(f) are not
+/// part of the reference's bag. [`crate::build`] refuses a radius the shape cannot take before this
+/// runs.
 pub fn build_rhs(id: &str, b: f64, h: f64, t: f64, r: f64, built_up: bool) -> Section {
     let n = Exact::int;
     let (bd, hd, td, rd) = (Exact::of(b), Exact::of(h), Exact::of(t), Exact::of(r));
@@ -435,13 +428,13 @@ pub fn channel_warping_properties(h: f64, b: f64, t_w: f64, t_f: f64) -> (f64, f
     (e0.to_f64(), y_o.to_f64(), i_w.to_f64())
 }
 
-/// `build_channel_section`: a mono-symmetric channel (U-profile: European UPN/PFC, AISC
-/// C-shape). Web occupies x∈`[0,t_w]` (one edge, not centered); both flanges span the FULL width
-/// x∈`[0,b]`. h_w = h − 2·t_f. A, I_y, W_el_y, W_pl_y, A_vz, A_vy and I_T take `build_i_section`'s
-/// form (they depend only on the width of material at each height); I_z, W_el_z and W_pl_z are the
-/// off-centre web's own. Exact and rounded once per property ([`Exact`]); `A_w` is one float
-/// product, as the reference's is. `tests/golden.rs` holds every property bit for bit.
-/// `i_w` and `y_o` are [`channel_warping_properties`]'s.
+/// A mono-symmetric channel (U-profile: European UPN/PFC, AISC C-shape). Web occupies x∈`[0,t_w]`
+/// (one edge, not centered); both flanges span the FULL width x∈`[0,b]`. h_w = h − 2·t_f. A, I_y,
+/// W_el_y, W_pl_y, A_vz, A_vy and I_T take `build_i_section`'s form (they depend only on the width
+/// of material at each height); I_z, W_el_z and W_pl_z are the off-centre web's own. Exact and
+/// rounded once per property ([`Exact`]); `A_w` is one float product, as the reference's is.
+/// `tests/golden.rs` holds every property bit for bit. `i_w` and `y_o` are
+/// [`channel_warping_properties`]'s.
 pub fn build_u_section(id: &str, h: f64, b: f64, t_w: f64, t_f: f64) -> Section {
     let (hd, bd, twd, tfd) = (Exact::of(h), Exact::of(b), Exact::of(t_w), Exact::of(t_f));
     let n = Exact::int;

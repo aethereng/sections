@@ -189,8 +189,8 @@ def draw(rng: random.Random, kind: str, style: str) -> dict:
             ok = s["h"] > 2 * s["t_f"] and s["b"] > s["t_w"]
         else:  # "c"
             s = {"kind": "c", "h": L(50, 400), "b": L(30, 120), "t": L(1, 4), "g": L(10, 40)}
-            # the web, the flanges and the lips are each longer than the wall is thick
-            ok = s["h"] > s["t"] and s["b"] > s["t"] and s["g"] > s["t"]
+            # the lips are longer than the wall is thick and do not meet, and the flanges leave a gap
+            ok = s["h"] > 2 * s["g"] and s["b"] > 2 * s["t"] and s["g"] > s["t"]
         if ok and all(v > 0 for k, v in s.items() if k not in ("kind", "r", "box")):
             return s
 

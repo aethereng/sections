@@ -1,13 +1,14 @@
 //! The golden vectors: every property of every catalogue section and of a seeded parametric set
 //! of the reference's seven kinds, as its builder computes it, held bit for bit.
 //!
-//! `vectors/*.json` are written by `scripts/gen_vectors.py` from an etere checkout at the commit
-//! each file names. Each entry is built through `build_in`, the unit conversion included, and every
-//! property the reference wrote is compared by its IEEE-754 bits; an entry the reference refused
-//! holds its words, and this crate must refuse it in the same words. The catalogue's own stored values
-//! are held to the same builder, so the catalogue and the calculator give the same numbers.
+//! `vectors/*.json` are written by `scripts/gen_vectors.py` from a checkout of the reference at the
+//! commit each file names. Each entry is built through `build_in`, the unit conversion included,
+//! and every property the reference wrote is compared by its IEEE-754 bits; an entry the reference
+//! refused holds its words, and this crate must refuse it in the same words. The catalogue's own
+//! stored values are held to the same builder, so the catalogue and the calculator give the same
+//! numbers.
 
-use aether_sections::{Section, Shape, build_in};
+use aether_sections::{LENGTH_UNITS, Section, Shape, build_in, length_to_mm};
 use serde_json::Value as J;
 use std::collections::BTreeMap;
 
@@ -147,6 +148,23 @@ fn every_catalogue_section_matches_the_reference_bit_for_bit() {
 fn the_parametric_set_of_each_kind_matches_the_reference_bit_for_bit() {
     let all = ["i", "rect", "circle", "chs", "rhs", "u", "c"];
     assert_bit_for_bit("vectors/parametric.json", 7 * 40, &all, true);
+}
+
+/// A section is built in whatever unit its dimensions are typed: every catalogue section, those
+/// that set the ends of the rolled I's span among them, in each length unit.
+#[test]
+fn every_catalogue_section_is_built_in_every_unit() {
+    let doc = read("vectors/catalogue.json");
+    for e in doc["entries"].as_array().expect("entries") {
+        let shape: Shape = serde_json::from_value(e["shape"].clone()).expect("a shape");
+        let own = length_to_mm(e["unit"].as_str().expect("unit")).expect("a unit");
+        for (unit, to_mm) in LENGTH_UNITS {
+            let typed = shape.scaled(own / to_mm);
+            if let Err(why) = build_in("v", &typed, unit) {
+                panic!("{} in {unit}: {why}", e["id"]);
+            }
+        }
+    }
 }
 
 /// A refusal row whose words differ from this crate's, or one this crate builds, is reported,

@@ -1,5 +1,4 @@
 //! composite_section, the thin-line segments and the cold-formed C builder (EN 1993-1-3 5.1).
-//! The reference is etere's `etere/core/properties_parts/thin_line.py` and `cold_formed_c.py`.
 //! The f64 helpers are the reference's float path, which an effective-width section runs on; the
 //! gross builder evaluates the same forms exactly, as the reference evaluates them in decimal.
 
@@ -177,7 +176,7 @@ fn warping_exact(a: &Exact, b: &Exact, c: &Exact, t: &Exact) -> (Exact, Exact, E
     (e_sc, i_t, i_w)
 }
 
-/// `build_cold_formed_c_section`: the gross (unreduced) properties only, from dims in mm, on the
+/// A cold-formed lipped channel: the gross (unreduced) properties only, from dims in mm, on the
 /// sharp-corner centreline model of [`cold_formed_c_notional_widths`], and the Timoshenko shear
 /// areas. The segments, the composite sums and the closed forms are this module's, evaluated
 /// exactly and rounded once per property, as the reference evaluates them in 60-digit decimal.

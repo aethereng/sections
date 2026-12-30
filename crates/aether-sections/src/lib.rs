@@ -23,10 +23,14 @@
 //! the platform. Two terms no rational holds are taken in fixed point before that rounding: the
 //! exponential sum in a solid rectangle's torsion constant to within `2^-238`, and the square roots
 //! of an angle's principal axes and inscribed circle to within `2^-250`. The angle between its legs
-//! and those axes is `libm`'s arctangent of two values so rounded. The reference implementation is
-//! the Python section builder of etere (`etere/core/properties_parts/`), which evaluates in 60-digit
-//! decimal; `tests/golden.rs` holds every property of every catalogue section and of a parametric
-//! set to it, bit for bit. The reference has no angle: `tests/angle.rs` holds its values.
+//! and those axes is `libm`'s arctangent of two values so rounded. docs/theory.md states every form
+//! and its source.
+//!
+//! "The reference" in these pages is a second implementation, in Python, that evaluates the same
+//! forms in 60-digit decimal. It belongs to Etere, a sister project; its values stand in
+//! `vectors/`, and `tests/golden.rs` holds every property of every catalogue section and of a
+//! parametric set to them, bit for bit. The reference has no angle: `tests/angle.rs` holds its
+//! values.
 
 // `!(a < b)` is true when either side is NaN: these comparisons refuse a NaN with the bound.
 #![allow(clippy::neg_cmp_op_on_partial_ord)]
@@ -74,13 +78,15 @@ pub const COLD_FORMED_C_NO_WEB: &str =
 
 /// The span of t_w/t_f over which a rolled I's torsion constant is taken: the least and the
 /// greatest ratio, as doubles in mm, over the rolled I sections of the catalogue (`catalogue/` he,
-/// ipe, ub, uc and w). The torsion formula states no range of its own. The reference's
-/// `ROLLED_I_T_W_OVER_T_F`, which etere's `tests/test_rolled_i_span.py` derives from the catalogue.
+/// ipe, ub, uc and w). The torsion formula states no range of its own.
 pub const ROLLED_I_T_W_OVER_T_F: (f64, f64) = (0.5161290322580645, 0.9047619047619048);
 
-/// The span of r/t_f, taken as [`ROLLED_I_T_W_OVER_T_F`] is. The reference's
-/// `ROLLED_I_R_OVER_T_F`.
+/// The span of r/t_f, taken as [`ROLLED_I_T_W_OVER_T_F`] is.
 pub const ROLLED_I_R_OVER_T_F: (f64, f64) = (0.10707803992740472, 2.076923076923077);
+
+/// How far past an end of its span a ratio is still taken, as a part of that end. A section at the
+/// end itself, `W14X873` for the least r/t_f, has another last digit in its ratio in another unit.
+const SPAN_SLACK: f64 = 1e-12;
 
 /// The refusal of a rolled I whose t_w/t_f is outside [`ROLLED_I_T_W_OVER_T_F`], the reference's
 /// words.
@@ -107,16 +113,14 @@ pub fn length_to_mm(unit: &str) -> Result<f64, String> {
         .ok_or_else(|| format!("unknown unit {unit:?} for a length"))
 }
 
-/// The section `shape` describes, its dimensions in mm, named `id`. Refuses, in the reference's
-/// words, a rolled I outside the catalogue's span, a tube radius the tube cannot take and a
-/// cold-formed C with no web; and an angle's root radius above the span of its torsion constant
-/// ([`ANGLE_R_OVER_T`]).
+/// The section `shape` describes, its dimensions in mm, named `id`. Refuses dimensions that make no
+/// section ([`check`]), and a shape outside what its constants are taken over: a rolled I whose
+/// proportions no rolled section has, and an angle whose root radius is above [`ANGLE_R_OVER_T`].
 pub fn build(id: &str, shape: &Shape) -> Result<Section, String> {
+    within_reach(shape)?;
+    check(shape)?;
     Ok(match *shape {
-        Shape::I { h, b, t_w, t_f, r } => {
-            rolled_i_span(t_w, t_f, r)?;
-            build_i_section(id, h, b, t_w, t_f, r)
-        }
+        Shape::I { h, b, t_w, t_f, r } => build_i_section(id, h, b, t_w, t_f, r),
         Shape::Rect { b, h } => build_rectangle(id, b, h),
         Shape::Circle { d } => build_circle(id, d),
         Shape::Chs { d, t } => build_chs(id, d, t),
@@ -126,24 +130,30 @@ pub fn build(id: &str, shape: &Shape) -> Result<Section, String> {
             t,
             r,
             built_up,
-        } => {
-            tube_radius(b, h, t, r, built_up)?;
-            build_rhs(id, b, h, t, r, built_up)
-        }
+        } => build_rhs(id, b, h, t, r, built_up),
         Shape::U { h, b, t_w, t_f } => build_u_section(id, h, b, t_w, t_f),
-        Shape::C { h, b, t, g } => {
-            if !(h > t) {
-                return Err(COLD_FORMED_C_NO_WEB.to_string());
-            }
-            build_cold_formed_c(id, h, b, t, g)
-        }
-        Shape::L { h, b, t, r } => {
-            if r != 0.0 && !(r / t <= ANGLE_R_OVER_T) {
-                return Err(ANGLE_R_OUT_OF_SPAN.to_string());
-            }
-            build_l_section(id, h, b, t, r)
-        }
+        Shape::C { h, b, t, g } => build_cold_formed_c(id, h, b, t, g),
+        Shape::L { h, b, t, r } => build_l_section(id, h, b, t, r),
     })
+}
+
+/// What [`build`] refuses ahead of [`check`], in the reference's words where it has the kind.
+fn within_reach(shape: &Shape) -> Result<(), String> {
+    match *shape {
+        Shape::I { t_w, t_f, r, .. } => rolled_i_span(t_w, t_f, r),
+        Shape::Rhs {
+            b,
+            h,
+            t,
+            r,
+            built_up,
+        } => tube_radius(b, h, t, r, built_up),
+        Shape::C { h, t, .. } if !(h > t) => Err(COLD_FORMED_C_NO_WEB.to_string()),
+        Shape::L { t, r, .. } if r != 0.0 && !(r / t <= ANGLE_R_OVER_T * (1.0 + SPAN_SLACK)) => {
+            Err(ANGLE_R_OUT_OF_SPAN.to_string())
+        }
+        _ => Ok(()),
+    }
 }
 
 /// [`build`] for a shape whose dimensions are in `unit`: each length is taken to mm by one
@@ -163,7 +173,7 @@ fn rolled_i_span(t_w: f64, t_f: f64, r: f64) -> Result<(), String> {
         (ROLLED_I_T_W_OVER_T_F, t_w / t_f, ROLLED_I_T_W_OUT_OF_SPAN),
         (ROLLED_I_R_OVER_T_F, r / t_f, ROLLED_I_R_OUT_OF_SPAN),
     ] {
-        if !(lo..=hi).contains(&ratio) {
+        if !(lo * (1.0 - SPAN_SLACK)..=hi * (1.0 + SPAN_SLACK)).contains(&ratio) {
             return Err(words.to_string());
         }
     }

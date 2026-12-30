@@ -1,7 +1,7 @@
 //! Whether a shape's dimensions make a section: every length above zero, a wall that leaves a void
 //! short of its opposite wall, a fillet or a corner radius that leaves a flat beside it, and a lip
-//! longer than its wall. [`crate::build`] does not call this check: it builds what the reference
-//! builds. [`crate::fibre_moment`], [`crate::wagner`] and [`crate::outline()`] call it first.
+//! longer than its wall. [`crate::build`], [`crate::fibre_moment`], [`crate::wagner`] and
+//! [`crate::outline()`] call it first.
 
 use crate::shape::Shape;
 use crate::shape_builders::RHS_BOX_RADIUS;
