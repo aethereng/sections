@@ -1,0 +1,30 @@
+# The Rust tests, the vectors through the committed WebAssembly module, and the checks that hold on every system. The one left out
+# is check:pkg, the module against a fresh build: its bytes hold paths as the building system writes them, so it runs where pkg/ was built.
+name: check
+
+# By hand: Actions tab -> "Run workflow", or `gh workflow run check.yml`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: install the pinned toolchain
+        run: rustup show
+      - run: npm test
+      - run: npm run check:fmt
+      - run: npm run check:clippy
+      - run: npm run check:size
+      - run: npm run check:notices
