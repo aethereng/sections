@@ -96,7 +96,9 @@ pub struct OnPrincipalAxes {
 impl Section {
     /// The section's values on its principal axes.
     pub fn on_principal_axes(&self) -> OnPrincipalAxes {
-        let shear_centre = self.y_o.map(|y_o| [-y_o, -self.z_o.unwrap_or(0.0)]);
+        let towards = |offset: Option<f64>| offset.map_or(0.0, |o| -o);
+        let shear_centre = (self.y_o.is_some() || self.z_o.is_some())
+            .then(|| [towards(self.y_o), towards(self.z_o)]);
         match &self.axes {
             Some(p) => OnPrincipalAxes {
                 i_y: p.i_u,
@@ -110,7 +112,7 @@ impl Section {
                 i_z: self.i_z,
                 a_s_y: self.a_s_y,
                 a_s_z: self.a_s_z,
-                shear_centre: shear_centre.map(|[y, _]| [y, 0.0]),
+                shear_centre,
             },
         }
     }

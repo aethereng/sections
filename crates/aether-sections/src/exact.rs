@@ -12,7 +12,8 @@
 //! without being on it.
 //!
 //! A division by zero, or a non-finite input, gives NaN rather than a panic where the reference
-//! raises. This crate does not refuse a dimension that is not above zero; its caller does.
+//! raises. [`crate::check`] refuses a dimension that is not above zero before one reaches this module; a
+//! single builder, as [`crate::build_u_section`], takes its dimensions as they are.
 //!
 //! A value is held as `±(num / den) * 2^exp` with `num` odd (or zero) and `den` odd, so the power of
 //! two every double carries stays in `exp`: a sum of doubles aligns exponents by a shift and

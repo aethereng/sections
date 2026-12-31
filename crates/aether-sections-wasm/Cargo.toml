@@ -3,6 +3,7 @@ name = "aether-sections-wasm"
 description = "The WebAssembly build of aether-sections: JSON in, JSON out"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = false

@@ -14,6 +14,9 @@
 //! - `outline`: the closed loops a host draws a section from ([`outline()`]).
 //! - `principal`: a shape and its section on their principal axes, as a beam element takes them.
 //!
+//! [`build`] and [`build_in`] refuse dimensions that make no section. The builders they call,
+//! [`build_i_section`] and the others, take their dimensions as they are.
+//!
 //! [`check`], [`fibre_moment`], [`wagner`] and [`outline()`] each take one property from a shape
 //! and build no [`Section`]: a rolled I outside the catalogue's span, whose torsion constant
 //! [`build`] refuses, still has them.

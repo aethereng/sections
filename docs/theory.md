@@ -76,7 +76,7 @@ of plates has sharp corners.
 
 **A round tube** has $A = \tfrac{\pi}{4}(d^2 - d_i^2)$ and $I = \tfrac{\pi}{64}(d^4 - d_i^4)$, with $d_i = d - 2t$.
 
-**The lipped channel** is taken on its middle line with sharp corners, as EN 1993-1-3 takes the gross section of a cold-formed profile:
+**The lipped channel** is taken on its middle line with sharp corners ([what that leaves out](#what-is-left-out)):
 a web $h - t$, two flanges $b - t$ and two lips $g - t/2$, each of thickness $t$. The names `A_gross`, `I_y_gross`, `I_z_gross` and
 `W_el_y_gross` say that no part of a wall is left out for local buckling.
 
@@ -144,11 +144,11 @@ $$e = \frac{3 t_f b'^2}{6 t_f b' + t_w a}, \qquad x_c = \frac{t_f b'^2}{2 t_f b'
 
 $$I_w = \frac{t_f\,a^2 b'^3}{12}\;\frac{3 t_f b' + 2 t_w a}{6 t_f b' + t_w a}$$
 
-`y_o` is the distance from the centroid to the shear centre.
+`y_o` is a distance, and the shear centre lies towards −y: from the centroid it is the point $(-y_o, 0)$, for an angle $(-y_o, -z_o)$.
 
 **A lipped channel** has the same quantities with its lips, on the widths $a = h - t$, $b' = b - t$ and $c = g - t/2$:
 
-$$D = a^3 + 6a^2 b' + 6a^2 c - 12 a c^2 + 8c^3, \qquad e = \frac{b'\,(3a^2 b' + 6a^2 c - 8c^3)}{D}$$
+$$D = a^3 + 6a^2 b' + 6a^2 c - 12 a c^2 + 8c^3, \qquad e = \frac{b'\,(3a^2 b' + 6a^2 c - 8c^3)}{D}, \qquad x_c = \frac{b'\,(b' + 2c)}{a + 2b' + 2c}$$
 
 $$I_w = \frac{a^2 b'^2 t}{12\,D}\left(2a^3 b' + 6a^3 c + 3a^2 b'^2 + 12a^2 b' c + 12a^2c^2 + 48 a b' c^2 + 8 a c^3 + 112\,b' c^3 + 48c^4\right)$$
 
@@ -162,7 +162,8 @@ The library gives two kinds of shear area. They answer different questions and m
 
 **`A_vy`, `A_vz`, `A_w`** are for a design check, where a shear resistance is wanted. `A_vz` is $h_w t_w$, the web between the flanges, and `A_vy` is
 $2 b t_f$. For a rolled section, EN 1993-1-1 6.2.6(3) allows more than $h_w t_w$, because it counts the root fillets and a part of
-the flanges; `A_vz` here is the least value that the clause gives for $\eta = 1$. `A_w` is $h\,t_w$, the web by the overall depth, as AISC 360 takes it.
+the flanges: $A - 2bt_f + (t_w + 2r)\,t_f$ is 2,568 mm² for an IPE 300, where $h_w t_w$ is 1,978. For a rolled I, `A_vz` here is the least value that the clause
+gives for $\eta = 1$. `A_w` is $h\,t_w$, the web by the overall depth, as AISC 360 takes it.
 
 **`A_s_y`, `A_s_z`** are for the stiffness of a beam that deforms in shear (Timoshenko): a shear force $Q$ gives the strain $Q / (G A_s)$. They
 come from the energy of the shear stresses,
@@ -208,8 +209,8 @@ the product left out describe another section.
   warp, and `I_w` is 0.
 - The four shear areas are each for a force along that axis alone, with the bending unsymmetric. For unequal legs a force along u also
   shears the section along v, by a term that two shear areas cannot hold.
-- The toes are square. A rolled angle's are rounded. Over the 91 sizes of EN 10056-1 the area here is 0.2 to 1.5 % above the rolled angle's,
-  and the second moments are 0.6 to 5.2 % above.
+- The toes are square. A rolled angle's are rounded. Beside the values that EN 10056-1 prints for its 91 sizes the area here is 0.2 to 1.5 % larger,
+  and the second moments are 0.6 to 5.2 % larger.
 
 With a root radius, `I_T` is the Blue Book's form for a rolled angle:
 
@@ -243,25 +244,30 @@ shear areas of a thin-walled section are not: they take each wall as a line.
 fillets and rounded corners included, by finite elements of the fourth degree. On a solid rectangle it gives the exact values. The table shows how far the
 library is above (+) or below (−) it, in percent.
 
-| Section | $I_T$ | $I_w$ | $y_o$ | $A_{s,y}$ | $A_{s,z}$ | $A_{s,u}$ | $A_{s,v}$ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| IPE 300 | +0.8 | +1.7 |  | −9.0 | −5.3 |  |  |
-| HE 300 B | +1.0 | +2.4 |  | −7.5 | −11.9 |  |  |
-| HE 300 M | −0.3 | +2.7 |  | −5.7 | −14.1 |  |  |
-| Welded I 800x300x10x20 | +2.7 | +0.1 |  | −0.6 | −1.2 |  |  |
-| Channel 200x80x6x10 | +5.4 | −1.1 | +0.6 | −5.1 | −2.3 |  |  |
-| Channel 200x75x8.5x11.5 | +4.4 | −1.7 | +1.1 | −7.3 | −2.6 |  |  |
-| Lipped channel 200x65x2x20 | −0.1 | 0.0 | 0.0 | −1.4 | −0.4 |  |  |
-| RHS 200x100x5 | −0.5 |  |  | −1.7 | −0.5 |  |  |
-| SHS 100x100x10 | −2.1 |  |  | −3.9 | −3.9 |  |  |
-| Box 600x400x20 | −1.9 |  |  | −2.7 | −1.4 |  |  |
-| CHS 168.3x8 | 0.0 |  |  | −0.4 | −0.4 |  |  |
-| CHS 60.3x10 | 0.0 |  |  | −6.1 | −6.1 |  |  |
-| Rectangle 100x200 | 0.0 |  |  | 0.0 | 0.0 |  |  |
-| Angle 100x100x10 | +1.5 |  | +3.6 | −7.2 | −7.2 | −3.3 | −11.2 |
-| Angle 200x100x12 | +1.2 |  | +0.3 | −14.3 | −2.1 | −13.1 | −5.8 |
+| Section | $I_T$ | $I_w$ | $y_o$ | $z_o$ | $A_{s,y}$ | $A_{s,z}$ | $A_{s,u}$ | $A_{s,v}$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| IPE 300 | +0.8 | +1.7 |  |  | −9.0 | −5.3 |  |  |
+| HE 300 B | +1.0 | +2.4 |  |  | −7.5 | −11.9 |  |  |
+| HE 300 M | −0.3 | +2.7 |  |  | −5.7 | −14.1 |  |  |
+| Welded I 800x300x10x20 | +2.7 | +0.1 |  |  | −0.6 | −1.2 |  |  |
+| Channel 200x80x6x10 | +5.4 | −1.1 | +0.6 |  | −5.1 | −2.3 |  |  |
+| Channel 200x75x8.5x11.5 | +4.4 | −1.7 | +1.1 |  | −7.3 | −2.6 |  |  |
+| **Channel 100x50x10x20** | **+26** | **−18** | **+10** |  | **−19** | **−15** |  |  |
+| Lipped channel 200x65x2x20 | −0.1 | 0.0 | 0.0 |  | −1.4 | −0.4 |  |  |
+| RHS 200x100x5 | −0.5 |  |  |  | −1.7 | −0.5 |  |  |
+| SHS 100x100x10 | −2.1 |  |  |  | −3.9 | −3.9 |  |  |
+| Box 600x400x20 | −1.9 |  |  |  | −2.7 | −1.4 |  |  |
+| CHS 168.3x8 | 0.0 |  |  |  | −0.4 | −0.4 |  |  |
+| CHS 60.3x10 | 0.0 |  |  |  | −6.1 | −6.1 |  |  |
+| Rectangle 100x200 | 0.0 |  |  |  | 0.0 | 0.0 |  |  |
+| Angle 100x100x10 | +1.5 |  | +3.6 | +3.6 | −7.2 | −7.2 | −3.3 | −11.2 |
+| Angle 200x100x12 | +1.2 |  | +0.3 | +4.6 | −14.3 | −2.1 | −13.1 | −5.8 |
+| **Angle 50x50x15** | **+8** |  | **+16** | **+16** | **−23** | **−23** | **−27** | **−19** |
 
-The same over all 2,005 sections of the catalogue, as the least, the middle and the greatest difference in percent:
+The two in bold have walls that are not thin: the channel's flange is two fifths of its width, the angle's leg three tenths. **Nothing refuses such a wall,** so
+look at the proportions before you take these properties. Area, second moments and moduli stay exact.
+
+The same over the 2,005 entries of the catalogue, as the least, the middle and the greatest difference in percent:
 
 | Family | $I_T$ | $I_w$ | $A_{s,y}$ | $A_{s,z}$ |
 | --- | --- | --- | --- | --- |
@@ -280,7 +286,7 @@ What to read from it:
 - **$\sum l t^3/3$ is a few percent high** on a channel and a welded I, since a wall gives up some stiffness at its free ends. The fillets of a rolled channel, which the
   shape does not have, add stiffness back.
 - **Bredt's formula is low** by the wall's own twist, which it leaves out: half a percent on a common tube, 4 % on the thickest.
-- **The shear areas are low**, most on short, stocky sections: the middle lines know nothing of the fillets and of how thick a flange is, and both
+- **Most of the shear areas are low**, more so on short, stocky sections: the middle lines know nothing of the fillets and of how thick a flange is, and both
   carry a part of the shear. A beam on these areas is a little too soft in shear. Where shear gives a tenth of the deflection, 10 % of it is 1 % of
   the whole.
 
@@ -288,6 +294,8 @@ What to read from it:
 
 - Tapered flanges (IPN, UPN) and the toe radii of rolled channels and angles.
 - The root radii of a channel. A rolled channel is therefore a little stronger than its `u` shape.
+- The rounded corners of a lipped channel, which make it weaker than its `c` shape. With an inside radius of 3 mm on 200x65x2x20 the real profile has 2 %
+  less area, 3 and 4 % less second moment about y and z, and 4.5 % less warping constant. EN 1993-1-3 5.1 gives reductions for this.
 - Net sections, holes, and effective widths for local buckling. The lipped channel's values are for the gross section.
 - Residual stresses and tolerances: the dimensions are nominal.
 - Plastic moduli of the lipped channel and the angle, and moduli of an angle about axes along its legs.

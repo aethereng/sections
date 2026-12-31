@@ -2,7 +2,7 @@
 //! words, which name the dimension, and by [`build`]; and shapes just inside a limit, which all
 //! three take.
 
-use aether_sections::{Shape, build, check, outline};
+use aether_sections::{Shape, build, check, fibre_moment, outline, wagner};
 
 /// Shapes at or past a limit are refused by the named dimension; shapes just inside some limits draw.
 #[test]
@@ -100,5 +100,22 @@ fn a_shape_with_no_section_in_it_is_refused_by_its_dimensions() {
     ] {
         check(&shape).unwrap_or_else(|why| panic!("{shape:?} is refused: {why}"));
         outline(&shape).unwrap_or_else(|why| panic!("{shape:?} is refused: {why}"));
+    }
+}
+
+/// A pole and a shear centre with a coordinate that is no number are refused, not answered with one.
+#[test]
+fn a_point_that_is_not_finite_is_refused() {
+    let shape = Shape::U {
+        h: 200.0,
+        b: 80.0,
+        t_w: 6.0,
+        t_f: 10.0,
+    };
+    for at in [[f64::NAN, 0.0], [0.0, f64::INFINITY]] {
+        let pole = fibre_moment(&shape, at).unwrap_err();
+        assert!(pole.starts_with("the pole ["), "{pole}");
+        let centre = wagner(&shape, at).unwrap_err();
+        assert!(centre.starts_with("the shear centre ["), "{centre}");
     }
 }

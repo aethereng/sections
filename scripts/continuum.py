@@ -284,6 +284,8 @@ def beside(shape, own):
     if "y_o" in own:
         # the library's offset is from its own centroid; both are towards -y
         out["y_o"] = 100 * (own["y_o"] / -fe["centre"][0] - 1)
+    if "z_o" in own:
+        out["z_o"] = 100 * (own["z_o"] / -fe["centre"][1] - 1)
     return out
 
 
@@ -294,6 +296,7 @@ TABLE = [
     ("Welded I 800x300x10x20", {"kind": "i", "h": 800, "b": 300, "t_w": 10, "t_f": 20, "r": 0}),
     ("Channel 200x80x6x10", {"kind": "u", "h": 200, "b": 80, "t_w": 6, "t_f": 10}),
     ("Channel 200x75x8.5x11.5", {"kind": "u", "h": 200, "b": 75, "t_w": 8.5, "t_f": 11.5}),
+    ("Channel 100x50x10x20", {"kind": "u", "h": 100, "b": 50, "t_w": 10, "t_f": 20}),
     ("Lipped channel 200x65x2x20", {"kind": "c", "h": 200, "b": 65, "t": 2, "g": 20}),
     ("RHS 200x100x5", {"kind": "rhs", "b": 100, "h": 200, "t": 5, "r": 7.5}),
     ("SHS 100x100x10", {"kind": "rhs", "b": 100, "h": 100, "t": 10, "r": 15}),
@@ -303,8 +306,9 @@ TABLE = [
     ("Rectangle 100x200", {"kind": "rect", "b": 100, "h": 200}),
     ("Angle 100x100x10", {"kind": "l", "h": 100, "b": 100, "t": 10, "r": 12}),
     ("Angle 200x100x12", {"kind": "l", "h": 200, "b": 100, "t": 12, "r": 15}),
+    ("Angle 50x50x15", {"kind": "l", "h": 50, "b": 50, "t": 15, "r": 0}),
 ]
-SHOWN = ("I_T", "I_w", "y_o", "A_s_y", "A_s_z", "A_s_u", "A_s_v")
+SHOWN = ("I_T", "I_w", "y_o", "z_o", "A_s_y", "A_s_z", "A_s_u", "A_s_v")
 
 
 def table():

@@ -226,3 +226,13 @@ test('a shape whose dimensions make no section is refused by the check, and a se
   assert.equal(shape_check(wide, 'mm'), undefined)
   assert.equal(shape_check(JSON.stringify({ kind: 'rect', b: 1, h: 0.4 }), 'mm'), undefined)
 })
+
+test('a coordinate left out is refused, and a section takes its own shear centre with the sign turned', () => {
+  const channel = JSON.stringify({ kind: 'u', h: 200, b: 80, t_w: 6, t_f: 10 })
+  assert.throws(() => wagner(channel, 'mm'), /^Error: the shear centre \[NaN, NaN\] needs two finite coordinates$/)
+  assert.throws(() => fibre_moment(channel, 'mm', 0), /^Error: the pole \[0, NaN\] needs two finite coordinates$/)
+  // the README's example
+  const { y_o } = JSON.parse(section_properties(channel, 'mm')).properties
+  assert.equal(y_o, 53.00334266169154)
+  assert.deepEqual([...wagner(channel, 'mm', -y_o, 0)], [211.05730710738163, 0])
+})

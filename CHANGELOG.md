@@ -6,8 +6,9 @@ One version covers the crate, the npm package and the catalogue. From 0.2.0 on, 
 
 **Changed**
 
-- `build` and `section_properties` refuse dimensions that make no section, as `check` does. Until now they gave numbers for them: a flange
-  width of −150 mm gave an I with a negative area.
+- `build`, `build_in` and `section_properties` refuse dimensions that make no section, as `check` does. Until now they gave numbers for them: a flange
+  width of −150 mm gave an I with a negative area. The builder of one kind, as `build_i_section`, still takes its dimensions as they are.
+- `fibre_moment` and `wagner` refuse a pole or a shear centre that is not a number. In JavaScript a coordinate left out gave NaN.
 - UB 406x260x132 has a web of 13.3 mm. British Steel prints 16.3 mm, which its own mass contradicts; `catalogue/ub.dims.yaml` gives the reason.
 
 **Fixed**
@@ -47,4 +48,4 @@ One version covers the crate, the npm package and the catalogue. From 0.2.0 on, 
 
 ## 0.1.0
 
-- Seven kinds of section, the catalogue of 2,005 rolled sections, and the vectors that hold both builds to the reference.
+- Seven kinds of section, the catalogue of 2,005 entries, and the vectors that hold both builds to the reference.

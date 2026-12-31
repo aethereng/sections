@@ -93,6 +93,17 @@ fn above_zero(named: &[(&str, f64)]) -> Result<(), String> {
     Ok(())
 }
 
+/// A point given from the centroid: both its coordinates finite.
+pub(crate) fn a_point(what: &str, at: [f64; 2]) -> Result<(), String> {
+    match at.iter().all(|v| v.is_finite()) {
+        true => Ok(()),
+        false => Err(format!(
+            "the {what} [{}, {}] needs two finite coordinates",
+            at[0], at[1]
+        )),
+    }
+}
+
 /// `what` (`v`) strictly below `limit_what` (`limit`); NaN is not below.
 fn below(what: &str, v: f64, limit_what: &str, limit: f64) -> Result<(), String> {
     if v < limit {

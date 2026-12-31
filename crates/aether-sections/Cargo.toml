@@ -3,6 +3,7 @@ name = "aether-sections"
 description = "Section properties of eight kinds of structural steel section, evaluated exactly and rounded once"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = false

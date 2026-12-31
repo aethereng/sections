@@ -12,7 +12,7 @@
 use crate::exact::Exact;
 use crate::shape::Shape;
 use crate::shape_builders::pi_decimal;
-use crate::validity::check;
+use crate::validity::{a_point, check};
 
 /// One piece of a shape's area.
 enum Piece {
@@ -440,9 +440,11 @@ fn signed_sum(pieces: &[(bool, Piece)], at: &[Exact; 2], m: u32, k: u32) -> Mome
 /// `r` the distance from the pole and `I_p = ∫ r² dA`, in the shape's own length unit to the sixth
 /// power: a twist rate `τ` stretches a fibre by `r² τ² / 2`, and `E I_n τ⁴ / 8` is what that
 /// stretch stores once the axial strain has settled at its mean. Exact, rounded once. The pole is
-/// the caller's: it reads no shear centre. Refuses a shape [`check`] refuses, in its words.
+/// the caller's: it reads no shear centre. Refuses a shape [`check`] refuses, in its words, and a pole
+/// that is not finite.
 pub fn fibre_moment(shape: &Shape, pole: [f64; 2]) -> Result<f64, String> {
     check(shape)?;
+    a_point("pole", pole)?;
     let area = Area::of(shape);
     let pole = pole.map(Exact::of);
     if matches!(shape, Shape::L { .. }) {

@@ -3,26 +3,36 @@
 
 use wasm_bindgen::prelude::*;
 
-/// The properties of the section `shape_json` describes (`{"kind": "i", "h": ..., ...}`), its
-/// lengths in `unit` (`mm`, `cm`, `m`, `in` or `ft`), as JSON:
-/// `{"kind", "geometry_type", "properties": {name: value, ...}}`, the values in mm units under the
-/// names the reference writes them by. A refusal is thrown as an `Error` carrying its words.
+/// The properties of a section, as JSON text: `{"kind", "geometry_type", "properties": {name: value, ...}}`, always
+/// in mm, mm², mm³, mm⁴, mm⁶ and radians. `unit`, the unit of the shape's lengths: `mm`, `cm`, `m`, `in` or `ft`.
+///
+/// `shape_json`, JSON text, by kind (a radius `r` left out is 0):
+/// - `{"kind": "i", h, b, t_w, t_f, r}` a doubly symmetric I
+/// - `{"kind": "rect", b, h}`, `{"kind": "circle", d}` solid
+/// - `{"kind": "chs", d, t}`, `{"kind": "rhs", b, h, t, r, "box"}` hollow
+/// - `{"kind": "u", h, b, t_w, t_f}` a plain channel, `{"kind": "c", h, b, t, g}` a lipped one
+/// - `{"kind": "l", h, b, t, r}` a plain angle
+///
+/// The names of the properties: `A`, `I_y`, `I_z`, `W_el_y`, `W_el_z`, `W_pl_y`, `W_pl_z`, `I_T`, `I_w`, the shear areas
+/// for stiffness `A_s_y`, `A_s_z` and for a design check `A_vy`, `A_vz`, `A_w`, and `y_o`, `z_o`, how far the shear
+/// centre lies from the centroid towards -y and -z. README.md says which kind has which, and what a lipped channel
+/// and an angle have in their place. A refusal is thrown as an `Error` that names the reason.
 #[wasm_bindgen]
 pub fn section_properties(shape_json: &str, unit: &str) -> Result<String, JsError> {
     properties_text(shape_json, unit).map_err(|e| JsError::new(&e))
 }
 
-/// Whether the shape `shape_json` describes, its lengths in `unit`, makes a section. A shape that
-/// does not is thrown as an `Error` carrying the words that name the dimension.
+/// Whether the shape `shape_json`, its lengths in `unit`, makes a section. One that does not is thrown as an `Error`
+/// that names the dimension, its lengths in mm.
 #[wasm_bindgen]
 pub fn shape_check(shape_json: &str, unit: &str) -> Result<(), JsError> {
     let (shape, _) = shape_in_mm(shape_json, unit).map_err(|e| JsError::new(&e))?;
     aether_sections::check(&shape).map_err(|e| JsError::new(&e))
 }
 
-/// The fibre moment `I_n` of the shape `shape_json` about the pole `(pole_y, pole_z)` from its
-/// centroid, the shape's lengths and the pole's in `unit`, in mm⁶. A refusal is thrown as an
-/// `Error` carrying its words.
+/// The fibre moment `I_n` of the shape `shape_json` about a pole, in mm⁶. The pole is a point from the centroid, in the
+/// shape's `unit`. The shear centre is at `pole_y = -y_o`, `pole_z = -z_o`, which `section_properties` gives in mm. A
+/// refusal is thrown as an `Error` that names the reason.
 #[wasm_bindgen]
 pub fn fibre_moment(
     shape_json: &str,
@@ -34,9 +44,9 @@ pub fn fibre_moment(
     aether_sections::fibre_moment(&shape, [pole_y * k, pole_z * k]).map_err(|e| JsError::new(&e))
 }
 
-/// Wagner's coefficients `[beta_y, beta_z]` of the shape `shape_json` about the shear centre
-/// `(y0, z0)` from its centroid, the shape's lengths and the shear centre's in `unit`, in mm. A
-/// refusal is thrown as an `Error` carrying its words.
+/// Wagner's coefficients `[beta_y, beta_z]` of the shape `shape_json`, in mm. The shear centre is a point from the
+/// centroid, in the shape's `unit`: `y0 = -y_o` and `z0 = -z_o`, which `section_properties` gives in mm. A refusal is
+/// thrown as an `Error` that names the reason.
 #[wasm_bindgen]
 pub fn wagner(shape_json: &str, unit: &str, y0: f64, z0: f64) -> Result<Vec<f64>, JsError> {
     let (shape, k) = shape_in_mm(shape_json, unit).map_err(|e| JsError::new(&e))?;

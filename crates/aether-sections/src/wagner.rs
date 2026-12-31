@@ -8,13 +8,14 @@
 use crate::exact::Exact;
 use crate::fibre::Area;
 use crate::shape::Shape;
-use crate::validity::check;
+use crate::validity::{a_point, check};
 
 /// `shape`'s Wagner coefficients `[beta_y, beta_z]` about the shear centre `[y0, z0]` from its
 /// centroid: `beta_y = ∫ y (y² + z²) dA / I_z − 2 y0` and `beta_z = ∫ z (y² + z²) dA / I_y − 2 z0`,
 /// the integrals about the centroid, `I_z = ∫ y² dA` and `I_y = ∫ z² dA`, in the shape's own length
-/// unit. Exact, each rounded once. The shear centre is the caller's: this reads none. Refuses a
-/// shape [`check`] refuses, in its words.
+/// unit. Exact, each rounded once. The shear centre is the caller's: this reads none, and a section's is
+/// `[-y_o, -z_o]`, 0 where it states no such offset. Refuses a shape [`check`] refuses, in its words, and a
+/// shear centre that is not finite.
 ///
 /// An angle has a product of inertia `I_yz`, so a moment about one of these axes stresses it along
 /// both, and its coefficients are the vector `J⁻¹ ∫ (y, z) (y² + z²) dA − 2 (y0, z0)`,
@@ -23,6 +24,7 @@ use crate::validity::check;
 /// is the form above.
 pub fn wagner(shape: &Shape, shear_centre: [f64; 2]) -> Result<[f64; 2], String> {
     check(shape)?;
+    a_point("shear centre", shear_centre)?;
     let area = Area::of(shape);
     let centroid = [Exact::int(0), Exact::int(0)];
     let [y0, z0] = shear_centre.map(Exact::of);
